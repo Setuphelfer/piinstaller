@@ -272,7 +272,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
         title={t('pages.appStore.title')}
         subtitle={
           isBeginnerAppStore
-            ? `${MODULE_DEFINITIONS['app-store'].subtitle} ${t('pages.appStore.subtitle.beginnerSuffix')}`
+            ? `${t('pages.appStore.subtitle.module', { defaultValue: MODULE_DEFINITIONS['app-store'].subtitle })} ${t('pages.appStore.subtitle.beginnerSuffix')}`
             : t('pages.appStore.subtitle.default')
         }
         status={

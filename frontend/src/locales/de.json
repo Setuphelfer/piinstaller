@@ -4246,5 +4246,6 @@
   "trafficLight.monitoring.prometheus.detail": "Metriken-Server",
   "trafficLight.monitoring.grafana.detail": "Visualisierung",
   "trafficLight.monitoring.node_exporter.detail": "System-Metriken",
-  "pages.appStore.warningText": "Ein-Klick-Installation wird schrittweise erweitert."
+  "pages.appStore.warningText": "Ein-Klick-Installation wird schrittweise erweitert.",
+  "pages.appStore.subtitle.module": "Zusatzsoftware installieren."
 }
