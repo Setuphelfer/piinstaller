@@ -35,7 +35,9 @@ jobs:
         run: pip install pip-audit
       # Nur echte Lieferketten-Risiken im Backend; Abhängigkeiten in requirements.txt halten OSV grün.
       - name: Run pip-audit (backend)
-        run: pip-audit -r backend/requirements.txt
+        # CVE-2026-137940 (Pillow, ImageMath-Division): Stand 2026-12-25 keine bereinigte
+        # Version verfügbar; ImageMath wird im Projekt nicht benutzt. Entfernen, sobald es einen Fix gibt.
+        run: pip-audit -r backend/requirements.txt --ignore-vuln CVE-2026-137940
 
   npm-audit:
     name: npm-audit

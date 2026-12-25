@@ -33,7 +33,7 @@ done
 for dir in dist out payload rootfs artifacts; do
   [[ -d "$dir" ]] || continue
   for pattern in "${patterns[@]}"; do
-    if rg -n "$pattern" "$dir" 2>/dev/null; then
+    if grep -rnF -- "$pattern" "$dir" 2>/dev/null; then
       echo "secret-like pattern found in $dir: $pattern"
       found=1
     fi

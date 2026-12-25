@@ -38,6 +38,12 @@ jobs:
           pip install -r requirements.txt
           pip install ruff bandit pytest pytest-asyncio httpx
 
+      # Von Tests aufgerufen: fatlabel, unicode.pf2 (GRUB-Theme), unsquashfs
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dosfstools grub-common squashfs-tools
+
       - name: Ruff (Lint)
         run: ruff check . --output-format=github
         continue-on-error: true
@@ -54,4 +60,31 @@ jobs:
         run: |
           set -e
           test -f pytest.ini
-          python -m pytest tests/ -v --tb=short -x
+          # Ohne -x: alle Fehler zeigen, nicht nur den ersten
+          python -m pytest tests/ -v --tb=short
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Vitest
+        run: npm test
+
+      - name: Build
+        run: npm run build

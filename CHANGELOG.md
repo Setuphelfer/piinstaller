@@ -17,6 +17,12 @@ Details und Versionsschema: [docs/developer/VERSIONING.md](./docs/developer/VERS
 
 - axios, es-toolkit und follow-redirects auf bereinigte Versionen aktualisiert; ungenutztes `react-router-dom` entfernt.
 
+### CI
+
+- Backend-Tests brechen nicht mehr beim ersten Fehler ab; benötigte Systemwerkzeuge werden installiert. Neuer Job für Frontend-Tests und Build.
+- Label-Prüfung des Rettungssticks stürzt ohne `fatlabel` nicht mehr ab. Cockpit liest das aktuelle Format der USB-Gate-Datei.
+- pip-audit: befristete Ausnahme für CVE-2026-137940 (Pillow, ohne verfügbaren Fix, betroffene Funktion ungenutzt).
+
 ---
 
 ## [1.9.19.6] — 2026-12-25
