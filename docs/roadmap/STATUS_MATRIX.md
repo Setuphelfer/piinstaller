@@ -2,6 +2,7 @@
 
 | Bereich | Status | Evidence |
 |---------|--------|----------|
+| App-Design an setuphelfer.de (1.9.19.6) | GELB | `docs/design/APP_DESIGN_TOKENS_DE.md` — Browser geprüft; Tauri und Pi-Hardware ausstehend |
 | Rescue Package Policy V2 | GRÜN | `docs/evidence/rescue/RESCUE_REQUIRED_PACKAGE_POLICY_V2.json` |
 | System Assessment V2 | GRÜN | `backend/core/rescue_system_assessment_v2.py` + Tests |
 | Safe Action Engine | GRÜN | `backend/core/rescue_repair_advice_engine_v1.py` |

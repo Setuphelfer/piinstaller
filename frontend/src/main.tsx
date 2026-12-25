@@ -4,6 +4,7 @@ import i18n from './i18n'
 import App from './App'
 import CockpitApp from './CockpitApp'
 import { isCockpitWindow } from './lib/devDashboard/cockpitWindow'
+import '@fontsource-variable/inter'
 import './index.css'
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {

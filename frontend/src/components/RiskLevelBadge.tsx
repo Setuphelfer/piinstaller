@@ -17,8 +17,8 @@ const STYLES: Record<RiskLevel, { bg: string; text: string; labelKey: string }> 
     labelKey: 'risk.label.safe',
   },
   yellow: {
-    bg: 'bg-amber-900/45 border-amber-300/70',
-    text: 'text-amber-100',
+    bg: 'bg-amber-500/25 border-amber-500/70',
+    text: 'text-amber-200',
     labelKey: 'risk.label.systemChange',
   },
   red: {

@@ -240,7 +240,10 @@ def probe_fat_volume_label(partition: str, *, runner: Runner | None = None) -> s
         ["sudo", "blkid", "-p", "-s", "LABEL", "-o", "value", partition],
         ["blkid", "-p", "-s", "LABEL", "-o", "value", partition],
     ):
-        proc = _run(cmd, runner=runner)
+        try:
+            proc = _run(cmd, runner=runner)
+        except FileNotFoundError:
+            continue
         label = parse_blkid_label_output(proc.stdout or "")
         if label:
             return label
@@ -254,7 +257,11 @@ def probe_fat_volume_label(partition: str, *, runner: Runner | None = None) -> s
 
     for tool, use_sudo in (("fatlabel", True), ("fatlabel", False), ("dosfslabel", True), ("dosfslabel", False)):
         cmd = (["sudo", tool, partition] if use_sudo else [tool, partition])
-        proc = _run(cmd, runner=runner)
+        try:
+            proc = _run(cmd, runner=runner)
+        except FileNotFoundError:
+            # Werkzeug (oder sudo) nicht installiert: nächste Quelle versuchen.
+            continue
         label = parse_blkid_label_output(proc.stdout or "")
         if label:
             return label

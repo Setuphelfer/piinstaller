@@ -7,6 +7,41 @@ Details und Versionsschema: [docs/developer/VERSIONING.md](./docs/developer/VERS
 
 ## [Unreleased]
 
+## [1.9.19.7] — 2026-12-25
+
+### Fixed
+
+- **Backup-Seite:** Der Begleiter meldete „Alles in Ordnung“, obwohl die Ampel „Kernfunktion nicht verifiziert“ zeigte. Er übernimmt jetzt immer den schlechteren Wert aus Job und Freigabelage.
+
+### Security
+
+- axios, es-toolkit und follow-redirects auf bereinigte Versionen aktualisiert; ungenutztes `react-router-dom` entfernt.
+
+### CI
+
+- Backend-Tests brechen nicht mehr beim ersten Fehler ab; benötigte Systemwerkzeuge werden installiert. Neuer Job für Frontend-Tests und Build.
+- Label-Prüfung des Rettungssticks stürzt ohne `fatlabel` nicht mehr ab. Cockpit liest das aktuelle Format der USB-Gate-Datei.
+- pip-audit: befristete Ausnahme für CVE-2026-137940 (Pillow, ohne verfügbaren Fix, betroffene Funktion ungenutzt).
+
+---
+
+## [1.9.19.6] — 2026-12-25
+
+### Changed
+
+- **App-Design an setuphelfer.de angeglichen:** Farb-Tokens (`frontend/theme-tokens.cjs`), Schrift Inter lokal, neuer Seitenkopf, kompaktere Seitenleiste, ruhige Preset-Karten. Doku: `docs/design/APP_DESIGN_TOKENS_DE.md`.
+
+### Fixed
+
+- Helles Thema: dunkle Karten mit schlecht lesbarer Schrift auf fast allen Seiten.
+- Dunkles Thema: schwarze Navigations-Icons auf dunklem Grund.
+- Schmale Bildschirme: erzwungene Mindestbreite von 800 px entfernt; das Mobilmenü ist dadurch nutzbar.
+- Seitenleiste: überlaufende Modus-Tabs, fehlendes Icon beim Control Center, gestapelte Trennlinien.
+
+---
+
+## [Unreleased – Rescue/Telemetrie]
+
 ### Added
 
 - **PI-RS-MSI-GUI-002:** Payload **1.10.0.15** — GUI unter MSI-Compat/nomodeset gesperrt; kein openvt/chvt/startx; TUI primär; Operator-Meldung; Repack + Content-Check; kein USB-Write.

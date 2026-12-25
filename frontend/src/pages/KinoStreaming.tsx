@@ -18,7 +18,7 @@ const STREAMING_SERVICES = [
   { id: 'sky', name: 'Sky', url: 'https://www.sky.de', color: 'from-slate-600 to-slate-800' },
   { id: 'paramount', name: 'Paramount+', url: 'https://www.paramountplus.com', color: 'from-blue-700 to-slate-800' },
   { id: 'ard', name: 'ARD Mediathek', url: 'https://www.ardmediathek.de', color: 'from-red-700 to-red-900' },
-  { id: 'zdf', name: 'ZDF Mediathek', url: 'https://www.zdf.de', color: 'from-amber-600 to-amber-800' },
+  { id: 'zdf', name: 'ZDF Mediathek', url: 'https://www.zdf.de', color: 'from-amber-700 to-amber-800' },
 ]
 
 const OUTPUT_OPTIONS = [

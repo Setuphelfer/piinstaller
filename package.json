@@ -1,6 +1,6 @@
 {
   "name": "pi-installer",
-  "version": "1.9.19.5",
+  "version": "1.9.19.7",
   "private": true,
   "description": "Raspberry Pi Installer – Backend, Frontend (Tauri), Skripte",
   "scripts": {

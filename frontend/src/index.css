@@ -8,52 +8,70 @@
   box-sizing: border-box;
 }
 
+/* Mindestgröße des Desktop-Fensters regelt tauri.conf.json; im Browser bleibt die App schmal nutzbar. */
 html,
-body {
-  min-width: 800px;
-  min-height: 600px;
-  width: 100%;
-  height: 100%;
-}
-
+body,
 #root {
-  min-width: 800px;
-  min-height: 600px;
   width: 100%;
   height: 100%;
 }
 
+/* Flächen und Akzente der App-Hülle. Farbskalen der Tailwind-Klassen: theme-tokens.cjs */
+:root {
+  --app-bg: #0b141e;
+  --app-surface: #1a2938;
+  --app-sidebar: #111d2a;
+  --app-line: #2a3d50;
+  --app-text: #e6edf5;
+  --app-heading: #ffffff;
+  --app-shadow: none;
+  --app-radius: 16px;
+  --app-focus: #6aaee3;
+}
+
+html.light {
+  --app-bg: #f4f8fc;
+  --app-surface: #ffffff;
+  --app-sidebar: #ffffff;
+  --app-line: #d7e2ee;
+  --app-text: #1f2c3a;
+  --app-heading: #295a84;
+  --app-shadow: 0 1px 2px rgba(41, 90, 132, 0.05), 0 6px 18px rgba(41, 90, 132, 0.06);
+  --app-focus: #2f79bf;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Inter Variable', Inter, 'Segoe UI', Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #e2e8f0;
+  background: var(--app-bg);
+  color: var(--app-text);
 }
 
-html.light body {
-  background: #f1f5f9;
-  color: #0f172a;
+:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
 }
 
-/* Scrollbar Styling */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1e293b;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0ea5e9;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: var(--app-line);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
 }
 
 /* Smooth transitions - reduziert für bessere Performance */
@@ -77,56 +95,20 @@ button, a, input, select, textarea {
   animation: slideInDown 0.3s ease;
 }
 
-/* Seiten-Überschriften: Outline, kräftiger Schatten, leichter 3D-Effekt */
+/* Seiten-Überschriften, gleich gesetzt wie in components/layout/PageHeader.tsx */
 .page-title-category {
   display: inline-block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
-/* Weiße Schrift mit schwarzem Rand + kräftiger Schatten */
 .page-title-category h1,
 .page-title-category h2 {
-  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
-  font-weight: 700;
   margin: 0;
-  font-size: 2.25rem;
-  line-height: 2.5rem;
-  color: #fff;
-  /* Outline: schwarzer Rand (8 Richtungen) */
-  text-shadow:
-    -1px -1px 0 #000,
-    -1px 0 0 #000,
-    -1px 1px 0 #000,
-    0 -1px 0 #000,
-    0 1px 0 #000,
-    1px -1px 0 #000,
-    1px 0 0 #000,
-    1px 1px 0 #000,
-    /* 3D-Tiefenschatten (kompakt, wenig Zerstreuung) */
-    2px 3px 0 rgba(0, 0, 0, 0.3),
-    4px 6px 8px rgba(0, 0, 0, 0.25),
-    /* Abwurfschatten: etwas heller */
-    0 6px 12px rgba(0, 0, 0, 0.35),
-    0 10px 20px rgba(0, 0, 0, 0.25);
-}
-
-html.dark .page-title-category h1,
-html.dark .page-title-category h2 {
-  color: #fff;
-  text-shadow:
-    -1px -1px 0 #000,
-    -1px 0 0 #000,
-    -1px 1px 0 #000,
-    0 -1px 0 #000,
-    0 1px 0 #000,
-    1px -1px 0 #000,
-    1px 0 0 #000,
-    1px 1px 0 #000,
-    2px 3px 0 rgba(0, 0, 0, 0.5),
-    4px 6px 10px rgba(0, 0, 0, 0.4),
-    -1px -1px 1px rgba(255, 255, 255, 0.06),
-    0 6px 14px rgba(0, 0, 0, 0.5),
-    0 10px 24px rgba(0, 0, 0, 0.38);
+  font-size: 1.625rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--app-heading);
 }
 
 /* ========== Einheitliche Hinweis-/Info-/Warn-Karten (hell/dunkel) ========== */
@@ -135,8 +117,8 @@ html.dark .page-title-category h2 {
   @apply rounded-xl border p-4;
 }
 html.light .card-hint {
-  background-color: #ffedd5;
-  border-color: #fdba74;
+  background-color: #fff7ed;
+  border-color: #fed7aa;
   color: #334155;
 }
 html.light .card-hint strong {
@@ -156,9 +138,9 @@ html.dark .card-hint strong {
   @apply rounded-xl border p-4;
 }
 html.light .card-info {
-  background-color: #d1fae5;
-  border-color: #6ee7b7;
-  color: #064e3b;
+  background-color: #eff8f3;
+  border-color: #bce1cd;
+  color: #1f4435;
 }
 html.light .card-info strong {
   color: #022c22;
@@ -177,8 +159,8 @@ html.dark .card-info strong {
   @apply rounded-xl border p-4;
 }
 html.light .card-warning {
-  background-color: #fee2e2;
-  border-color: #fca5a5;
+  background-color: #fef2f2;
+  border-color: #fecaca;
   color: #991b1b;
 }
 html.light .card-warning strong {
@@ -207,4 +189,14 @@ html.dark .card-warning code {
   background-color: rgba(0, 0, 0, 0.25);
   padding: 0.125rem 0.25rem;
   border-radius: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
