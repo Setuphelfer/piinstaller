@@ -3,9 +3,11 @@ import { Zap, Server, Home, Music, BookOpen, CheckCircle, ArrowRight } from 'luc
 import toast from 'react-hot-toast'
 import { motion } from 'framer-motion'
 import { fetchApi } from '../api'
+import { useTranslation } from 'react-i18next'
 import { usePlatform } from '../context/PlatformContext'
 
 const PresetsSetup: React.FC = () => {
+  const { t } = useTranslation()
   const { pageSubtitleLabel } = usePlatform()
   const [selectedPreset, setSelectedPreset] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -30,17 +32,17 @@ const PresetsSetup: React.FC = () => {
   const presets = [
     {
       id: 'nas',
-      name: 'NAS Server',
+      name: t('pages.presets.nas.name'),
       icon: Server,
-      description: 'Netzwerk-Speicher für Dateien, Backups und Media',
+      description: t('pages.presets.nas.description'),
       color: 'from-blue-600 to-blue-800',
       features: [
-        'Samba (Windows-kompatibel)',
-        'NFS (Linux/Unix)',
-        'FTP Server',
-        'Automatische Backups',
-        'RAID Support',
-        'Media Streaming',
+        t('pages.presets.nas.feature1'),
+        t('pages.presets.nas.feature2'),
+        t('pages.presets.nas.feature3'),
+        t('pages.presets.nas.feature4'),
+        t('pages.presets.nas.feature5'),
+        t('pages.presets.nas.feature6'),
       ],
       config: {
         nas_type: 'samba',
@@ -53,17 +55,17 @@ const PresetsSetup: React.FC = () => {
     },
     {
       id: 'webserver',
-      name: 'Webserver',
+      name: t('pages.presets.webserver.name'),
       icon: Zap,
-      description: 'Vollständiger Webserver mit CMS und SSL',
+      description: t('pages.presets.webserver.description'),
       color: 'from-green-600 to-green-800',
       features: [
-        'Nginx Webserver',
-        'PHP Support',
-        'SSL/TLS (Let\'s Encrypt)',
-        'WordPress/Drupal/Nextcloud',
-        'Cockpit Webadmin',
-        'Firewall & Sicherheit',
+        t('pages.presets.webserver.feature1'),
+        t('pages.presets.webserver.feature2'),
+        t('pages.presets.webserver.feature3'),
+        t('pages.presets.webserver.feature4'),
+        t('pages.presets.webserver.feature5'),
+        t('pages.presets.webserver.feature6'),
       ],
       config: {
         server_type: 'nginx',
@@ -76,17 +78,17 @@ const PresetsSetup: React.FC = () => {
     },
     {
       id: 'homeautomation',
-      name: 'Home Automation',
+      name: t('pages.presets.homeautomation.name'),
       icon: Home,
-      description: 'Smart Home Server für Hausautomatisierung',
+      description: t('pages.presets.homeautomation.description'),
       color: 'from-purple-600 to-purple-800',
       features: [
-        'Home Assistant',
-        'OpenHAB',
-        'Node-RED',
-        'MQTT Broker',
-        'Zigbee/Zwave Gateway',
-        'Automation Rules',
+        t('pages.presets.homeautomation.feature1'),
+        t('pages.presets.homeautomation.feature2'),
+        t('pages.presets.homeautomation.feature3'),
+        t('pages.presets.homeautomation.feature4'),
+        t('pages.presets.homeautomation.feature5'),
+        t('pages.presets.homeautomation.feature6'),
       ],
       config: {
         enable_homeassistant: true,
@@ -97,17 +99,17 @@ const PresetsSetup: React.FC = () => {
     },
     {
       id: 'musicbox',
-      name: 'Musikbox',
+      name: t('pages.presets.musicbox.name'),
       icon: Music,
-      description: 'Media Server für Musik, Podcasts und Streaming',
+      description: t('pages.presets.musicbox.description'),
       color: 'from-pink-600 to-pink-800',
       features: [
-        'Mopidy Music Server',
-        'Plex Media Server',
-        'AirPlay Support',
-        'Spotify Integration',
-        'Podcast Support',
-        'Multi-Room Audio',
+        t('pages.presets.musicbox.feature1'),
+        t('pages.presets.musicbox.feature2'),
+        t('pages.presets.musicbox.feature3'),
+        t('pages.presets.musicbox.feature4'),
+        t('pages.presets.musicbox.feature5'),
+        t('pages.presets.musicbox.feature6'),
       ],
       config: {
         enable_mopidy: true,
@@ -118,17 +120,17 @@ const PresetsSetup: React.FC = () => {
     },
     {
       id: 'learning',
-      name: 'Lerncomputer',
+      name: t('pages.presets.learning.name'),
       icon: BookOpen,
-      description: 'Lernumgebung für Kinder ab 14 Jahren',
+      description: t('pages.presets.learning.description'),
       color: 'from-orange-600 to-orange-800',
       features: [
-        'Scratch Programmierung',
-        'Python Lernumgebung',
-        'Robotik (Raspberry Pi GPIO)',
-        'Elektronik Grundlagen',
-        'Mathematik-Tools',
-        'Programmier-Tutorials',
+        t('pages.presets.learning.feature1'),
+        t('pages.presets.learning.feature2'),
+        t('pages.presets.learning.feature3'),
+        t('pages.presets.learning.feature4'),
+        t('pages.presets.learning.feature5'),
+        t('pages.presets.learning.feature6'),
       ],
       config: {
         enable_scratch: true,
@@ -142,7 +144,7 @@ const PresetsSetup: React.FC = () => {
 
   const applyConfigPreset = async () => {
     if (!selectedConfigPreset) {
-      toast.error('Bitte ein Konfigurations-Preset auswählen.')
+      toast.error(t('pages.presets.toast.selectConfig'))
       return
     }
     setLoading(true)
@@ -154,22 +156,22 @@ const PresetsSetup: React.FC = () => {
       })
       const data = await response.json()
       if (data.status === 'success') {
-        toast.success(`Konfigurations-Preset "${selectedConfigPreset}" wurde angewendet.`)
+        toast.success(t('pages.presets.toast.configApplied', { name: selectedConfigPreset }))
       } else {
-        toast.error(data.message || 'Fehler beim Anwenden des Konfigurations-Presets')
+        toast.error(data.message || t('pages.presets.toast.configError'))
       }
     } catch (e) {
       console.error(e)
-      toast.error('Fehler beim Anwenden des Konfigurations-Presets')
+      toast.error(t('pages.presets.toast.configError'))
     } finally {
       setLoading(false)
     }
   }
 
   const applyPreset = async (preset: typeof presets[0]) => {
-    const sudoPassword = prompt('Sudo-Passwort eingeben (für Installation):')
+    const sudoPassword = prompt(t('pages.presets.prompt.sudo'))
     if (!sudoPassword) {
-      toast.error('Sudo-Passwort erforderlich')
+      toast.error(t('pages.presets.toast.sudoRequired'))
       return
     }
 
@@ -213,7 +215,7 @@ const PresetsSetup: React.FC = () => {
       const data = await response.json()
 
       if (data.status === 'success') {
-        toast.success(`${preset.name} Preset erfolgreich angewendet!`)
+        toast.success(t('pages.presets.toast.presetApplied', { name: preset.name }))
         if (data.results && data.results.length > 0) {
           data.results.forEach((result: string) => {
             if (result.includes('⚠️') || result.includes('Fehler')) {
@@ -224,10 +226,10 @@ const PresetsSetup: React.FC = () => {
           })
         }
       } else {
-        toast.error(data.message || 'Fehler beim Anwenden des Presets')
+        toast.error(data.message || t('pages.presets.toast.presetError'))
       }
     } catch (error) {
-      toast.error('Fehler beim Anwenden des Presets')
+      toast.error(t('pages.presets.toast.presetError'))
       console.error(error)
     } finally {
       setLoading(false)
@@ -240,18 +242,17 @@ const PresetsSetup: React.FC = () => {
         <div className="page-title-category mb-2 inline-flex">
           <h1 className="flex items-center gap-3">
             <Zap className="text-yellow-400" />
-            Voreinstellungen & Profile
+            {t('pages.presets.title')}
           </h1>
         </div>
-        <p className="text-slate-400">Voreinstellungen – {pageSubtitleLabel}</p>
+        <p className="text-slate-400">{t('pages.presets.subtitle', { label: pageSubtitleLabel })}</p>
       </div>
 
       {/* Globale Konfigurations-Presets (config.json) */}
       <div className="card bg-slate-900/60 border border-slate-700/60 mb-4">
-        <h2 className="text-lg font-semibold text-white mb-2">Schnellstart-Presets für die Gesamt-Konfiguration</h2>
+        <h2 className="text-lg font-semibold text-white mb-2">{t('pages.presets.quick.title')}</h2>
         <p className="text-slate-300 text-sm mb-3">
-          Wähle ein Profil, um die globale Konfiguration (z. B. Home Assistant, NAS, High Security) mit sinnvollen
-          Standardwerten vorzufüllen. Du kannst die Einstellungen später in den Modulen weiter anpassen.
+          {t('pages.presets.quick.text')}
         </p>
         <div className="flex flex-col md:flex-row gap-3 items-start md:items-end">
           <div className="flex-1">
@@ -260,7 +261,7 @@ const PresetsSetup: React.FC = () => {
               value={selectedConfigPreset}
               onChange={(e) => setSelectedConfigPreset(e.target.value)}
             >
-              <option value="">Kein Preset ausgewählt</option>
+              <option value="">{t('pages.presets.quick.none')}</option>
               {availablePresets.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name}
@@ -281,7 +282,7 @@ const PresetsSetup: React.FC = () => {
             disabled={loading || !selectedConfigPreset}
             className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 text-white font-semibold text-sm flex items-center gap-2"
           >
-            {loading ? 'Wende Preset an…' : 'Konfigurations-Preset anwenden'}
+            {loading ? t('pages.presets.quick.applying') : t('pages.presets.quick.apply')}
             <ArrowRight size={16} />
           </button>
         </div>
@@ -331,7 +332,7 @@ const PresetsSetup: React.FC = () => {
                   ))}
                   {preset.features.length > 3 && (
                     <div className="text-white/60 text-xs">
-                      + {preset.features.length - 3} weitere Features
+                      {t('pages.presets.moreFeatures', { count: preset.features.length - 3 })}
                     </div>
                   )}
                 </div>
@@ -348,10 +349,10 @@ const PresetsSetup: React.FC = () => {
                   className="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-2 px-4 rounded-lg transition-all flex items-center justify-center gap-2 backdrop-blur-sm"
                 >
                   {loading ? (
-                    <>⏳ Installiere...</>
+                    <>⏳ {t('pages.presets.installing')}</>
                   ) : (
                     <>
-                      Preset anwenden
+                      {t('pages.presets.apply')}
                       <ArrowRight size={18} />
                     </>
                   )}
@@ -366,7 +367,7 @@ const PresetsSetup: React.FC = () => {
                   exit={{ height: 0, opacity: 0 }}
                   className="mt-4 pt-4 border-t border-white/20"
                 >
-                  <h4 className="text-white font-semibold mb-2">Alle Features:</h4>
+                  <h4 className="text-white font-semibold mb-2">{t('pages.presets.allFeatures')}</h4>
                   <div className="space-y-1">
                     {preset.features.map((feature, i) => (
                       <div key={i} className="flex items-center gap-2 text-white/80 text-sm">
@@ -384,10 +385,9 @@ const PresetsSetup: React.FC = () => {
 
       {/* Info Box */}
       <div className="card bg-gradient-to-r from-blue-900/30 to-purple-900/30 border-blue-500/30">
-        <h3 className="text-lg font-bold text-white mb-2">💡 Hinweis</h3>
+        <h3 className="text-lg font-bold text-white mb-2">{t('pages.presets.hint.title')}</h3>
         <p className="text-slate-300 text-sm">
-          Presets konfigurieren Ihr System automatisch mit den empfohlenen Einstellungen. 
-          Sie können die Konfiguration später in den einzelnen Modulen anpassen.
+          {t('pages.presets.hint.text')}
         </p>
       </div>
     </div>

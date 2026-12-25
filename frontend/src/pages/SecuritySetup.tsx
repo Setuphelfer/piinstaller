@@ -134,11 +134,11 @@ const SecuritySetup: React.FC = () => {
 
   const addFirewallRule = async () => {
     if (!newRule.rule.trim()) {
-      toast.error('Bitte eine Regel eingeben')
+      toast.error(t('pages.security.enterRule'))
       return
     }
 
-    const sudoPassword = prompt('Sudo-Passwort eingeben:')
+    const sudoPassword = prompt(t('pages.security.sudoPrompt'))
     if (!sudoPassword) return
 
     try {
@@ -155,13 +155,13 @@ const SecuritySetup: React.FC = () => {
       })
       const data = await response.json()
       if (data.status === 'success') {
-        toast.success('Regel hinzugefügt!')
+        toast.success(t('pages.security.ruleAdded'))
         setFirewallRuleDiagnosis(null)
         setNewRule({ rule: '', direction: 'allow' })
         await loadFirewallRules()
         await loadSecurityStatus()
       } else {
-        toast.error(data.message || 'Fehler beim Hinzufügen der Regel')
+        toast.error(data.message || t('pages.security.errAddRule'))
         const rec = await postDiagnosisInterpret({
           area: 'firewall',
           event_type: 'api_error',
@@ -172,7 +172,7 @@ const SecuritySetup: React.FC = () => {
         setFirewallRuleDiagnosis(rec)
       }
     } catch (error) {
-      toast.error('Fehler beim Hinzufügen der Regel')
+      toast.error(t('pages.security.errAddRule'))
       const rec = await postDiagnosisInterpret({
         area: 'firewall',
         event_type: 'network_error',
@@ -184,9 +184,9 @@ const SecuritySetup: React.FC = () => {
   }
 
   const deleteFirewallRule = async (ruleNumber: number) => {
-    if (!confirm(`Regel ${ruleNumber} wirklich löschen?`)) return
+    if (!confirm(t('pages.security.confirmDelete', { n: ruleNumber }))) return
 
-    const sudoPassword = prompt('Sudo-Passwort eingeben:')
+    const sudoPassword = prompt(t('pages.security.sudoPrompt'))
     if (!sudoPassword) return
 
     try {
@@ -197,14 +197,14 @@ const SecuritySetup: React.FC = () => {
       })
       const data = await response.json()
       if (data.status === 'success') {
-        toast.success('Regel gelöscht!')
+        toast.success(t('pages.security.ruleDeleted'))
         await loadFirewallRules()
         await loadSecurityStatus()
       } else {
-        toast.error(data.message || 'Fehler beim Löschen der Regel')
+        toast.error(data.message || t('pages.security.errDeleteRule'))
       }
     } catch (error) {
-      toast.error('Fehler beim Löschen der Regel')
+      toast.error(t('pages.security.errDeleteRule'))
     }
   }
 
@@ -241,9 +241,9 @@ const SecuritySetup: React.FC = () => {
       })
       const data = await response.json()
       setScanResults(data)
-      toast.success('Sicherheits-Scan abgeschlossen')
+      toast.success(t('pages.security.scanDone'))
     } catch (error) {
-      toast.error('Fehler beim Scan')
+      toast.error(t('pages.security.errScan'))
       console.error(error)
     } finally {
       setLoading(false)
@@ -252,9 +252,9 @@ const SecuritySetup: React.FC = () => {
 
   const applySecurity = async () => {
     // Prüfe ob sudo-Passwort benötigt wird
-    const sudoPassword = prompt('Sudo-Passwort eingeben (für Sicherheitskonfiguration):')
+    const sudoPassword = prompt(t('pages.security.sudoPromptConfig'))
     if (!sudoPassword) {
-      toast.error('Sudo-Passwort erforderlich')
+      toast.error(t('pages.security.sudoRequired'))
       return
     }
     
@@ -277,7 +277,7 @@ const SecuritySetup: React.FC = () => {
       const data = await response.json()
       
       if (data.status === 'success') {
-        toast.success('Sicherheitskonfiguration angewendet')
+        toast.success(t('pages.security.applied'))
         // Zeige Ergebnisse
         if (data.results && data.results.length > 0) {
           data.results.forEach((result: string) => {
@@ -293,14 +293,14 @@ const SecuritySetup: React.FC = () => {
         loadInstalledPackages()
       } else {
         if (data.requires_sudo_password) {
-          toast.error('Sudo-Passwort erforderlich')
+          toast.error(t('pages.security.sudoRequired'))
         } else {
-          toast.error(data.message || 'Fehler bei der Konfiguration')
+          toast.error(data.message || t('pages.security.errConfig'))
         }
       }
       console.log(data)
     } catch (error) {
-      toast.error('Fehler bei der Konfiguration')
+      toast.error(t('pages.security.errConfig'))
       console.error(error)
     } finally {
       setLoading(false)
@@ -357,10 +357,10 @@ const SecuritySetup: React.FC = () => {
         <div className="page-title-category mb-2 inline-flex">
           <h1 className="flex items-center gap-3">
             <Shield className="text-red-500" />
-            Sicherheit & Härtung
+            {t('pages.security.title')}
           </h1>
         </div>
-        <p className="text-slate-400">Sicherheit – {pageSubtitleLabel}</p>
+        <p className="text-slate-400">{t('pages.security.subtitle', { label: pageSubtitleLabel })}</p>
       </div>
 
       <PandaRail>
@@ -372,8 +372,8 @@ const SecuritySetup: React.FC = () => {
           showTrafficLight
           trafficLightPosition="bottom-right"
           status={securityCompanionStatus}
-          title="Security-Begleiter"
-          subtitle="Firewall, Fail2ban und Updates – der Panda steht für diesen Bereich, die Ampel für den geschätzten Zustand."
+          title={t('pages.security.companionTitle')}
+          subtitle={t('pages.security.companionSubtitle')}
         />
       </PandaRail>
 
@@ -390,32 +390,32 @@ const SecuritySetup: React.FC = () => {
           <div className="card">
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <Settings size={24} />
-              Konfigurationsoptionen
+              {t('pages.security.configTitle')}
             </h2>
 
             <div className="space-y-3">
               <CheckboxItem
-                label="🔥 Firewall (UFW) aktivieren"
+                label={t('pages.security.optFirewall')}
                 checked={config.enable_firewall}
                 onChange={(v) => handleChange('enable_firewall', v)}
               />
               <CheckboxItem
-                label="⚔️ Fail2Ban (Brute-Force Schutz)"
+                label={t('pages.security.optFail2ban')}
                 checked={config.enable_fail2ban}
                 onChange={(v) => handleChange('enable_fail2ban', v)}
               />
               <CheckboxItem
-                label="🔄 Automatische Sicherheitsupdates"
+                label={t('pages.security.optAutoUpdates')}
                 checked={config.enable_auto_updates}
                 onChange={(v) => handleChange('enable_auto_updates', v)}
               />
               <CheckboxItem
-                label="🔐 SSH Härtung"
+                label={t('pages.security.optSsh')}
                 checked={config.enable_ssh_hardening}
                 onChange={(v) => handleChange('enable_ssh_hardening', v)}
               />
               <CheckboxItem
-                label="📝 Audit Logging"
+                label={t('pages.security.optAudit')}
                 checked={config.enable_audit_logging}
                 onChange={(v) => handleChange('enable_audit_logging', v)}
               />
@@ -423,8 +423,8 @@ const SecuritySetup: React.FC = () => {
 
             <div className="mt-8 pt-6 border-t border-slate-600">
               <label className="block mb-2">
-                <span className="font-bold text-white">Offene Ports (Komma-getrennt)</span>
-                <p className="text-sm text-slate-400 mt-1">z.B.: 22,80,443</p>
+                <span className="font-bold text-white">{t('pages.security.portsLabel')}</span>
+                <p className="text-sm text-slate-400 mt-1">{t('pages.security.portsHint')}</p>
               </label>
               <input
                 type="text"
@@ -440,14 +440,14 @@ const SecuritySetup: React.FC = () => {
                 disabled={loading}
                 className="btn-secondary flex-1"
               >
-                🔍 Scan durchführen
+                {t('pages.security.scanBtn')}
               </button>
               <button
                 onClick={applySecurity}
                 disabled={loading}
                 className="btn-primary flex-1"
               >
-                {loading ? '⏳ Sicherheitseinstellungen werden übernommen…' : 'Sicherheitseinstellungen übernehmen'}
+                {loading ? t('pages.security.applying') : t('pages.security.apply')}
               </button>
             </div>
           </div>
@@ -455,26 +455,26 @@ const SecuritySetup: React.FC = () => {
           {/* Aktuelle Installationen */}
           {securityConfig && (
             <div className="card bg-slate-700/50">
-              <h3 className="text-xl font-bold text-white mb-4">Aktuelle Sicherheitseinstellungen</h3>
+              <h3 className="text-xl font-bold text-white mb-4">{t('pages.security.currentTitle')}</h3>
               <div className="space-y-3">
                 <div className="p-3 bg-slate-800/50 rounded">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-semibold">Fail2Ban</span>
                     {securityConfig.fail2ban?.installed && securityConfig.fail2ban?.running ? (
                       <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">
-                        ✅ Installiert & Aktiv
+                        {t('pages.security.instActive')}
                       </span>
                     ) : securityConfig.fail2ban?.installed ? (
                       <span className="px-2 py-1 bg-yellow-900/50 text-yellow-300 rounded text-xs">
-                        ⚠️ Installiert (Inaktiv)
+                        {t('pages.security.instInactive')}
                       </span>
                     ) : (
-                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">❌ Nicht installiert</span>
+                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.security.notInstalledBadge')}</span>
                     )}
                   </div>
                   {securityConfig.fail2ban?.status && securityConfig.fail2ban.status !== "Nicht aktiv" && (
                     <div className="mt-2 text-xs text-slate-400">
-                      <p className="font-semibold mb-1">Status:</p>
+                      <p className="font-semibold mb-1">{t('pages.security.statusLabel')}</p>
                       <p className="font-mono">{securityConfig.fail2ban.status.substring(0, 200)}</p>
                     </div>
                   )}
@@ -484,13 +484,13 @@ const SecuritySetup: React.FC = () => {
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-semibold">UFW Firewall</span>
                     {securityConfig.ufw?.active ? (
-                      <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✅ Aktiv · Installiert</span>
+                      <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.security.ufwActiveInstalled')}</span>
                     ) : securityConfig.ufw?.installed ? (
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">❌ Inaktiv</span>
+                        <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.security.ufwInactive')}</span>
                         <button
                           onClick={async () => {
-                            const sudoPassword = prompt('Sudo-Passwort eingeben:')
+                            const sudoPassword = prompt(t('pages.security.sudoPrompt'))
                             if (sudoPassword) {
                               try {
                                 console.log('🚀 Starte Firewall-Aktivierung...')
@@ -507,7 +507,7 @@ const SecuritySetup: React.FC = () => {
                                 if (data.status === 'success') {
                                   console.log('✅ Firewall erfolgreich aktiviert!')
                                   console.log('📊 Security Config aus Response:', data.security_config?.ufw)
-                                  toast.success('Firewall aktiviert!')
+                                  toast.success(t('pages.security.fwActivated'))
                                   
                                   // Setze Security-Config direkt aus der Response (falls vorhanden)
                                   if (data.security_config) {
@@ -540,7 +540,7 @@ const SecuritySetup: React.FC = () => {
                                   }, 1000)
                                 } else {
                                   console.error('❌ Firewall-Aktivierung fehlgeschlagen!')
-                                  console.error('Status:', data.status)
+                                  console.error(t('pages.security.statusLabel'), data.status)
                                   console.error('Message:', data.message)
                                   
                                   // Zeige ALLE Debug-Informationen
@@ -568,32 +568,32 @@ const SecuritySetup: React.FC = () => {
                                   }
                                   
                                   if (data.requires_sudo_password) {
-                                    toast.error('Sudo-Passwort erforderlich')
+                                    toast.error(t('pages.security.sudoRequired'))
                                   } else if (data.requires_installation) {
-                                    toast.error('UFW ist nicht installiert')
+                                    toast.error(t('pages.security.ufwNotInstalledErr'))
                                   } else {
-                                    toast.error(data.message || 'Fehler', {
+                                    toast.error(data.message || t('pages.security.errGeneric'), {
                                       duration: 5000,
                                     })
                                   }
                                 }
                               } catch (error) {
                                 console.error('💥 Exception beim Aktivieren:', error)
-                                toast.error('Fehler beim Aktivieren')
+                                toast.error(t('pages.security.errActivate'))
                               }
                             }
                           }}
                           className="px-3 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded text-xs transition-colors"
                         >
-                          Aktivieren
+                          {t('pages.security.activate')}
                         </button>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">❌ Nicht installiert</span>
+                        <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.security.notInstalledBadge')}</span>
                         <button
                           onClick={async () => {
-                            const sudoPassword = prompt('Sudo-Passwort eingeben:')
+                            const sudoPassword = prompt(t('pages.security.sudoPrompt'))
                             if (sudoPassword) {
                               try {
                                 const response = await fetchApi('/api/security/firewall/install', {
@@ -603,33 +603,33 @@ const SecuritySetup: React.FC = () => {
                                 })
                                 const data = await response.json()
                                 if (data.status === 'success') {
-                                  toast.success('UFW installiert!')
+                                  toast.success(t('pages.security.ufwInstalled'))
                                   // Security-Config neu laden
                                   await loadSecurityStatus()
                                   // Scan neu ausführen
                                   await runSecurityScan()
                                 } else {
                                   if (data.requires_sudo_password) {
-                                    toast.error('Sudo-Passwort erforderlich')
+                                    toast.error(t('pages.security.sudoRequired'))
                                   } else {
-                                    toast.error(data.message || 'Fehler')
+                                    toast.error(data.message || t('pages.security.errGeneric'))
                                   }
                                 }
                               } catch (error) {
-                                toast.error('Fehler beim Installieren')
+                                toast.error(t('pages.security.errInstall'))
                               }
                             }
                           }}
                           className="px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs transition-colors"
                         >
-                          Installieren
+                          {t('pages.security.install')}
                         </button>
                       </div>
                     )}
                   </div>
                   {securityConfig.ufw?.active && securityConfig.ufw?.status && (
                     <div className="mt-2 text-xs text-slate-400">
-                      <p className="font-semibold mb-1">Firewall-Status:</p>
+                      <p className="font-semibold mb-1">{t('pages.security.fwStatus')}</p>
                       <div className="space-y-1 max-h-32 overflow-y-auto font-mono bg-slate-900/50 p-2 rounded">
                         {securityConfig.ufw.status.split('\n').slice(0, 10).map((line: string, i: number) => (
                           <div key={i}>{line}</div>
@@ -639,7 +639,7 @@ const SecuritySetup: React.FC = () => {
                   )}
                   {securityConfig.ufw?.rules && securityConfig.ufw.rules.length > 0 && (
                     <div className="mt-2 text-xs text-slate-400">
-                      <p className="font-semibold mb-1">Firewall-Regeln:</p>
+                      <p className="font-semibold mb-1">{t('pages.security.fwRules')}</p>
                       <div className="space-y-1 max-h-32 overflow-y-auto font-mono bg-slate-900/50 p-2 rounded">
                         {securityConfig.ufw.rules.slice(0, 10).map((rule: string, i: number) => (
                           <div key={i}>{rule}</div>
@@ -659,13 +659,13 @@ const SecuritySetup: React.FC = () => {
                         }}
                         className="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded text-xs transition-colors mb-2"
                       >
-                        {showRuleEditor ? '🔒 Editor schließen' : '✏️ Regeln bearbeiten'}
+                        {showRuleEditor ? t('pages.security.closeEditor') : t('pages.security.editRules')}
                       </button>
                       
                       {showRuleEditor && (
                         <div className="mt-2 space-y-3">
                           <div>
-                            <label className="block text-xs text-slate-300 mb-1">Neue Regel hinzufügen:</label>
+                            <label className="block text-xs text-slate-300 mb-1">{t('pages.security.addRuleLabel')}</label>
                             <div className="flex gap-2">
                               <select
                                 value={newRule.direction}
@@ -680,18 +680,18 @@ const SecuritySetup: React.FC = () => {
                                 type="text"
                                 value={newRule.rule}
                                 onChange={(e) => setNewRule({ ...newRule, rule: e.target.value })}
-                                placeholder="z.B. 22/tcp, 80/tcp, from 192.168.1.0/24"
+                                placeholder={t('pages.security.rulePlaceholder')}
                                 className="flex-1 px-2 py-1 bg-slate-700 text-slate-200 rounded text-xs"
                               />
                               <button
                                 onClick={addFirewallRule}
                                 className="px-3 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs"
                               >
-                                Hinzufügen
+                                {t('pages.security.add')}
                               </button>
                             </div>
                             <p className="text-xs text-slate-500 mt-1">
-                              Beispiele: <code className="bg-slate-900 px-1 rounded">22/tcp</code>, <code className="bg-slate-900 px-1 rounded">80,443/tcp</code>, <code className="bg-slate-900 px-1 rounded">from 192.168.1.0/24</code>
+                              {t('pages.security.examples')} <code className="bg-slate-900 px-1 rounded">22/tcp</code>, <code className="bg-slate-900 px-1 rounded">80,443/tcp</code>, <code className="bg-slate-900 px-1 rounded">from 192.168.1.0/24</code>
                             </p>
                             {firewallRuleDiagnosis && (
                               <div className="mt-3 space-y-2">
@@ -708,7 +708,7 @@ const SecuritySetup: React.FC = () => {
                           </div>
                           
                           <div>
-                            <label className="block text-xs text-slate-300 mb-1">Aktuelle Regeln:</label>
+                            <label className="block text-xs text-slate-300 mb-1">{t('pages.security.currentRules')}</label>
                             <div className="max-h-48 overflow-y-auto font-mono bg-slate-900/50 p-2 rounded text-xs">
                               {firewallRules ? (
                                 firewallRules.split('\n').map((line: string, i: number) => {
@@ -722,7 +722,7 @@ const SecuritySetup: React.FC = () => {
                                         <button
                                           onClick={() => deleteFirewallRule(ruleNum)}
                                           className="ml-auto px-2 py-0.5 bg-red-600 hover:bg-red-700 text-white rounded text-xs flex-shrink-0"
-                                          title="Regel löschen"
+                                          title={t('pages.security.deleteRule')}
                                         >
                                           🗑️
                                         </button>
@@ -731,7 +731,7 @@ const SecuritySetup: React.FC = () => {
                                   )
                                 })
                               ) : (
-                                <p className="text-slate-500">Lade Regeln...</p>
+                                <p className="text-slate-500">{t('pages.security.loadingRules')}</p>
                               )}
                             </div>
                           </div>
@@ -743,18 +743,18 @@ const SecuritySetup: React.FC = () => {
 
                 <div className="p-3 bg-slate-800/50 rounded">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-semibold">SSH Härtung</span>
+                    <span className="font-semibold">{t('pages.security.sshTitle')}</span>
                     {securityConfig.ssh_hardening?.enabled ? (
                       <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">
-                        ✅ Aktiviert
+                        {t('pages.security.enabledBadge')}
                       </span>
                     ) : (
-                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">❌ Nicht aktiviert</span>
+                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.security.notEnabledBadge')}</span>
                     )}
                   </div>
                   {securityConfig.ssh_hardening?.checks && securityConfig.ssh_hardening.checks.length > 0 && (
                     <div className="mt-2 text-xs text-slate-400">
-                      <p className="font-semibold mb-1">Aktivierte Maßnahmen:</p>
+                      <p className="font-semibold mb-1">{t('pages.security.measures')}</p>
                       <ul className="list-disc list-inside">
                         {securityConfig.ssh_hardening.checks.map((check: string, i: number) => (
                           <li key={i}>{check}</li>
@@ -769,20 +769,20 @@ const SecuritySetup: React.FC = () => {
                     <span className="font-semibold">Audit Logging</span>
                     {securityConfig.audit_logging?.enabled ? (
                       <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">
-                        ✅ Aktiviert
+                        {t('pages.security.enabledBadge')}
                       </span>
                     ) : securityConfig.audit_logging?.installed ? (
                       <span className="px-2 py-1 bg-yellow-900/50 text-yellow-300 rounded text-xs">
-                        ⚠️ Installiert (Inaktiv)
+                        {t('pages.security.instInactive')}
                       </span>
                     ) : (
-                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">❌ Nicht installiert</span>
+                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.security.notInstalledBadge')}</span>
                     )}
                   </div>
                   {securityConfig.audit_logging?.rules_configured && (
                     <div className="mt-2 text-xs text-slate-400">
-                      <p className="font-semibold mb-1">Status:</p>
-                      <p>Audit-Regeln konfiguriert</p>
+                      <p className="font-semibold mb-1">{t('pages.security.statusLabel')}</p>
+                      <p>{t('pages.security.auditRules')}</p>
                     </div>
                   )}
                 </div>
@@ -799,11 +799,11 @@ const SecuritySetup: React.FC = () => {
                       Auto-Updates
                     </span>
                     {securityConfig.auto_updates?.installed && securityConfig.auto_updates?.enabled ? (
-                      <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✅ Installiert & Aktiviert</span>
+                      <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.security.autoInstEnabled')}</span>
                     ) : securityConfig.auto_updates?.installed ? (
-                      <span className="px-2 py-1 bg-yellow-900/50 text-yellow-300 rounded text-xs">⚠️ Installiert (Nicht aktiviert)</span>
+                      <span className="px-2 py-1 bg-yellow-900/50 text-yellow-300 rounded text-xs">{t('pages.security.autoInstNotEnabled')}</span>
                     ) : (
-                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">❌ Nicht installiert</span>
+                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.security.notInstalledBadge')}</span>
                     )}
                   </div>
                 </div>
@@ -814,18 +814,18 @@ const SecuritySetup: React.FC = () => {
           {/* Scan Results */}
           {scanResults && (
             <div className="card bg-slate-700/50">
-              <h3 className="text-xl font-bold text-white mb-4">Scan Ergebnisse</h3>
+              <h3 className="text-xl font-bold text-white mb-4">{t('pages.security.scanResultsTitle')}</h3>
               <div className="space-y-2">
                 {scanResults.fail2ban && (
                   <div className="p-3 bg-slate-800/50 rounded mb-3">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-semibold">Fail2Ban Status</span>
+                      <span className="font-semibold">{t('pages.security.f2bStatus')}</span>
                       {scanResults.fail2ban.installed ? (
                         <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">
-                          {scanResults.fail2ban.running ? '✅ Installiert & Aktiv' : '⚠️ Installiert (Inaktiv)'}
+                          {scanResults.fail2ban.running ? t('pages.security.instActive') : t('pages.security.instInactive')}
                         </span>
                       ) : (
-                        <span className="px-2 py-1 bg-red-900/50 text-red-300 rounded text-xs">❌ Nicht installiert</span>
+                        <span className="px-2 py-1 bg-red-900/50 text-red-300 rounded text-xs">{t('pages.security.notInstalledBadge')}</span>
                       )}
                     </div>
                     {scanResults.fail2ban.status && (
@@ -836,7 +836,7 @@ const SecuritySetup: React.FC = () => {
                 
                 {scanResults.open_ports && scanResults.open_ports.length > 0 && (
                   <div className="p-3 bg-slate-800/50 rounded mb-3">
-                    <span className="font-semibold block mb-2">Offene Ports:</span>
+                    <span className="font-semibold block mb-2">{t('pages.security.openPorts')}</span>
                     <div className="flex flex-wrap gap-2">
                       {scanResults.open_ports.map((port: string, i: number) => (
                         <span key={i} className="px-2 py-1 bg-blue-900/50 text-blue-300 rounded text-xs">{port}</span>
@@ -847,7 +847,7 @@ const SecuritySetup: React.FC = () => {
 
                 {scanResults.closed_ports && scanResults.closed_ports.length > 0 && (
                   <div className="p-3 bg-slate-800/50 rounded mb-3">
-                    <span className="font-semibold block mb-2">Geschlossene Ports (UFW):</span>
+                    <span className="font-semibold block mb-2">{t('pages.security.closedPorts')}</span>
                     <div className="text-xs text-slate-400 space-y-1">
                       {scanResults.closed_ports.slice(0, 5).map((rule: string, i: number) => (
                         <div key={i}>{rule}</div>
@@ -858,29 +858,29 @@ const SecuritySetup: React.FC = () => {
 
                 {scanResults.updates && scanResults.updates.total > 0 && (
                   <div className="p-3 bg-slate-800/50 rounded mb-3">
-                    <span className="font-semibold block mb-2">Verfügbare Updates ({scanResults.updates.total}):</span>
+                    <span className="font-semibold block mb-2">{t('pages.security.updatesAvail', { total: scanResults.updates.total })}</span>
                     <div className="grid grid-cols-4 gap-2 text-xs">
                       {scanResults.updates.categories.security > 0 && (
                         <div className="p-2 bg-red-900/30 border border-red-600/50 rounded">
-                          <span className="font-semibold text-red-300">🔒 Sicherheit</span>
+                          <span className="font-semibold text-red-300">{t('pages.security.catSecurity')}</span>
                           <p className="text-white mt-1">{scanResults.updates.categories.security}</p>
                         </div>
                       )}
                       {scanResults.updates.categories.critical > 0 && (
                         <div className="p-2 bg-orange-900/30 border border-orange-600/50 rounded">
-                          <span className="font-semibold text-orange-300">⚠️ Kritisch</span>
+                          <span className="font-semibold text-orange-300">{t('pages.security.catCritical')}</span>
                           <p className="text-white mt-1">{scanResults.updates.categories.critical}</p>
                         </div>
                       )}
                       {scanResults.updates.categories.necessary > 0 && (
                         <div className="p-2 bg-yellow-900/30 border border-yellow-600/50 rounded">
-                          <span className="font-semibold text-yellow-300">📦 Notwendig</span>
+                          <span className="font-semibold text-yellow-300">{t('pages.security.catNecessary')}</span>
                           <p className="text-white mt-1">{scanResults.updates.categories.necessary}</p>
                         </div>
                       )}
                       {scanResults.updates.categories.optional > 0 && (
                         <div className="p-2 bg-blue-900/30 border border-blue-600/50 rounded">
-                          <span className="font-semibold text-blue-300">📋 Optional</span>
+                          <span className="font-semibold text-blue-300">{t('pages.security.catOptional')}</span>
                           <p className="text-white mt-1">{scanResults.updates.categories.optional}</p>
                         </div>
                       )}
@@ -909,21 +909,21 @@ const SecuritySetup: React.FC = () => {
                               ? 'bg-green-900/50 text-green-300' 
                               : 'bg-red-900/50 text-white'
                           }`}>
-                            {value.installed ? 'Installiert' : 'Nicht installiert'}
+                            {value.installed ? t('pages.security.installedShort') : t('pages.security.notInstalledShort')}
                           </span>
                         )}
                         {value.running !== undefined && (
                           <span className={`px-2 py-1 rounded text-xs ${
                             value.running ? 'bg-green-900/50 text-green-300' : 'bg-yellow-900/50 text-yellow-300'
                           }`}>
-                            {value.running ? 'Läuft' : 'Stoppt'}
+                            {value.running ? t('pages.security.running') : t('pages.security.stopped')}
                           </span>
                         )}
                         {value.active !== undefined && (
                           <span className={`px-2 py-1 rounded text-xs ${
                             value.active ? 'bg-green-900/50 text-green-300' : 'bg-yellow-900/50 text-yellow-300'
                           }`}>
-                            {value.active ? 'Aktiv' : 'Inaktiv'}
+                            {value.active ? t('pages.security.activeShort') : t('pages.security.inactiveShort')}
                           </span>
                         )}
                       </div>
@@ -946,28 +946,28 @@ const SecuritySetup: React.FC = () => {
           <div className="card bg-gradient-to-br from-red-900/30 to-red-900/10 border-red-500/50">
             <h3 className="text-lg font-bold text-red-300 mb-3 flex items-center gap-2">
               <AlertCircle size={20} />
-              Wichtig
+              {t('pages.security.importantTitle')}
             </h3>
             <ul className="text-sm text-slate-300 space-y-2">
-              <li>• Sicherungsoptionen sind standard empfohlen</li>
-              <li>• SSH-Schlüssel sind sicherer als Passwörter</li>
-              <li>• Firewall blockiert alle Eingänge außer offenen Ports</li>
-              <li>• Updates werden automatisch nachts ausgeführt</li>
+              <li>{t('pages.security.imp1')}</li>
+              <li>{t('pages.security.imp2')}</li>
+              <li>{t('pages.security.imp3')}</li>
+              <li>{t('pages.security.imp4')}</li>
             </ul>
           </div>
 
           <div className="card bg-gradient-to-br from-sky-900/30 to-sky-900/10 border-sky-500/50">
-            <h3 className="text-lg font-bold text-sky-300 mb-3">Empfohlene Einstellungen</h3>
+            <h3 className="text-lg font-bold text-sky-300 mb-3">{t('pages.security.recTitle')}</h3>
             <ul className="text-sm text-slate-300 space-y-2">
-              <li>✓ Alle Optionen aktivieren</li>
-              <li>✓ Standard Ports (22, 80, 443)</li>
-              <li>✓ Nur notwendige Ports öffnen</li>
-              <li>✓ Regelmäßige Sicherheit-Scans</li>
+              <li>{t('pages.security.rec1')}</li>
+              <li>{t('pages.security.rec2')}</li>
+              <li>{t('pages.security.rec3')}</li>
+              <li>{t('pages.security.rec4')}</li>
             </ul>
           </div>
 
           <div className="card">
-            <h3 className="text-lg font-bold text-white mb-3">Port-Referenz</h3>
+            <h3 className="text-lg font-bold text-white mb-3">{t('pages.security.portRef')}</h3>
             <div className="text-sm text-slate-300 space-y-1">
               <p><span className="font-semibold">22</span> - SSH</p>
               <p><span className="font-semibold">80</span> - HTTP</p>

@@ -69,20 +69,20 @@ const WebServerSetup: React.FC = () => {
   }
 
   const serverTypes = [
-    { id: 'nginx', label: '⚡ Nginx', desc: 'Schnell & Leicht' },
-    { id: 'apache', label: '🪚 Apache', desc: 'Vollgepackt & Flexibel' },
+    { id: 'nginx', label: '⚡ Nginx', desc: t('pages.webserver.nginx.desc') },
+    { id: 'apache', label: '🪚 Apache', desc: t('pages.webserver.apache.desc') },
   ]
 
   const cms_options = [
-    { id: 'wordpress', label: '📰 WordPress', desc: 'Blog & CMS', docsLink: 'https://wordpress.org/documentation/' },
-    { id: 'drupal', label: '🌳 Drupal', desc: 'Enterprise CMS', docsLink: 'https://www.drupal.org/docs' },
-    { id: 'nextcloud', label: '☁️ Nextcloud', desc: 'Cloud-Speicher', docsLink: 'https://docs.nextcloud.com/' },
-    { id: null, label: '❌ Keine CMS', desc: 'Nur Webserver' },
+    { id: 'wordpress', label: '📰 WordPress', desc: t('pages.webserver.cms.wordpress.desc'), docsLink: 'https://wordpress.org/documentation/' },
+    { id: 'drupal', label: '🌳 Drupal', desc: t('pages.webserver.cms.drupal.desc'), docsLink: 'https://www.drupal.org/docs' },
+    { id: 'nextcloud', label: '☁️ Nextcloud', desc: t('pages.webserver.cms.nextcloud.desc'), docsLink: 'https://docs.nextcloud.com/' },
+    { id: null, label: t('pages.webserver.cms.none.label'), desc: t('pages.webserver.cms.none.desc') },
   ]
 
   const webadmin_options = [
-    { id: 'cockpit', label: '🎛️ Cockpit', desc: 'Modern & Einfach (Port 9090)', docsLink: 'https://cockpit-project.org/documentation.html' },
-    { id: 'webmin', label: '⚙️ Webmin', desc: 'Umfangreich (Port 10000)', docsLink: 'https://webmin.com/docs.html' },
+    { id: 'cockpit', label: '🎛️ Cockpit', desc: t('pages.webserver.webadmin.cockpit.desc'), docsLink: 'https://cockpit-project.org/documentation.html' },
+    { id: 'webmin', label: '⚙️ Webmin', desc: t('pages.webserver.webadmin.webmin.desc'), docsLink: 'https://webmin.com/docs.html' },
   ]
   
   const serverDocs = {
@@ -92,9 +92,9 @@ const WebServerSetup: React.FC = () => {
 
   const applyConfig = async () => {
     // Prüfe ob sudo-Passwort benötigt wird
-    const sudoPassword = prompt('Sudo-Passwort eingeben (für Installation/Konfiguration):')
+    const sudoPassword = prompt(t('pages.webserver.sudoPrompt'))
     if (!sudoPassword) {
-      toast.error('Sudo-Passwort erforderlich')
+      toast.error(t('pages.webserver.sudoRequired'))
       return
     }
     
@@ -113,7 +113,7 @@ const WebServerSetup: React.FC = () => {
       
       if (data.status === 'success') {
         setWebserverDiagnosis(null)
-        toast.success('Webserver konfiguriert!')
+        toast.success(t('pages.webserver.configured'))
         if (data.results && data.results.length > 0) {
           console.log('Konfigurations-Ergebnisse:', data.results)
         }
@@ -122,9 +122,9 @@ const WebServerSetup: React.FC = () => {
       } else {
         if (data.requires_sudo_password) {
           setWebserverDiagnosis(null)
-          toast.error('Sudo-Passwort erforderlich')
+          toast.error(t('pages.webserver.sudoRequired'))
         } else {
-          toast.error(data.message || 'Fehler bei der Konfiguration')
+          toast.error(data.message || t('pages.webserver.configError'))
           void fetchWebserverConfigureDiagnosis(String(data.message || ''), {
             server_type: config.server_type,
             requires_sudo_password: false,
@@ -133,7 +133,7 @@ const WebServerSetup: React.FC = () => {
       }
       console.log(data)
     } catch (error) {
-      toast.error('Fehler bei der Konfiguration')
+      toast.error(t('pages.webserver.configError'))
       console.error(error)
       void fetchWebserverConfigureDiagnosis(
         String(error instanceof Error ? error.message : ''),
@@ -161,7 +161,7 @@ const WebServerSetup: React.FC = () => {
             <div className="flex items-center gap-2">
               <p className="font-bold text-white">{item.label}</p>
               {isInstalled && (
-                <span className="px-2 py-0.5 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+                <span className="px-2 py-0.5 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.webserver.installed')}</span>
               )}
             </div>
             <p className="text-sm text-slate-400 mt-1">{item.desc}</p>
@@ -174,7 +174,7 @@ const WebServerSetup: React.FC = () => {
                   onClick={(e) => e.stopPropagation()}
                   className="px-3 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded text-xs transition-colors"
                 >
-                  🔗 Öffnen
+                  {t('pages.webserver.open')}
                 </a>
               )}
               {docsLink && (
@@ -185,7 +185,7 @@ const WebServerSetup: React.FC = () => {
                   onClick={(e) => e.stopPropagation()}
                   className="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs transition-colors"
                 >
-                  📖 Dokumentation
+                  {t('pages.webserver.docs')}
                 </a>
               )}
             </div>
@@ -239,7 +239,7 @@ const WebServerSetup: React.FC = () => {
         />
         <span className="font-medium flex-1">{label}</span>
         {isInstalled && (
-          <span className="px-2 py-0.5 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+          <span className="px-2 py-0.5 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.webserver.installed')}</span>
         )}
       </label>
     )
@@ -251,10 +251,10 @@ const WebServerSetup: React.FC = () => {
         <div className="page-title-category mb-2 inline-flex">
           <h1 className="flex items-center gap-3">
             <Globe className="text-purple-500" />
-            Webserver Konfiguration
+            {t('pages.webserver.title')}
           </h1>
         </div>
-        <p className="text-slate-400">Webserver – {pageSubtitleLabel}</p>
+        <p className="text-slate-400">{t('pages.webserver.subtitle', { platform: pageSubtitleLabel })}</p>
       </div>
 
       <PandaRail>
@@ -266,8 +266,8 @@ const WebServerSetup: React.FC = () => {
           showTrafficLight
           trafficLightPosition="bottom-right"
           status={webCompanionStatus}
-          title="Webserver-Begleiter"
-          subtitle="Nginx/Apache, SSL und CMS – der Panda steht für diesen Bereich. Die Ampel orientiert sich am gewählten Stack (läuft / installiert aber gestoppt / Hinweis)."
+          title={t('pages.webserver.companion.title')}
+          subtitle={t('pages.webserver.companion.subtitle')}
         />
       </PandaRail>
 
@@ -281,7 +281,7 @@ const WebServerSetup: React.FC = () => {
             }`}
           >
             <LayoutDashboard size={18} />
-            Übersicht
+            {t('pages.webserver.tab.overview')}
             {activeTab === 'overview' && (
               <motion.div
                 layoutId="webServerActiveTab"
@@ -298,7 +298,7 @@ const WebServerSetup: React.FC = () => {
             }`}
           >
             <Sliders size={18} />
-            Konfiguration
+            {t('pages.webserver.tab.config')}
             {activeTab === 'config' && (
               <motion.div
                 layoutId="webServerActiveTab"
@@ -321,12 +321,12 @@ const WebServerSetup: React.FC = () => {
       >
         {activeTab === 'overview' && !webserverStatus && (
           <div className="card bg-slate-700/50">
-            <p className="text-slate-400">Status wird geladen…</p>
+            <p className="text-slate-400">{t('pages.webserver.statusLoading')}</p>
           </div>
         )}
         {activeTab === 'overview' && webserverStatus && (
           <div className="card bg-slate-700/50">
-            <h2 className="text-2xl font-bold text-white mb-4">Aktuelle Installationen</h2>
+            <h2 className="text-2xl font-bold text-white mb-4">{t('pages.webserver.currentInstalls')}</h2>
               
               <div className="grid md:grid-cols-2 gap-4 mb-4">
                 <div className="p-4 bg-slate-800/50 rounded-lg">
@@ -338,10 +338,10 @@ const WebServerSetup: React.FC = () => {
                           ? 'bg-green-900/50 text-green-300' 
                           : 'bg-yellow-900/50 text-yellow-300'
                       }`}>
-                        {webserverStatus.nginx.running ? '✅ Installiert & Läuft' : '⚠️ Installiert (Stoppt)'}
+                        {webserverStatus.nginx.running ? t('pages.webserver.runningInstalled') : t('pages.webserver.stoppedInstalled')}
                       </span>
                     ) : (
-                      <span className="px-2 py-1 bg-red-900/50 text-red-300 rounded text-xs">❌ Nicht installiert</span>
+                      <span className="px-2 py-1 bg-red-900/50 text-red-300 rounded text-xs">{t('pages.webserver.notInstalledIcon')}</span>
                     )}
                   </div>
                 </div>
@@ -355,10 +355,10 @@ const WebServerSetup: React.FC = () => {
                           ? 'bg-green-900/50 text-green-300' 
                           : 'bg-yellow-900/50 text-yellow-300'
                       }`}>
-                        {webserverStatus.apache.running ? '✅ Installiert & Läuft' : '⚠️ Installiert (Stoppt)'}
+                        {webserverStatus.apache.running ? t('pages.webserver.runningInstalled') : t('pages.webserver.stoppedInstalled')}
                       </span>
                     ) : (
-                      <span className="px-2 py-1 bg-red-900/50 text-red-300 rounded text-xs">❌ Nicht installiert</span>
+                      <span className="px-2 py-1 bg-red-900/50 text-red-300 rounded text-xs">{t('pages.webserver.notInstalledIcon')}</span>
                     )}
                   </div>
                 </div>
@@ -366,7 +366,7 @@ const WebServerSetup: React.FC = () => {
 
               {webserverStatus.network?.ips && webserverStatus.network.ips.length > 0 && (
                 <div className="p-4 bg-slate-800/50 rounded-lg mb-4">
-                  <span className="font-semibold block mb-2">IP-Adressen:</span>
+                  <span className="font-semibold block mb-2">{t('pages.webserver.ipAddresses')}</span>
                   <div className="flex flex-wrap gap-2">
                     {webserverStatus.network.ips.map((ip: string, i: number) => (
                       <span key={i} className="px-3 py-1 bg-blue-900/50 text-blue-300 rounded text-sm font-mono">
@@ -380,14 +380,14 @@ const WebServerSetup: React.FC = () => {
               {webserverStatus.pi_installer && (
                 <div className="p-4 bg-slate-800/50 rounded-lg mb-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold">🚀 Diese Anwendung</span>
+                    <span className="font-semibold">{t('pages.webserver.thisApp')}</span>
                     <a
                       href={webserverStatus.pi_installer.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded text-sm transition-colors"
                     >
-                      🔗 Öffnen
+                      {t('pages.webserver.open')}
                     </a>
                   </div>
                   <p className="text-xs text-slate-400 mt-1">{webserverStatus.pi_installer.url}</p>
@@ -396,7 +396,7 @@ const WebServerSetup: React.FC = () => {
 
               {webserverStatus.website_names && webserverStatus.website_names.length > 0 && (
                 <div className="p-4 bg-slate-800/50 rounded-lg mb-4">
-                  <span className="font-semibold block mb-2">🌐 Website-Namen:</span>
+                  <span className="font-semibold block mb-2">{t('pages.webserver.websiteNames')}</span>
                   <div className="flex flex-wrap gap-2">
                     {webserverStatus.website_names.map((name: string, i: number) => (
                       <span key={i} className="px-3 py-1 bg-green-900/50 text-green-300 rounded text-sm">
@@ -409,17 +409,17 @@ const WebServerSetup: React.FC = () => {
 
               {webserverStatus.installed_cms && (
                 <div className="p-4 bg-slate-800/50 rounded-lg mb-4">
-                  <span className="font-semibold block mb-2">Installierte CMS & Apps:</span>
+                  <span className="font-semibold block mb-2">{t('pages.webserver.installedCms')}</span>
                   <div className="space-y-2">
                     {webserverStatus.installed_cms.wordpress && (
                       <div className="p-2 bg-green-900/20 border border-green-600/50 rounded">
                         <div className="flex items-center justify-between">
                           <span className="text-green-300 font-semibold">📰 WordPress</span>
-                          <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+                          <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.webserver.installed')}</span>
                         </div>
                         {webserverStatus.installed_cms.wordpress.plugins && webserverStatus.installed_cms.wordpress.plugins.length > 0 && (
                           <div className="mt-2">
-                            <p className="text-xs text-slate-400 mb-1">Plugins ({webserverStatus.installed_cms.wordpress.plugins.length}):</p>
+                            <p className="text-xs text-slate-400 mb-1">{t('pages.webserver.plugins', { count: webserverStatus.installed_cms.wordpress.plugins.length })}</p>
                             <div className="flex flex-wrap gap-1">
                               {webserverStatus.installed_cms.wordpress.plugins.slice(0, 5).map((plugin: string, i: number) => (
                                 <span key={i} className="px-2 py-0.5 bg-slate-700/50 text-slate-300 rounded text-xs">
@@ -434,13 +434,13 @@ const WebServerSetup: React.FC = () => {
                     {webserverStatus.installed_cms.nextcloud && (
                       <div className="p-2 bg-green-900/20 border border-green-600/50 rounded">
                         <span className="text-green-300 font-semibold">☁️ Nextcloud</span>
-                        <span className="ml-2 px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+                        <span className="ml-2 px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.webserver.installed')}</span>
                       </div>
                     )}
                     {webserverStatus.installed_cms.drupal && (
                       <div className="p-2 bg-green-900/20 border border-green-600/50 rounded">
                         <span className="text-green-300 font-semibold">🌳 Drupal</span>
-                        <span className="ml-2 px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+                        <span className="ml-2 px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.webserver.installed')}</span>
                       </div>
                     )}
                   </div>
@@ -449,7 +449,7 @@ const WebServerSetup: React.FC = () => {
 
               {webserverStatus.websites && webserverStatus.websites.length > 0 && (
                 <div className="p-4 bg-slate-800/50 rounded-lg mb-4">
-                  <span className="font-semibold block mb-2">Erkannte Websites/Apps:</span>
+                  <span className="font-semibold block mb-2">{t('pages.webserver.detectedSites')}</span>
                   <div className="space-y-1">
                     {webserverStatus.websites.map((site: string, i: number) => (
                       <div key={i} className="p-2 bg-slate-700/30 rounded text-sm font-mono text-slate-300">
@@ -470,15 +470,15 @@ const WebServerSetup: React.FC = () => {
                           ? 'bg-green-900/50 text-green-300' 
                           : 'bg-yellow-900/50 text-yellow-300'
                       }`}>
-                        {webserverStatus.cockpit.running ? '✅ Installiert & Läuft' : '⚠️ Installiert (Stoppt)'}
+                        {webserverStatus.cockpit.running ? t('pages.webserver.runningInstalled') : t('pages.webserver.stoppedInstalled')}
                       </span>
                     ) : (
-                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">❌ Nicht installiert</span>
+                      <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.webserver.notInstalledIcon')}</span>
                     )}
                   </div>
                   {webserverStatus.cockpit.port && webserverStatus.cockpit.installed && (
                     <div className="mt-2 flex items-center gap-2">
-                      <p className="text-xs text-slate-400">Port: {webserverStatus.cockpit.port}</p>
+                      <p className="text-xs text-slate-400">{t('pages.webserver.port', { port: webserverStatus.cockpit.port })}</p>
                       {webserverStatus.network?.ips?.[0] && (
                         <a
                           href={`http://${webserverStatus.network.ips[0]}:${webserverStatus.cockpit.port}`}
@@ -486,7 +486,7 @@ const WebServerSetup: React.FC = () => {
                           rel="noopener noreferrer"
                           className="px-2 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded text-xs transition-colors"
                         >
-                          🔗 Öffnen
+                          {t('pages.webserver.open')}
                         </a>
                       )}
                     </div>
@@ -497,22 +497,22 @@ const WebServerSetup: React.FC = () => {
               {/* Webmin (Webadmin) – immer anzeigen, Nachinstall/Deinstall */}
               <div className="p-4 bg-slate-800/50 rounded-lg mb-4">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="font-semibold">⚙️ Webmin (Webadmin-Panel)</span>
+                  <span className="font-semibold">{t('pages.webserver.webminTitle')}</span>
                   {webserverStatus?.webmin?.installed ? (
                     <span className={`px-2 py-1 rounded text-xs ${
                       webserverStatus.webmin.running 
                         ? 'bg-green-900/50 text-green-300' 
                         : 'bg-yellow-900/50 text-yellow-300'
                     }`}>
-                      {webserverStatus.webmin.running ? '✅ Installiert & Läuft' : '⚠️ Installiert (Stoppt)'}
+                      {webserverStatus.webmin.running ? t('pages.webserver.runningInstalled') : t('pages.webserver.stoppedInstalled')}
                     </span>
                   ) : (
-                    <span className="px-2 py-1 bg-slate-600 text-slate-300 rounded text-xs">Nicht installiert</span>
+                    <span className="px-2 py-1 bg-slate-600 text-slate-300 rounded text-xs">{t('pages.webserver.notInstalled')}</span>
                   )}
                 </div>
                 {(webserverStatus?.webmin?.port && webserverStatus?.webmin?.installed) && (
                   <div className="mt-2 flex items-center gap-2 flex-wrap">
-                    <p className="text-xs text-slate-400">Port: {webserverStatus.webmin.port}</p>
+                    <p className="text-xs text-slate-400">{t('pages.webserver.port', { port: webserverStatus.webmin.port })}</p>
                     {webserverStatus?.network?.ips?.[0] && (
                       <a
                         href={`http://${webserverStatus.network.ips[0]}:${webserverStatus.webmin.port}`}
@@ -520,17 +520,17 @@ const WebServerSetup: React.FC = () => {
                         rel="noopener noreferrer"
                         className="px-2 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded text-xs transition-colors"
                       >
-                        🔗 Öffnen
+                        {t('pages.webserver.open')}
                       </a>
                     )}
                   </div>
                 )}
-                <p className="text-xs text-slate-500 mt-1">Webmin: Systemadministration per Browser (Port 10000). Über „Webadmin auswählen“ unten: Nachinstallieren oder Konfiguration anpassen.</p>
+                <p className="text-xs text-slate-500 mt-1">{t('pages.webserver.webminHint')}</p>
               </div>
 
               {webserverStatus.webserver_ports && webserverStatus.webserver_ports.length > 0 && (
                 <div className="p-4 bg-slate-800/50 rounded-lg mt-4">
-                  <span className="font-semibold block mb-2">Webserver Ports:</span>
+                  <span className="font-semibold block mb-2">{t('pages.webserver.webserverPorts')}</span>
                   <div className="text-xs text-slate-400 space-y-1">
                     {webserverStatus.webserver_ports.slice(0, 5).map((port: string, i: number) => (
                       <div key={i} className="font-mono">{port}</div>
@@ -546,7 +546,7 @@ const WebServerSetup: React.FC = () => {
             <div className="lg:col-span-3 space-y-8">
               {/* Server Type Selection */}
               <div className="card">
-                <h2 className="text-2xl font-bold text-white mb-4">Webserver Typ</h2>
+                <h2 className="text-2xl font-bold text-white mb-4">{t('pages.webserver.serverType')}</h2>
                 <div className="grid md:grid-cols-2 gap-4">
                   {serverTypes.map((server) => (
                     <SelectCard
@@ -564,22 +564,22 @@ const WebServerSetup: React.FC = () => {
               <div className="card">
                 <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
                   <Lock size={24} />
-                  Sicherheit
+                  {t('pages.webserver.security')}
                 </h2>
                 <div className="space-y-3">
                   <CheckboxItem
-                    label="🔒 SSL/TLS mit Let's Encrypt"
+                    label={t('pages.webserver.opt.ssl')}
                     checked={config.enable_ssl}
                     onChange={(v) => setConfig({ ...config, enable_ssl: v })}
                   />
                   <CheckboxItem
-                    label="💻 PHP Support"
+                    label={t('pages.webserver.opt.php')}
                     checked={config.enable_php}
                     onChange={(v) => setConfig({ ...config, enable_php: v })}
                     installed={webserverStatus?.php?.installed}
                   />
                   <CheckboxItem
-                    label="🎛️ Webadmin Panel"
+                    label={t('pages.webserver.opt.webadmin')}
                     checked={config.install_webadmin}
                     onChange={(v) => setConfig({ ...config, install_webadmin: v })}
                   />
@@ -588,7 +588,7 @@ const WebServerSetup: React.FC = () => {
 
               {/* CMS Selection */}
               <div className="card">
-                <h2 className="text-2xl font-bold text-white mb-4">Content Management System</h2>
+                <h2 className="text-2xl font-bold text-white mb-4">{t('pages.webserver.cmsTitle')}</h2>
                 <div className="grid md:grid-cols-2 gap-4">
                   {cms_options.map((cms) => {
                     const isInstalled = cms.id && webserverStatus?.installed_cms?.[cms.id]
@@ -619,7 +619,7 @@ const WebServerSetup: React.FC = () => {
                 <div className="card">
                   <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
                     <Monitor size={24} />
-                    Webadmin Panel
+                    {t('pages.webserver.webadminTitle')}
                   </h2>
                   <div className="grid md:grid-cols-2 gap-4">
                     {webadmin_options.map((admin) => {
@@ -667,14 +667,14 @@ const WebServerSetup: React.FC = () => {
                 disabled={loading}
                 className="w-full btn-primary text-lg py-3 flex items-center justify-center gap-2"
               >
-                {loading ? '⏳ Wird konfiguriert...' : '✓ Konfiguration anwenden'}
+                {loading ? t('pages.webserver.applying') : t('pages.webserver.apply')}
               </button>
             </div>
 
             {/* Info Panel */}
             <div className="space-y-4">
               <div className="card bg-gradient-to-br from-purple-900/30 to-purple-900/10 border-purple-500/50">
-                <h3 className="text-lg font-bold text-purple-300 mb-3">🌐 Ports</h3>
+                <h3 className="text-lg font-bold text-purple-300 mb-3">{t('pages.webserver.info.ports')}</h3>
                 <div className="text-sm text-slate-300 space-y-1">
                   <p><span className="font-semibold">80</span> - HTTP</p>
                   <p><span className="font-semibold">443</span> - HTTPS</p>
@@ -684,27 +684,27 @@ const WebServerSetup: React.FC = () => {
               </div>
 
               <div className="card bg-gradient-to-br from-green-900/30 to-green-900/10 border-green-500/50">
-                <h3 className="text-lg font-bold text-green-300 mb-3">⚡ Performance</h3>
+                <h3 className="text-lg font-bold text-green-300 mb-3">{t('pages.webserver.info.perf')}</h3>
                 <ul className="text-sm text-slate-300 space-y-2">
-                  <li>• Nginx ist schneller</li>
-                  <li>• Apache ist flexibler</li>
-                  <li>• SSL ist wichtig</li>
-                  <li>• Let's Encrypt kostenlos</li>
+                  <li>{t('pages.webserver.info.perf1')}</li>
+                  <li>{t('pages.webserver.info.perf2')}</li>
+                  <li>{t('pages.webserver.info.perf3')}</li>
+                  <li>{t('pages.webserver.info.perf4')}</li>
                 </ul>
               </div>
 
               <div className="card bg-gradient-to-br from-blue-900/30 to-blue-900/10 border-blue-500/50">
-                <h3 className="text-lg font-bold text-blue-300 mb-3">📝 Nach Installation</h3>
+                <h3 className="text-lg font-bold text-blue-300 mb-3">{t('pages.webserver.info.after')}</h3>
                 <ul className="text-sm text-slate-300 space-y-2">
-                  <li>✓ Domain konfigurieren</li>
-                  <li>✓ SSL-Zertifikat setzen</li>
-                  <li>✓ Firewall öffnen</li>
-                  <li>✓ Domain DNS zeigen</li>
+                  <li>{t('pages.webserver.info.after1')}</li>
+                  <li>{t('pages.webserver.info.after2')}</li>
+                  <li>{t('pages.webserver.info.after3')}</li>
+                  <li>{t('pages.webserver.info.after4')}</li>
                 </ul>
               </div>
 
               <div className="card">
-                <h3 className="text-lg font-bold text-white mb-3">🔍 URL Beispiele</h3>
+                <h3 className="text-lg font-bold text-white mb-3">{t('pages.webserver.info.urls')}</h3>
                 <code className="text-xs bg-slate-800 p-2 rounded block text-slate-300">
                   http://pi.local:8000<br/>
                   https://example.com

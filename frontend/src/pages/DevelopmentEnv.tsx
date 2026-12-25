@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Code, Package, Database, Terminal } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { useTranslation, Trans } from 'react-i18next'
 import { fetchApi } from '../api'
 import { usePlatform } from '../context/PlatformContext'
 import { PandaCompanion, PandaRail, type PandaStatus } from '../components/companions'
 
 const DevelopmentEnv: React.FC = () => {
+  const { t } = useTranslation()
   const { pageSubtitleLabel } = usePlatform()
   const [config, setConfig] = useState({
     languages: [] as string[],
@@ -34,27 +36,27 @@ const DevelopmentEnv: React.FC = () => {
   const languages = [
     { id: 'python', label: '🐍 Python', desc: 'Python 3 + pip', docsLink: 'https://docs.python.org/' },
     { id: 'node', label: '⚡ Node.js', desc: 'Node.js + npm/yarn', docsLink: 'https://nodejs.org/docs/' },
-    { id: 'go', label: '🔹 Go', desc: 'Go Programming Language', docsLink: 'https://go.dev/doc/' },
+    { id: 'go', label: '🔹 Go', descKey: 'pages.devenv.desc.go', docsLink: 'https://go.dev/doc/' },
     { id: 'rust', label: '🦀 Rust', desc: 'Rust + Cargo', docsLink: 'https://doc.rust-lang.org/' },
-    { id: 'tauri', label: '🖥️ Tauri', desc: 'Tauri 2 – Desktop-Apps (Rust/Web)', docsLink: 'https://v2.tauri.app/' },
-    { id: 'c', label: '🔷 C', desc: 'C Compiler (gcc)', docsLink: 'https://gcc.gnu.org/onlinedocs/' },
-    { id: 'cpp', label: '🔶 C++', desc: 'C++ Compiler (g++)', docsLink: 'https://gcc.gnu.org/onlinedocs/gcc-13.2.0/gpp/' },
-    { id: 'java', label: '☕ Java', desc: 'Java JDK', docsLink: 'https://docs.oracle.com/javase/' },
+    { id: 'tauri', label: '🖥️ Tauri', descKey: 'pages.devenv.desc.tauri', docsLink: 'https://v2.tauri.app/' },
+    { id: 'c', label: '🔷 C', descKey: 'pages.devenv.desc.c', docsLink: 'https://gcc.gnu.org/onlinedocs/' },
+    { id: 'cpp', label: '🔶 C++', descKey: 'pages.devenv.desc.cpp', docsLink: 'https://gcc.gnu.org/onlinedocs/gcc-13.2.0/gpp/' },
+    { id: 'java', label: '☕ Java', descKey: 'pages.devenv.desc.java', docsLink: 'https://docs.oracle.com/javase/' },
   ]
 
   const databases = [
-    { id: 'postgres', label: '🐘 PostgreSQL', desc: 'Advanced SQL Database', docsLink: 'https://www.postgresql.org/docs/', adminLink: 'http://localhost:8080/pgadmin' },
-    { id: 'mysql', label: '🐬 MySQL/MariaDB', desc: 'Popular SQL Database', docsLink: 'https://mariadb.com/kb/en/documentation/', adminLink: 'http://localhost/phpmyadmin' },
-    { id: 'mongodb', label: '🍃 MongoDB', desc: 'NoSQL Document Database', docsLink: 'https://www.mongodb.com/docs/', adminLink: 'http://localhost:8081' },
-    { id: 'redis', label: '💾 Redis', desc: 'In-Memory Cache & Queue', docsLink: 'https://redis.io/docs/', adminLink: 'http://localhost:8081' },
+    { id: 'postgres', label: '🐘 PostgreSQL', descKey: 'pages.devenv.desc.postgres', docsLink: 'https://www.postgresql.org/docs/', adminLink: 'http://localhost:8080/pgadmin' },
+    { id: 'mysql', label: '🐬 MySQL/MariaDB', descKey: 'pages.devenv.desc.mysql', docsLink: 'https://mariadb.com/kb/en/documentation/', adminLink: 'http://localhost/phpmyadmin' },
+    { id: 'mongodb', label: '🍃 MongoDB', descKey: 'pages.devenv.desc.mongodb', docsLink: 'https://www.mongodb.com/docs/', adminLink: 'http://localhost:8081' },
+    { id: 'redis', label: '💾 Redis', descKey: 'pages.devenv.desc.redis', docsLink: 'https://redis.io/docs/', adminLink: 'http://localhost:8081' },
   ]
 
   const tools = [
-    { id: 'docker', label: '🐳 Docker', desc: 'Container & Compose', docsLink: 'https://docs.docker.com/' },
-    { id: 'git', label: '🔀 Git', desc: 'Version Control', docsLink: 'https://git-scm.com/doc' },
-    { id: 'qtqml', label: '🖼️ QT/QML', desc: 'Qt5, QML – GUI-Entwicklung (Desktop/Embedded)', docsLink: 'https://doc.qt.io/qt-5/' },
-    { id: 'cursor', label: '🎯 Cursor', desc: 'AI-Powered Code Editor', docsLink: 'https://cursor.sh/docs' },
-    { id: 'vscode', label: '📝 VS Code Server', desc: 'Web-Based Editor', docsLink: 'https://code.visualstudio.com/docs' },
+    { id: 'docker', label: '🐳 Docker', descKey: 'pages.devenv.desc.docker', docsLink: 'https://docs.docker.com/' },
+    { id: 'git', label: '🔀 Git', descKey: 'pages.devenv.desc.git', docsLink: 'https://git-scm.com/doc' },
+    { id: 'qtqml', label: '🖼️ QT/QML', descKey: 'pages.devenv.desc.qtqml', docsLink: 'https://doc.qt.io/qt-5/' },
+    { id: 'cursor', label: '🎯 Cursor', descKey: 'pages.devenv.desc.cursor', docsLink: 'https://cursor.sh/docs' },
+    { id: 'vscode', label: '📝 VS Code Server', descKey: 'pages.devenv.desc.vscode', docsLink: 'https://code.visualstudio.com/docs' },
   ]
 
   const toggleItem = (type: 'languages' | 'databases' | 'tools', id: string) => {
@@ -74,7 +76,7 @@ const DevelopmentEnv: React.FC = () => {
 
   const applyConfig = async () => {
     if (config.languages.length === 0 && config.databases.length === 0 && config.tools.length === 0) {
-      toast.error('Bitte mindestens eine Option wählen')
+      toast.error(t('pages.devenv.toast.choose'))
       return
     }
 
@@ -82,9 +84,9 @@ const DevelopmentEnv: React.FC = () => {
     try {
       // AUDIT-FIX (A-01): Endpunkt /api/devenv/configure ist im Backend nicht implementiert.
       // Bis zur Implementierung: Aktion deaktiviert, Nutzer erhält klare Meldung.
-      toast.error('Diese Funktion ist derzeit nicht verfügbar. Der Backend-Endpunkt wird noch implementiert.')
+      toast.error(t('pages.devenv.toast.unavailable'))
     } catch (error) {
-      toast.error('Fehler bei der Installation')
+      toast.error(t('pages.devenv.toast.error'))
     } finally {
       setLoading(false)
     }
@@ -122,13 +124,13 @@ const DevelopmentEnv: React.FC = () => {
               <p className="font-bold text-white">{item.label}</p>
               {isInstalled && (
                 <span className="px-2 py-0.5 bg-green-900/50 text-green-300 rounded text-xs font-semibold">
-                  ✓ Installiert
+                  {t('pages.devenv.installed')}
                 </span>
               )}
             </div>
-            <p className="text-sm text-slate-400 mt-1">{item.desc}</p>
+            <p className="text-sm text-slate-400 mt-1">{item.descKey ? t(item.descKey) : item.desc}</p>
             {isInstalled && version && (
-              <p className="text-xs text-slate-500 mt-1">Version: {version}</p>
+              <p className="text-xs text-slate-500 mt-1">{t('pages.devenv.version', { version })}</p>
             )}
             <div className="flex gap-2 mt-2">
               {item.docsLink && (
@@ -139,7 +141,7 @@ const DevelopmentEnv: React.FC = () => {
                   onClick={(e) => e.stopPropagation()}
                   className="px-2 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs transition-colors"
                 >
-                  📖 Dokumentation
+                  {t('pages.devenv.docs')}
                 </a>
               )}
               {isInstalled && item.adminLink && (
@@ -150,7 +152,7 @@ const DevelopmentEnv: React.FC = () => {
                   onClick={(e) => e.stopPropagation()}
                   className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs transition-colors"
                 >
-                  ⚙️ Admin-Panel
+                  {t('pages.devenv.adminPanel')}
                 </a>
               )}
             </div>
@@ -183,10 +185,10 @@ const DevelopmentEnv: React.FC = () => {
         <div className="page-title-category mb-2 inline-flex">
           <h1 className="flex items-center gap-3">
             <Code className="text-green-500" />
-            Entwicklungsumgebung
+            {t('pages.devenv.title')}
           </h1>
         </div>
-        <p className="text-slate-400">Dev-Umgebung – {pageSubtitleLabel}</p>
+        <p className="text-slate-400">{t('pages.devenv.subtitle', { label: pageSubtitleLabel })}</p>
       </div>
 
       <PandaRail>
@@ -198,8 +200,8 @@ const DevelopmentEnv: React.FC = () => {
           showTrafficLight
           trafficLightPosition="bottom-right"
           status={devenvCompanionStatus}
-          title="Entwicklungs-Begleiter"
-          subtitle="Sprachen, Datenbanken, Tools – Motiv „Docker“ steht symbolisch für Container & Toolchain. Ampel: grün wenn Docker o. Ä. erkannt ist, sonst neutral."
+          title={t('pages.devenv.companion.title')}
+          subtitle={t('pages.devenv.companion.subtitle')}
         />
       </PandaRail>
 
@@ -209,7 +211,7 @@ const DevelopmentEnv: React.FC = () => {
           <div className="card">
             <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
               <Terminal size={24} />
-              Programmiersprachen
+              {t('pages.devenv.sec.languages')}
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
               {languages.map((lang) => {
@@ -231,7 +233,7 @@ const DevelopmentEnv: React.FC = () => {
           <div className="card">
             <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
               <Database size={24} />
-              Datenbanken
+              {t('pages.devenv.sec.databases')}
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
               {databases.map((db) => {
@@ -253,7 +255,7 @@ const DevelopmentEnv: React.FC = () => {
           <div className="card">
             <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
               <Package size={24} />
-              Entwicklungs-Tools
+              {t('pages.devenv.sec.tools')}
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
               {tools.map((tool) => {
@@ -279,14 +281,14 @@ const DevelopmentEnv: React.FC = () => {
           <div className="card bg-slate-700/50">
             <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
               <Terminal size={24} />
-              Admin-Tools & Konfigurationsoberflächen
+              {t('pages.devenv.sec.admin')}
             </h2>
             <div className="space-y-3">
               <div className="p-3 bg-slate-800/50 rounded-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-white">🐘 phpMyAdmin</p>
-                    <p className="text-sm text-slate-400">MySQL/MariaDB Web-Interface</p>
+                    <p className="text-sm text-slate-400">{t('pages.devenv.admin.mysql')}</p>
                   </div>
                   <div className="flex gap-2">
                     <a
@@ -295,7 +297,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs transition-colors"
                     >
-                      🔗 Öffnen
+                      {t('pages.devenv.open')}
                     </a>
                     <a
                       href="https://www.phpmyadmin.net/docs/"
@@ -303,7 +305,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs transition-colors"
                     >
-                      📖 Docs
+                      {t('pages.devenv.docsShort')}
                     </a>
                   </div>
                 </div>
@@ -313,7 +315,7 @@ const DevelopmentEnv: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-white">🐘 pgAdmin</p>
-                    <p className="text-sm text-slate-400">PostgreSQL Web-Interface</p>
+                    <p className="text-sm text-slate-400">{t('pages.devenv.admin.pg')}</p>
                   </div>
                   <div className="flex gap-2">
                     <a
@@ -322,7 +324,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs transition-colors"
                     >
-                      🔗 Öffnen
+                      {t('pages.devenv.open')}
                     </a>
                     <a
                       href="https://www.pgadmin.org/docs/"
@@ -330,7 +332,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs transition-colors"
                     >
-                      📖 Docs
+                      {t('pages.devenv.docsShort')}
                     </a>
                   </div>
                 </div>
@@ -340,7 +342,7 @@ const DevelopmentEnv: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-white">🍃 MongoDB Compass / Express</p>
-                    <p className="text-sm text-slate-400">MongoDB Web-Interface</p>
+                    <p className="text-sm text-slate-400">{t('pages.devenv.admin.mongo')}</p>
                   </div>
                   <div className="flex gap-2">
                     <a
@@ -349,7 +351,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs transition-colors"
                     >
-                      🔗 Öffnen
+                      {t('pages.devenv.open')}
                     </a>
                     <a
                       href="https://www.mongodb.com/docs/compass/"
@@ -357,7 +359,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs transition-colors"
                     >
-                      📖 Docs
+                      {t('pages.devenv.docsShort')}
                     </a>
                   </div>
                 </div>
@@ -366,8 +368,8 @@ const DevelopmentEnv: React.FC = () => {
               <div className="p-3 bg-slate-800/50 rounded-lg">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-white">💾 Redis Commander (optional)</p>
-                    <p className="text-sm text-slate-400">Redis Web-Interface – bei Bedarf separat installieren (z. B. <code className="text-xs bg-slate-700 px-1 rounded">npm install -g redis-commander</code>). Standard-Port 8081.</p>
+                    <p className="font-semibold text-white">{t('pages.devenv.redisCommander')}</p>
+                    <p className="text-sm text-slate-400"><Trans i18nKey="pages.devenv.redisHint" components={{ code: <code className="text-xs bg-slate-700 px-1 rounded" /> }} /></p>
                   </div>
                   <div className="flex gap-2">
                     <a
@@ -376,7 +378,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs transition-colors"
                     >
-                      🔗 Öffnen (8081)
+                      {t('pages.devenv.open8081')}
                     </a>
                     <a
                       href="https://github.com/joeferner/redis-commander"
@@ -384,7 +386,7 @@ const DevelopmentEnv: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs transition-colors"
                     >
-                      📖 Docs
+                      {t('pages.devenv.docsShort')}
                     </a>
                   </div>
                 </div>
@@ -394,9 +396,9 @@ const DevelopmentEnv: React.FC = () => {
 
           {/* GitHub Integration */}
           <div className="card bg-slate-700/50">
-            <h3 className="text-xl font-bold text-white mb-4">🔑 GitHub Integration</h3>
+            <h3 className="text-xl font-bold text-white mb-4">{t('pages.devenv.gh.title')}</h3>
             <p className="text-slate-300 mb-3">
-              Geben Sie Ihren GitHub Personal Access Token für automatische Authentifizierung ein:
+              {t('pages.devenv.gh.intro')}
             </p>
             <input
               type="password"
@@ -406,7 +408,7 @@ const DevelopmentEnv: React.FC = () => {
               className="w-full bg-slate-800 border border-slate-600 rounded px-4 py-2 text-white focus:outline-none focus:border-sky-600 mb-2"
             />
             <p className="text-xs text-slate-400">
-              Token wird nicht übertragen und nur lokal gespeichert
+              {t('pages.devenv.gh.note')}
             </p>
           </div>
 
@@ -416,27 +418,27 @@ const DevelopmentEnv: React.FC = () => {
             disabled={loading}
             className="w-full btn-primary text-lg py-3 flex items-center justify-center gap-2"
           >
-            {loading ? '⏳ Installiere...' : '🚀 Installation starten'}
+            {loading ? t('pages.devenv.installing') : t('pages.devenv.start')}
           </button>
         </div>
 
         {/* Info Panel */}
         <div className="space-y-4">
           <div className="card bg-gradient-to-br from-green-900/30 to-green-900/10 border-green-500/50">
-            <h3 className="text-lg font-bold text-green-300 mb-3">✨ Features</h3>
+            <h3 className="text-lg font-bold text-green-300 mb-3">{t('pages.devenv.feat.title')}</h3>
             <ul className="text-sm text-slate-300 space-y-2">
-              <li>✓ Mehrere Sprachen</li>
-              <li>✓ Vorkonfigurierte DBs</li>
-              <li>✓ Docker Support</li>
-              <li>✓ GitHub Integration</li>
+              <li>{t('pages.devenv.feat.0')}</li>
+              <li>{t('pages.devenv.feat.1')}</li>
+              <li>{t('pages.devenv.feat.2')}</li>
+              <li>{t('pages.devenv.feat.3')}</li>
             </ul>
           </div>
 
           <div className="card bg-gradient-to-br from-blue-900/30 to-blue-900/10 border-blue-500/50">
-            <h3 className="text-lg font-bold text-blue-300 mb-3">📚 Dokumentation</h3>
+            <h3 className="text-lg font-bold text-blue-300 mb-3">{t('pages.devenv.doc.title')}</h3>
             <div className="text-sm text-slate-300 space-y-2">
               <p>
-                Nach der Installation können Sie direkt beginnen:
+                {t('pages.devenv.doc.intro')}
               </p>
               <code className="text-xs bg-slate-800 p-2 rounded block">
                 python3 --version
@@ -445,30 +447,29 @@ const DevelopmentEnv: React.FC = () => {
           </div>
 
           <div className="card">
-            <h3 className="text-lg font-bold text-white mb-3">💡 Tipps</h3>
+            <h3 className="text-lg font-bold text-white mb-3">{t('pages.devenv.tips.title')}</h3>
             <ul className="text-sm text-slate-300 space-y-2">
-              <li>• Python ist vorinstalliert</li>
-              <li>• Docker benötigt ~500MB</li>
-              <li>• Datenbanken brauchen Speicher</li>
-              <li>• Git ist wichtig</li>
+              <li>{t('pages.devenv.tips.0')}</li>
+              <li>{t('pages.devenv.tips.1')}</li>
+              <li>{t('pages.devenv.tips.2')}</li>
+              <li>{t('pages.devenv.tips.3')}</li>
             </ul>
           </div>
 
           <div className="card bg-gradient-to-br from-yellow-900/30 to-yellow-900/10 border-yellow-500/50">
-            <h3 className="text-lg font-bold text-yellow-300 mb-3">⚠️ Hinweis</h3>
+            <h3 className="text-lg font-bold text-yellow-300 mb-3">{t('pages.devenv.note.title')}</h3>
             <p className="text-sm text-slate-300">
-              Die Installation kann 30-60 Minuten dauern, je nach ausgewählten Komponenten.
+              {t('pages.devenv.note.text')}
             </p>
           </div>
 
           <div className="card">
-            <h3 className="text-lg font-bold text-white mb-3">Weitere Sprachen & Tools</h3>
+            <h3 className="text-lg font-bold text-white mb-3">{t('pages.devenv.more.title')}</h3>
             <p className="text-sm text-slate-300 mb-2">
-              Weitere sinnvolle Optionen: Kotlin, Swift (für entsprechende Zielplattformen), Flutter/Dart, .NET (dotnet).
-              Fehlende Entwicklungsumgebungen können manuell installiert werden (Snap, Flatpak, direkter Download).
+              {t('pages.devenv.more.text')}
             </p>
             <p className="text-xs text-slate-400">
-              QT/QML ist für plattformübergreifende GUIs und Embedded (z. B. Raspberry Pi mit Display) geeignet.
+              {t('pages.devenv.more.qt')}
             </p>
           </div>
         </div>

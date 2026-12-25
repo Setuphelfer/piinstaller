@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { HardDrive, Server, Folder, Users, Search, Trash2, FileWarning } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { fetchApi } from '../api'
@@ -7,6 +8,7 @@ import SudoPasswordModal from '../components/SudoPasswordModal'
 import { PandaCompanion, PandaRail, type PandaStatus } from '../components/companions'
 
 const NASSetup: React.FC = () => {
+  const { t } = useTranslation()
   const { pageSubtitleLabel } = usePlatform()
   const [config, setConfig] = useState({
     nas_type: 'samba',
@@ -48,9 +50,9 @@ const NASSetup: React.FC = () => {
   }
 
   const nasTypes = [
-    { id: 'samba', label: '📁 Samba/CIFS', desc: 'Windows-kompatibel, einfach zu nutzen' },
-    { id: 'nfs', label: '🔗 NFS', desc: 'Linux/Unix Netzwerk-Dateisystem' },
-    { id: 'ftp', label: '📤 FTP/SFTP', desc: 'Dateiübertragung über Internet' },
+    { id: 'samba', label: '📁 Samba/CIFS', desc: t('pages.nas.type.samba.desc') },
+    { id: 'nfs', label: '🔗 NFS', desc: t('pages.nas.type.nfs.desc') },
+    { id: 'ftp', label: '📤 FTP/SFTP', desc: t('pages.nas.type.ftp.desc') },
   ]
 
   const runDuplicateInstall = async (sudoPassword: string) => {
@@ -63,13 +65,13 @@ const NASSetup: React.FC = () => {
       })
       const d = await r.json()
         if (d.status === 'success') {
-        toast.success(d.message || 'Duplikat-Finder installiert')
+        toast.success(d.message || t('pages.nas.toast.duplicateFinderInstalled'))
         await loadNasStatus()
       } else {
-        toast.error(d.message || 'Installation fehlgeschlagen')
+        toast.error(d.message || t('pages.nas.toast.installFailed'))
       }
     } catch (e) {
-      toast.error('Fehler bei der Installation')
+      toast.error(t('pages.nas.toast.installError'))
     } finally {
       setLoadingDuplicates(false)
       setDuplicateSudoOpen(false)
@@ -92,17 +94,17 @@ const NASSetup: React.FC = () => {
       const d = await r.json()
       if (d.status === 'success') {
         setDuplicateResult(d)
-        if (d.total_groups === 0) toast.success('Keine Duplikate gefunden')
-        else toast.success(`${d.total_duplicates} Duplikate in ${d.total_groups} Gruppen gefunden`)
+        if (d.total_groups === 0) toast.success(t('pages.nas.toast.noDuplicates'))
+        else toast.success(t('pages.nas.toast.duplicatesFound', { duplicates: d.total_duplicates, groups: d.total_groups }))
       } else {
         if (d.requires_install) {
           setPendingDuplicateAction('install')
           setDuplicateSudoOpen(true)
         }
-        toast.error(d.message || 'Scan fehlgeschlagen')
+        toast.error(d.message || t('pages.nas.toast.scanFailed'))
       }
     } catch (e) {
-      toast.error('Fehler beim Scan')
+      toast.error(t('pages.nas.toast.scanError'))
     } finally {
       setLoadingDuplicates(false)
     }
@@ -127,10 +129,10 @@ const NASSetup: React.FC = () => {
         setDuplicateResult(null)
         await runDuplicateScan()
       } else {
-        toast.error(d.message || 'Verschieben fehlgeschlagen')
+        toast.error(d.message || t('pages.nas.toast.moveFailed'))
       }
     } catch (e) {
-      toast.error('Fehler beim Verschieben')
+      toast.error(t('pages.nas.toast.moveError'))
     } finally {
       setLoadingDuplicates(false)
       setDuplicateSudoOpen(false)
@@ -144,9 +146,9 @@ const NASSetup: React.FC = () => {
   }
 
   const applyConfig = async () => {
-    const sudoPassword = prompt('Sudo-Passwort eingeben:')
+    const sudoPassword = prompt(t('pages.nas.prompt.sudoPassword'))
     if (!sudoPassword) {
-      toast.error('Sudo-Passwort erforderlich')
+      toast.error(t('pages.nas.toast.sudoRequired'))
       return
     }
 
@@ -163,13 +165,13 @@ const NASSetup: React.FC = () => {
       const data = await response.json()
 
       if (data.status === 'success') {
-        toast.success('NAS konfiguriert!')
+        toast.success(t('pages.nas.toast.configured'))
         await loadNasStatus()
       } else {
-        toast.error(data.message || 'Fehler bei der Konfiguration')
+        toast.error(data.message || t('pages.nas.toast.configError'))
       }
     } catch (error) {
-      toast.error('Fehler bei der Konfiguration')
+      toast.error(t('pages.nas.toast.configError'))
     } finally {
       setLoading(false)
     }
@@ -191,10 +193,10 @@ const NASSetup: React.FC = () => {
         <div className="page-title-category mb-2 inline-flex">
           <h1 className="flex items-center gap-3">
             <HardDrive className="text-purple-500" />
-            NAS (Network Attached Storage)
+            {t('pages.nas.title')}
           </h1>
         </div>
-        <p className="text-slate-400">NAS – {pageSubtitleLabel}</p>
+        <p className="text-slate-400">{t('pages.nas.subtitle', { label: pageSubtitleLabel })}</p>
       </div>
 
       <PandaRail>
@@ -206,23 +208,23 @@ const NASSetup: React.FC = () => {
           showTrafficLight
           trafficLightPosition="bottom-right"
           status={nasCompanionStatus}
-          title="NAS-Begleiter"
-          subtitle="Freigaben und Speicher im Netz – Motiv „Cloud“ für geteilten Speicher. Ampel: grün wenn mindestens Samba, NFS oder FTP installiert ist."
+          title={t('pages.nas.companion.title')}
+          subtitle={t('pages.nas.companion.subtitle')}
         />
       </PandaRail>
 
       {/* Status */}
       {nasStatus && (
         <div className="card">
-          <h2 className="text-2xl font-bold text-white mb-4">Status</h2>
+          <h2 className="text-2xl font-bold text-white mb-4">{t('pages.nas.status.title')}</h2>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="p-4 bg-slate-800/50 rounded">
               <div className="flex items-center justify-between">
                 <span className="text-slate-300">Samba</span>
                 {nasStatus.samba?.installed ? (
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.nas.status.installed')}</span>
                 ) : (
-                  <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">Nicht installiert</span>
+                  <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.nas.status.notInstalled')}</span>
                 )}
               </div>
             </div>
@@ -230,9 +232,9 @@ const NASSetup: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="text-slate-300">NFS</span>
                 {nasStatus.nfs?.installed ? (
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.nas.status.installed')}</span>
                 ) : (
-                  <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">Nicht installiert</span>
+                  <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.nas.status.notInstalled')}</span>
                 )}
               </div>
             </div>
@@ -240,9 +242,9 @@ const NASSetup: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="text-slate-300">FTP</span>
                 {nasStatus.ftp?.installed ? (
-                  <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+                  <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.nas.status.installed')}</span>
                 ) : (
-                  <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">Nicht installiert</span>
+                  <span className="px-2 py-1 bg-red-900/50 text-white rounded text-xs">{t('pages.nas.status.notInstalled')}</span>
                 )}
               </div>
             </div>
@@ -252,7 +254,7 @@ const NASSetup: React.FC = () => {
 
       {/* NAS Type Selection */}
       <div className="card">
-        <h2 className="text-2xl font-bold text-white mb-4">NAS-Typ auswählen</h2>
+        <h2 className="text-2xl font-bold text-white mb-4">{t('pages.nas.type.heading')}</h2>
         <div className="grid md:grid-cols-3 gap-4">
           {nasTypes.map((type) => (
             <div
@@ -273,10 +275,10 @@ const NASSetup: React.FC = () => {
 
       {/* Configuration */}
       <div className="card">
-        <h2 className="text-2xl font-bold text-white mb-4">Konfiguration</h2>
+        <h2 className="text-2xl font-bold text-white mb-4">{t('pages.nas.config.heading')}</h2>
         <div className="space-y-4">
           <div>
-            <label className="block text-slate-300 mb-2">Freigabe-Name</label>
+            <label className="block text-slate-300 mb-2">{t('pages.nas.config.shareName')}</label>
             <input
               type="text"
               value={config.share_name}
@@ -286,7 +288,7 @@ const NASSetup: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-slate-300 mb-2">Freigabe-Pfad</label>
+            <label className="block text-slate-300 mb-2">{t('pages.nas.config.sharePath')}</label>
             <input
               type="text"
               value={config.share_path}
@@ -302,7 +304,7 @@ const NASSetup: React.FC = () => {
               onChange={(e) => setConfig({ ...config, enable_guest: e.target.checked })}
               className="w-5 h-5 accent-sky-600"
             />
-            <label className="text-slate-300">Gast-Zugriff erlauben</label>
+            <label className="text-slate-300">{t('pages.nas.config.allowGuest')}</label>
           </div>
           <div className="flex items-center gap-3">
             <input
@@ -311,7 +313,7 @@ const NASSetup: React.FC = () => {
               onChange={(e) => setConfig({ ...config, enable_encryption: e.target.checked })}
               className="w-5 h-5 accent-sky-600"
             />
-            <label className="text-slate-300">Verschlüsselung aktivieren</label>
+            <label className="text-slate-300">{t('pages.nas.config.enableEncryption')}</label>
           </div>
         </div>
       </div>
@@ -320,18 +322,18 @@ const NASSetup: React.FC = () => {
       <div className="card">
         <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
           <FileWarning className="text-amber-500" />
-          Duplikate & Aufräumen
+          {t('pages.nas.dup.heading')}
         </h2>
         <p className="text-slate-400 text-sm mb-4">
-          Findet doppelte Dateien auf dem NAS und kann sie in einen Backup-Ordner verschieben (statt zu löschen).
+          {t('pages.nas.dup.intro')}
         </p>
         {nasStatus && (
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-slate-300">Duplikat-Finder (fdupes/jdupes):</span>
+            <span className="text-slate-300">{t('pages.nas.dup.finderLabel')}</span>
             {nasStatus.fdupes?.installed ? (
-              <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">✓ Installiert</span>
+              <span className="px-2 py-1 bg-green-900/50 text-green-300 rounded text-xs">{t('pages.nas.status.installed')}</span>
             ) : (
-              <span className="px-2 py-1 bg-amber-900/50 text-amber-300 rounded text-xs">Nicht installiert</span>
+              <span className="px-2 py-1 bg-amber-900/50 text-amber-300 rounded text-xs">{t('pages.nas.status.notInstalled')}</span>
             )}
             {!nasStatus.fdupes?.installed && (
               <button
@@ -339,14 +341,14 @@ const NASSetup: React.FC = () => {
                 disabled={loadingDuplicates}
                 className="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded text-sm disabled:opacity-50"
               >
-                Installieren
+                {t('pages.nas.dup.install')}
               </button>
             )}
           </div>
         )}
         <div className="grid md:grid-cols-2 gap-4 mb-4">
           <div>
-            <label className="block text-slate-300 mb-1 text-sm">Scan-Pfad</label>
+            <label className="block text-slate-300 mb-1 text-sm">{t('pages.nas.dup.scanPath')}</label>
             <input
               type="text"
               value={duplicateScanPath}
@@ -356,7 +358,7 @@ const NASSetup: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-slate-300 mb-1 text-sm">Backup-Pfad (für Verschieben)</label>
+            <label className="block text-slate-300 mb-1 text-sm">{t('pages.nas.dup.backupPath')}</label>
             <input
               type="text"
               value={duplicateBackupPath}
@@ -375,7 +377,7 @@ const NASSetup: React.FC = () => {
             className="w-4 h-4 accent-sky-600"
           />
           <label htmlFor="exclude-system-cache" className="text-slate-400 text-sm">
-            System-/Cache-Verzeichnisse ausschließen (.cache, mesa_shader, __pycache__, node_modules, .git)
+            {t('pages.nas.dup.excludeSystemCache')}
           </label>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -384,7 +386,7 @@ const NASSetup: React.FC = () => {
             disabled={loadingDuplicates || !nasStatus?.fdupes?.installed}
             className="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-sm font-medium disabled:opacity-50 flex items-center gap-2"
           >
-            <Search size={16} /> {loadingDuplicates ? 'Scanne...' : 'Scan starten'}
+            <Search size={16} /> {loadingDuplicates ? t('pages.nas.dup.scanning') : t('pages.nas.dup.startScan')}
           </button>
           {duplicateResult && duplicateResult.total_groups > 0 && (
             <button
@@ -392,14 +394,14 @@ const NASSetup: React.FC = () => {
               disabled={loadingDuplicates}
               className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-sm font-medium disabled:opacity-50 flex items-center gap-2"
             >
-              <Trash2 size={16} /> In Backup verschieben
+              <Trash2 size={16} /> {t('pages.nas.dup.moveToBackup')}
             </button>
           )}
         </div>
         {duplicateResult && duplicateResult.groups && duplicateResult.groups.length > 0 && (
           <div className="mt-4 p-3 bg-slate-800/50 rounded-lg max-h-64 overflow-y-auto">
             <p className="text-slate-400 text-sm mb-2">
-              {duplicateResult.total_duplicates} Duplikate in {duplicateResult.total_groups} Gruppen. Pro Gruppe bleibt die erste Datei, der Rest wird ins Backup verschoben.
+              {t('pages.nas.dup.summary', { duplicates: duplicateResult.total_duplicates, groups: duplicateResult.total_groups })}
             </p>
             <ul className="space-y-3 text-xs">
               {duplicateResult.groups.slice(0, 15).map((g: { files: string[] }, i: number) => (
@@ -412,7 +414,7 @@ const NASSetup: React.FC = () => {
                 </li>
               ))}
               {duplicateResult.groups.length > 15 && (
-                <li className="text-slate-500">… und {duplicateResult.groups.length - 15} weitere Gruppen</li>
+                <li className="text-slate-500">{t('pages.nas.dup.moreGroups', { count: duplicateResult.groups.length - 15 })}</li>
               )}
             </ul>
           </div>
@@ -421,9 +423,9 @@ const NASSetup: React.FC = () => {
 
       <SudoPasswordModal
         open={duplicateSudoOpen}
-        title="Sudo-Passwort"
-        subtitle={pendingDuplicateAction === 'install' ? 'Für die Installation von fdupes.' : 'Zum Verschieben der Duplikate ins Backup.'}
-        confirmText="Bestätigen"
+        title={t('pages.nas.sudo.title')}
+        subtitle={pendingDuplicateAction === 'install' ? t('pages.nas.sudo.subtitleInstall') : t('pages.nas.sudo.subtitleMove')}
+        confirmText={t('pages.nas.sudo.confirm')}
         onCancel={() => { setDuplicateSudoOpen(false); setPendingDuplicateAction(null) }}
         onConfirm={handleDuplicateSudoConfirm}
       />
@@ -435,7 +437,7 @@ const NASSetup: React.FC = () => {
           disabled={loading}
           className="px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-semibold transition-colors disabled:opacity-50"
         >
-          {loading ? 'Konfigurieren...' : 'Konfiguration anwenden'}
+          {loading ? t('pages.nas.apply.configuring') : t('pages.nas.apply.button')}
         </button>
       </div>
     </div>

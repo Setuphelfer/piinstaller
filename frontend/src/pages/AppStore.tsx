@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Package, Download, Settings, Search, Monitor, Sparkles } from 'lucide-react'
 import HelpTooltip from '../components/HelpTooltip'
 import PageHeader from '../components/layout/PageHeader'
@@ -27,6 +28,21 @@ interface AppStatus {
 
 const CATEGORIES = ['Alle', 'Smart Home', 'Media', 'Cloud', 'Tools', 'Entwicklung']
 
+const CATEGORY_LABEL_KEYS: Record<string, string> = {
+  'Alle': 'pages.appStore.category.all',
+  'Smart Home': 'pages.appStore.category.smartHome',
+  'Media': 'pages.appStore.category.media',
+  'Cloud': 'pages.appStore.category.cloud',
+  'Tools': 'pages.appStore.category.tools',
+  'Entwicklung': 'pages.appStore.category.development',
+}
+
+const MOCK_DESCRIPTION_KEYS: Record<string, string> = {
+  'home-assistant': 'pages.appStore.mock.homeAssistant.description',
+  'nextcloud': 'pages.appStore.mock.nextcloud.description',
+  'pi-hole': 'pages.appStore.mock.piHole.description',
+}
+
 interface AppStoreProps {
   freenoveDetected?: boolean
   setCurrentPage?: (page: string) => void
@@ -50,6 +66,7 @@ const AppStoreAppCard: React.FC<AppStoreAppCardProps> = ({
   setCurrentPage,
   isBeginner,
 }) => {
+  const { t } = useTranslation()
   const status = statuses[app.id]
   const isInstalled = status?.installed
   const isInstalling = installing === app.id
@@ -82,7 +99,7 @@ const AppStoreAppCard: React.FC<AppStoreAppCardProps> = ({
             <h3 className="font-semibold text-lg text-slate-800 dark:text-slate-100">{app.name}</h3>
             <TrafficLightBadge state={lamp} label={appTrafficCopy.label} detail={appTrafficCopy.detail} />
             {isBeginner && meta.tier === 'recommended' && (
-              <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-emerald-600 text-white">Empfohlen</span>
+              <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-emerald-600 text-white">{t('pages.appStore.badge.recommended')}</span>
             )}
             {isBeginner && meta.tier === 'advanced_later' && (
               <>
@@ -92,7 +109,7 @@ const AppStoreAppCard: React.FC<AppStoreAppCardProps> = ({
             )}
             {isBeginner && meta.tier === 'standard' && <BeginnerGuidanceMarker kind="advanced" compact />}
           </div>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{app.description}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{MOCK_DESCRIPTION_KEYS[app.id] ? t(MOCK_DESCRIPTION_KEYS[app.id]) : app.description}</p>
           {isBeginner && meta.note && (
             <p className="text-xs text-amber-700 dark:text-amber-200/90 mt-2 leading-snug">{meta.note}</p>
           )}
@@ -104,11 +121,11 @@ const AppStoreAppCard: React.FC<AppStoreAppCardProps> = ({
           <button
             type="button"
             onClick={() =>
-              app.id === 'dsi-radio-setup' ? setCurrentPage?.('dsi-radio-settings') : toast('Einstellungen öffnen – Coming soon', { icon: '⚙️' })
+              app.id === 'dsi-radio-setup' ? setCurrentPage?.('dsi-radio-settings') : toast(t('pages.appStore.toast.openSettingsSoon'), { icon: '⚙️' })
             }
             className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-300 dark:hover:bg-slate-600"
           >
-            <Settings className="w-4 h-4" /> Einstellungen
+            <Settings className="w-4 h-4" /> {t('pages.appStore.button.settings')}
           </button>
         ) : (
           <button
@@ -118,10 +135,10 @@ const AppStoreAppCard: React.FC<AppStoreAppCardProps> = ({
             className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-medium"
           >
             {isInstalling ? (
-              <>Wird installiert...</>
+              <>{t('pages.appStore.button.installing')}</>
             ) : (
               <>
-                <Download className="w-4 h-4" /> Installieren
+                <Download className="w-4 h-4" /> {t('pages.appStore.button.install')}
               </>
             )}
           </button>
@@ -138,6 +155,7 @@ const APPS_MOCK: AppItem[] = [
 ]
 
 const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurrentPage, experienceLevel = 'beginner' }) => {
+  const { t } = useTranslation()
   const [apps, setApps] = useState<AppItem[]>(APPS_MOCK)
   const [statuses, setStatuses] = useState<Record<string, AppStatus>>({})
   const [category, setCategory] = useState('Alle')
@@ -216,7 +234,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
 
   const handleInstall = async (id: string) => {
     if (statuses[id]?.installed) {
-      toast('App ist bereits installiert. Einstellungen öffnen.', { icon: '⚙️' })
+      toast(t('pages.appStore.toast.alreadyInstalled'), { icon: '⚙️' })
       return
     }
     setInstalling(id)
@@ -230,17 +248,17 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
         const data = await res.json()
         if (data.installed) {
           setStatuses(prev => ({ ...prev, [id]: { installed: true, version: data.version } }))
-          toast.success(`${apps.find(a => a.id === id)?.name} wurde installiert.`)
+          toast.success(t('pages.appStore.toast.installed', { name: apps.find(a => a.id === id)?.name }))
         } else {
-          toast.success(data.message || 'Installation gestartet.')
+          toast.success(data.message || t('pages.appStore.toast.installStarted'))
         }
       } else {
         const errData = await res.json().catch(() => ({}))
-        const msg = errData.message || 'Installation fehlgeschlagen. Docker installiert? Sudo-Passwort nötig?'
+        const msg = errData.message || t('pages.appStore.toast.installFailed')
         toast.error(msg, { duration: 6000 })
       }
     } catch {
-      toast.error('Huch, das hat nicht geklappt. Die Ein-Klick-Installation kommt in Kürze – bis dahin: Einstellungen oder Dokumentation nutzen.', { duration: 5000 })
+      toast.error(t('pages.appStore.toast.oneClickSoon'), { duration: 5000 })
     } finally {
       setInstalling(null)
     }
@@ -251,16 +269,16 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
       <PageHeader
         visualStyle="tech-panel"
         tone="appstore"
-        title="App Store"
+        title={t('pages.appStore.title')}
         subtitle={
           isBeginnerAppStore
-            ? `${MODULE_DEFINITIONS['app-store'].subtitle} Zuerst die empfohlenen Apps – andere sind sortiert und gekennzeichnet.`
-            : 'Wähle eine App und installiere sie mit wenigen Klicks.'
+            ? `${MODULE_DEFINITIONS['app-store'].subtitle} ${t('pages.appStore.subtitle.beginnerSuffix')}`
+            : t('pages.appStore.subtitle.default')
         }
         status={
           <span className="inline-flex items-center gap-2 flex-wrap">
             {MODULE_DEFINITIONS['app-store'].warningText}
-            <HelpTooltip text="Wähle eine App und klicke auf „Installieren“. Die Ein-Klick-Installation wird in einer späteren Version aktiviert." />
+            <HelpTooltip text={t('pages.appStore.help')} />
           </span>
         }
       />
@@ -268,10 +286,10 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
         <div className="rounded-xl border border-emerald-500/35 bg-emerald-950/20 dark:bg-emerald-950/30 px-4 py-3 text-sm text-emerald-100/95">
           <p className="font-semibold text-emerald-50 flex items-center gap-2">
             <Sparkles className="w-4 h-4 shrink-0 text-emerald-400" aria-hidden />
-            Einsteiger-Reihenfolge
+            {t('pages.appStore.beginnerOrder.title')}
           </p>
           <p className="text-xs text-emerald-200/80 mt-1 leading-relaxed">
-            Nicht jede App ist für den ersten Tag gleich wichtig. Abschnitt „Empfohlen“ zuerst; „Weitere Apps“ können mehr Vorbereitung brauchen oder sind für später markiert.
+            {t('pages.appStore.beginnerOrder.text')}
           </p>
         </div>
       )}
@@ -285,8 +303,8 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
             showTrafficLight
             trafficLightPosition="bottom-right"
             status="info"
-            title="App-Begleiter"
-            subtitle="Ich sortiere passende Apps nach Einsteiger-Reihenfolge – achte auf die Badges an den Karten."
+            title={t('pages.appStore.companion.title')}
+            subtitle={t('pages.appStore.companion.subtitle')}
           />
         </PandaRail>
       )}
@@ -298,9 +316,9 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
               <Monitor className="w-6 h-6 text-emerald-600" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-lg text-slate-800 dark:text-slate-100">Freenove 4,3″ TFT Display</h3>
+              <h3 className="font-semibold text-lg text-slate-800 dark:text-slate-100">{t('pages.appStore.freenove.title')}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-                Gehäuse-Display erkannt. Dashboard, Radio, Wecker und mehr – direkt auf dem Touchscreen.
+                {t('pages.appStore.freenove.text')}
               </p>
             </div>
             <button
@@ -308,7 +326,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
               onClick={() => setCurrentPage?.('tft')}
               className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium"
             >
-              TFT Display öffnen
+              {t('pages.appStore.freenove.open')}
             </button>
           </div>
         </div>
@@ -319,7 +337,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
           <input
             type="text"
-            placeholder="Suche nach App..."
+            placeholder={t('pages.appStore.search.placeholder')}
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400"
@@ -337,7 +355,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
                     : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600'
                 }`}
               >
-                {cat}
+                {t(CATEGORY_LABEL_KEYS[cat] ?? cat)}
               </button>
             ))}
           </div>
@@ -345,7 +363,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
         {isBeginnerAppStore && (
           <div className="flex items-center">
             <span className="text-xs text-slate-500 dark:text-slate-400 px-2">
-              Kategorien ausgeblendet – Fokus auf empfohlene Reihenfolge. Suche nutzen oder in den Einstellungen auf Fortgeschritten wechseln.
+              {t('pages.appStore.categoriesHidden')}
             </span>
           </div>
         )}
@@ -353,7 +371,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
 
       {isBeginnerAppStore && recommendedApps.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">Empfohlen zum Einstieg</h3>
+          <h3 className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">{t('pages.appStore.section.recommended')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {recommendedApps.map(app => (
               <AppStoreAppCard
@@ -372,7 +390,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
 
       {isBeginnerAppStore && otherApps.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Weitere Apps</h3>
+          <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">{t('pages.appStore.section.more')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {otherApps.map(app => (
               <AppStoreAppCard
@@ -407,7 +425,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
 
       {filtered.length === 0 && (
         <p className="text-center text-slate-500 dark:text-slate-400 py-8">
-          Keine Apps gefunden. Suche oder Kategorie anpassen.
+          {t('pages.appStore.empty')}
         </p>
       )}
     </div>

@@ -453,22 +453,22 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
       })
       const d = await r.json()
       if (d.status === 'success') {
-        toast.success('E-Mail-Einstellungen gespeichert')
+        toast.success(t('pages.settings.toast.emailSaved'))
         applyEmailNotifFromApi(d)
         setEmailNotifPassword('')
       } else if (d.requires_operator_write && d.operator_commands?.length) {
         const cmds = (d.operator_commands as string[]).filter((c) => !c.startsWith('#')).join('\n')
         toast.error(
           (d.message as string) ||
-            'Speichern auf dem Server nicht möglich (Betreiber-Schritte in der Konsole).',
+            t('pages.settings.toast.operatorSaveImpossible'),
           { duration: 14000 },
         )
         if (cmds) console.info('notification.env operator commands:\n', cmds)
       } else {
-        toast.error((d.message as string) || 'Speichern fehlgeschlagen')
+        toast.error((d.message as string) || t('pages.settings.toast.saveFailed'))
       }
     } catch {
-      toast.error('Speichern fehlgeschlagen (Server nicht erreichbar)')
+      toast.error(t('pages.settings.toast.saveFailedServer'))
     } finally {
       setSavingEmailNotif(false)
     }
@@ -481,19 +481,19 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
       const r = await fetchApi('/api/settings/notifications/email/test', { method: 'POST' })
       const d = await r.json()
       if (d.status === 'sent') {
-        toast.success(d.message || 'Testmail gesendet')
+        toast.success(d.message || t('pages.settings.toast.testSent'))
       } else if (d.status === 'failed') {
         const hint =
           d.error_class === 'smtp_auth_failed'
-            ? 'SMTP-Authentifizierung fehlgeschlagen (Benutzername/Passwort/Absender prüfen).'
+            ? t('pages.settings.toast.smtpAuthFailed')
             : d.error_class === 'smtp_tls_failed'
-              ? 'TLS/SSL-Fehler: Für Port 465 „SSL/TLS direkt“ wählen; für Port 587 „STARTTLS“.'
+              ? t('pages.settings.toast.smtpTlsFailed')
               : d.error_class === 'smtp_connection_failed'
-                ? 'Verbindung zum SMTP-Server fehlgeschlagen (Host/Port/Firewall prüfen).'
-                : d.message || 'Testmail fehlgeschlagen'
+                ? t('pages.settings.toast.smtpConnFailed')
+                : d.message || t('pages.settings.toast.testFailed')
         toast.error(hint, { duration: 12000 })
       } else {
-        toast.error(d.message || `Test übersprungen (${d.status || '—'})`)
+        toast.error(d.message || t('pages.settings.toast.testSkipped', { status: d.status || '—' }))
       }
       if (emailNotif) {
         setEmailNotif({
@@ -504,7 +504,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
       }
       setActiveTab('notifications')
     } catch {
-      toast.error('Testmail fehlgeschlagen (Server nicht erreichbar)')
+      toast.error(t('pages.settings.toast.testFailedServer'))
     } finally {
       setTestingEmailNotif(false)
       setActiveTab('notifications')
@@ -653,7 +653,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
             }`}
           >
             <Mail size={16} />
-            E-Mail-Benachrichtigungen
+            {t('pages.settings.tab.notifications')}
             {activeTab === 'notifications' && (
               <motion.div
                 layoutId="activeTab"
@@ -908,9 +908,9 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 </button>
               </div>
               <p className="text-xs text-slate-500">
-                Wirkt erst nach Neustart (start.sh). Nur Neustart – ändert kein Boot-Ziel (Desktop/Kommandozeile).{' '}
+                {t('pages.settings.network.restartNote')}{' '}
                 {isRaspberryPi && setCurrentPage ? (
-                  <>Boot-Ziel z. B. in der{' '}
+                  <>{t('pages.settings.network.bootTargetIn')}{' '}
                     <button
                       type="button"
                       onClick={() => setCurrentPage('raspberry-pi-config')}
@@ -918,34 +918,36 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     >
                       Raspberry Pi Config
                     </button>
-                    {' '}oder per </>
+                    {' '}{t('pages.settings.network.orVia')}{' '}</>
                 ) : isRaspberryPi && !setCurrentPage ? (
-                  <>Boot-Ziel z. B. in der <span className="text-slate-400">Raspberry Pi Config</span> oder per </>
-                ) : null}
-                <code className="text-slate-400">systemctl set-default</code> einstellen.
+                  <>{t('pages.settings.network.bootTargetIn')} <span className="text-slate-400">Raspberry Pi Config</span> {t('pages.settings.network.orVia')}{' '}</>
+                ) : (
+                  <>{t('pages.settings.network.bootTargetWith')}{' '}</>
+                )}
+                <code className="text-slate-400">systemctl set-default</code> {t('pages.settings.network.setSuffix')}
               </p>
             </div>
           )}
           {loadingNetwork ? (
-            <div className="text-sm text-slate-400">Lade…</div>
+            <div className="text-sm text-slate-400">{t('pages.settings.loading')}</div>
           ) : networkInfo?.status === 'error' ? (
             <div className="space-y-3 text-sm">
               <div className="p-3 bg-red-900/20 rounded-lg border border-red-800/50 text-red-200">
-                {networkInfo.message ?? 'Netzwerk-Info konnte nicht geladen werden.'}
+                {networkInfo.message ?? t('pages.settings.network.infoLoadFailed')}
               </div>
               <button
                 onClick={loadNetworkInfo}
                 className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg"
               >
-                Erneut laden
+                {t('pages.settings.network.reload')}
               </button>
             </div>
           ) : !networkInfo ? (
-            <div className="text-sm text-slate-400">Lade…</div>
+            <div className="text-sm text-slate-400">{t('pages.settings.loading')}</div>
           ) : (
             <div className="space-y-3 text-sm">
               <div className="p-3 bg-slate-800/50 rounded-lg border border-slate-600">
-                <div className="text-xs text-slate-400 mb-2">Frontend erreichbar von jedem Rechner im Netzwerk:</div>
+                <div className="text-xs text-slate-400 mb-2">{t('pages.settings.network.frontendReachable')}</div>
                 {networkInfo?.ips && networkInfo.ips.length > 0 ? (
                   <div className="space-y-1">
                     {networkInfo.ips.map((ip, idx) => (
@@ -956,33 +958,33 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                         <button
                           onClick={() => {
                             navigator.clipboard.writeText(`http://${ip}:${networkInfo.frontend_port ?? 3001}`)
-                            toast.success('URL in Zwischenablage kopiert')
+                            toast.success(t('pages.settings.toast.urlCopied'))
                           }}
                           className="text-xs text-slate-400 hover:text-sky-400"
                         >
-                          Kopieren
+                          {t('pages.settings.network.copy')}
                         </button>
                       </div>
                     ))}
                   </div>
                 ) : (
                   <div className="text-slate-400">
-                    Keine IP-Adressen gefunden. Prüfen Sie, ob der Rechner per LAN/WLAN verbunden ist.
-                    <span className="block mt-1 text-amber-400/90">0.0.0.0 ist keine erreichbare Adresse.</span>
+                    {t('pages.settings.network.noIps')}
+                    <span className="block mt-1 text-amber-400/90">{t('pages.settings.network.zeroNotReachable')}</span>
                   </div>
                 )}
                 {networkInfo?.hostname && networkInfo.hostname !== 'unknown' && (
                   <div className="mt-2 text-xs text-slate-500">
-                    Hostname: <span className="text-slate-300">{networkInfo.hostname}</span>
+                    {t('pages.settings.network.hostname')}: <span className="text-slate-300">{networkInfo.hostname}</span>
                   </div>
                 )}
                 <div className="mt-3 text-xs text-slate-500">
-                  <div>Server API: Port {networkInfo?.backend_port ?? 8000}</div>
+                  <div>{t('pages.settings.network.serverApiPort', { port: networkInfo?.backend_port ?? 8000 })}</div>
                   <div className="mt-1">
-                    Auf anderen Geräten im Heimnetz die angezeigte Adresse (z. B. http://192.168.1.x:3001) im Browser öffnen.
-                    <span className="block mt-1 text-amber-400/90">Nicht 0.0.0.0 verwenden – das ist keine erreichbare Adresse.</span>
+                    {t('pages.settings.network.openOnOthers')}
+                    <span className="block mt-1 text-amber-400/90">{t('pages.settings.network.dontUseZero')}</span>
                     {settings?.network?.remote_access_disabled && (
-                      <span className="block mt-1 text-amber-400/90">Remote-Zugriff ist deaktiviert – von anderen Geräten nicht erreichbar.</span>
+                      <span className="block mt-1 text-amber-400/90">{t('pages.settings.network.remoteDisabledNote')}</span>
                     )}
                   </div>
                 </div>
@@ -991,25 +993,25 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 onClick={loadNetworkInfo}
                 className="text-xs text-slate-400 hover:text-sky-400"
               >
-                Aktualisieren
+                {t('pages.settings.network.refresh')}
               </button>
 
               <div className="mt-4 p-3 bg-amber-900/20 rounded-lg border border-amber-700/50">
-                <div className="text-sm font-semibold text-amber-200 mb-2">Firewall & Erreichbarkeit</div>
+                <div className="text-sm font-semibold text-amber-200 mb-2">{t('pages.settings.network.firewallTitle')}</div>
                 <p className="text-xs text-slate-300 mb-2">
-                  Wenn Sie weder die Website (Port 80) noch das Frontend (Port 3001) von anderen Geräten erreichen, blockiert oft die Firewall (UFW) die Ports.
+                  {t('pages.settings.network.firewallHint')}
                 </p>
-                <p className="text-xs text-slate-400 mb-2">Auf dem Pi im Terminal ausführen:</p>
+                <p className="text-xs text-slate-400 mb-2">{t('pages.settings.network.runOnPi')}</p>
                 <code className="block text-xs text-sky-300 font-mono bg-slate-900/70 p-2 rounded mb-2 overflow-x-auto">
                   sudo ufw allow 3001/tcp<br />
                   sudo ufw allow 8000/tcp<br />
                   sudo ufw allow 80/tcp
                 </code>
                 <p className="text-xs text-slate-400">
-                  Oder: <code className="text-sky-300">sudo ./scripts/open-firewall-pi-installer.sh</code> im Projektordner.
+                  {t('pages.settings.network.orPrefix')} <code className="text-sky-300">sudo ./scripts/open-firewall-pi-installer.sh</code> {t('pages.settings.network.inProjectFolder')}
                 </p>
                 <p className="text-xs text-slate-400 mt-2">
-                  Prüfen: <code className="text-sky-300">ss -tlnp | grep -E &apos;3001|8000&apos;</code> sollte <code className="text-sky-300">0.0.0.0</code> anzeigen.
+                  {t('pages.settings.network.checkPrefix')} <code className="text-sky-300">ss -tlnp | grep -E &apos;3001|8000&apos;</code> {t('pages.settings.network.checkShould')} <code className="text-sky-300">0.0.0.0</code> {t('pages.settings.network.checkShow')}
                 </p>
               </div>
             </div>
@@ -1021,11 +1023,11 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="card">
           <h3 className="text-lg font-bold text-white mb-3">{t('settings.general.subtab.basic')}</h3>
           {!settings ? (
-            <div className="text-sm text-slate-400">Lade…</div>
+            <div className="text-sm text-slate-400">{t('pages.settings.loading')}</div>
           ) : (
             <div className="space-y-4 text-sm">
               <div>
-                <div className="text-xs text-slate-400 mb-1">Sprache</div>
+                <div className="text-xs text-slate-400 mb-1">{t('pages.settings.basic.language')}</div>
                 <select
                   value={settings.ui?.language ?? 'de'}
                   onChange={(e) => setSettings((s: any) => ({ ...s, ui: { ...(s.ui || {}), language: e.target.value } }))}
@@ -1037,18 +1039,18 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
               </div>
 
               <div>
-                <div className="text-xs text-slate-400 mb-1">Standard Backup-Ziel</div>
+                <div className="text-xs text-slate-400 mb-1">{t('pages.settings.basic.defaultBackupTarget')}</div>
                 <input
                   value={settings.backup?.default_dir ?? '/mnt/setuphelfer/backups'}
                   onChange={(e) => setSettings((s: any) => ({ ...s, backup: { ...(s.backup || {}), default_dir: e.target.value } }))}
                   className="w-full bg-slate-900/50 border border-slate-600 rounded-lg px-3 py-2 text-white"
                   placeholder="/mnt/setuphelfer/backups"
                 />
-                <div className="text-xs text-slate-500 mt-1">Muss unter /mnt, /media, /run/media oder /home liegen.</div>
+                <div className="text-xs text-slate-500 mt-1">{t('pages.settings.basic.mustBeUnder')}</div>
               </div>
 
               <div>
-                <div className="text-xs text-slate-400 mb-1">Logging Level</div>
+                <div className="text-xs text-slate-400 mb-1">{t('pages.settings.basic.loggingLevel')}</div>
                 <select
                   value={settings.logging?.level ?? 'INFO'}
                   onChange={(e) => setSettings((s: any) => ({ ...s, logging: { ...(s.logging || {}), level: e.target.value } }))}
@@ -1062,7 +1064,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
               </div>
 
               <div>
-                <div className="text-xs text-slate-400 mb-1">Log-Aufbewahrungsdauer (Tage)</div>
+                <div className="text-xs text-slate-400 mb-1">{t('pages.settings.basic.logRetention')}</div>
                 <input
                   type="number"
                   min="1"
@@ -1073,7 +1075,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                   placeholder="30"
                 />
                 <div className="text-xs text-slate-500 mt-1">
-                  Logs werden nach dieser Anzahl von Tagen automatisch gelöscht (Standard: 30 Tage)
+                  {t('pages.settings.basic.logRetentionHint')}
                 </div>
               </div>
 
@@ -1082,7 +1084,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 disabled={saving}
                 className="w-full px-3 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-lg disabled:opacity-50"
               >
-                {saving ? '⏳ Speichere…' : 'Speichern'}
+                {saving ? t('pages.settings.savingWithIcon') : t('pages.settings.save')}
               </button>
             </div>
           )}
@@ -1100,14 +1102,13 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card space-y-4">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               <Mail className="text-sky-400" />
-              E-Mail-Benachrichtigungen
+              {t('pages.settings.tab.notifications')}
             </h3>
             <p className="text-sm text-slate-400">
-              Benachrichtigung nach erfolgreichem Backup. Für Gmail ist ein App-Passwort erforderlich. Das Passwort wird
-              nicht angezeigt und nicht in Logs ausgegeben. BR-001 wird erst durch Archiv, SHA256 und Verify Deep grün.
+              {t('pages.settings.notif.description')}
             </p>
             {!emailNotif ? (
-              <div className="text-sm text-slate-400">Lade…</div>
+              <div className="text-sm text-slate-400">{t('pages.settings.loading')}</div>
             ) : (
               <motion.div className="space-y-4">
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -1117,7 +1118,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     onChange={(e) => setEmailNotif({ ...emailNotif, enabled: e.target.checked })}
                     className="w-5 h-5 accent-sky-500"
                   />
-                  <span className="text-white">Backup-Erfolg per E-Mail melden</span>
+                  <span className="text-white">{t('pages.settings.notif.onSuccess')}</span>
                 </label>
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
@@ -1126,11 +1127,11 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     onChange={(e) => setEmailNotif({ ...emailNotif, on_backup_failure: e.target.checked })}
                     className="w-5 h-5 accent-rose-500"
                   />
-                  <span className="text-white">Bei Backup-Fehler E-Mail senden</span>
+                  <span className="text-white">{t('pages.settings.notif.onFailure')}</span>
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <div className="text-xs text-slate-400 mb-1">Empfängeradresse</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.notif.recipient')}</div>
                     <input
                       type="email"
                       value={emailNotif.email_to}
@@ -1139,7 +1140,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400 mb-1">Absenderadresse</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.notif.sender')}</div>
                     <input
                       type="email"
                       value={emailNotif.email_from}
@@ -1148,7 +1149,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400 mb-1">SMTP-Host</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.notif.smtpHost')}</div>
                     <input
                       value={emailNotif.smtp_host}
                       onChange={(e) => setEmailNotif({ ...emailNotif, smtp_host: e.target.value })}
@@ -1157,7 +1158,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400 mb-1">SMTP-Port</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.notif.smtpPort')}</div>
                     <input
                       type="number"
                       min={1}
@@ -1170,7 +1171,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <div className="text-xs text-slate-400 mb-1">SMTP-Benutzername</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.notif.smtpUser')}</div>
                     <input
                       type="email"
                       value={emailNotif.smtp_username}
@@ -1179,22 +1180,22 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <div className="text-xs text-slate-400 mb-1">SMTP-App-Passwort</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.notif.smtpPassword')}</div>
                     <input
                       type="password"
                       value={emailNotifPassword}
                       onChange={(e) => setEmailNotifPassword(e.target.value)}
-                      placeholder="Neues App-Passwort eingeben (leer = bestehendes behalten)"
+                      placeholder={t('pages.settings.notif.passwordPlaceholder')}
                       autoComplete="new-password"
                       className="w-full bg-slate-900/50 border border-slate-600 rounded-lg px-3 py-2 text-white"
                     />
                     <p className="text-xs text-slate-500 mt-1">
-                      Passwort gespeichert: {emailNotif.smtp_password_set ? 'ja' : 'nein'}. Leer lassen, um das bestehende Passwort beizubehalten.
+                      {t('pages.settings.notif.passwordStored', { value: emailNotif.smtp_password_set ? t('pages.settings.yes') : t('pages.settings.no') })}
                     </p>
                   </div>
                 </div>
                 <div className="sm:col-span-2">
-                  <div className="text-xs text-slate-400 mb-1">Verschlüsselung</div>
+                  <div className="text-xs text-slate-400 mb-1">{t('pages.settings.notif.encryption')}</div>
                   <select
                     value={emailNotif.smtp_security}
                     onChange={(e) => {
@@ -1213,17 +1214,17 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     }}
                     className="w-full bg-slate-900/50 border border-slate-600 rounded-lg px-3 py-2 text-white"
                   >
-                    <option value="ssl">SSL/TLS direkt (typisch Port 465)</option>
-                    <option value="starttls">STARTTLS (typisch Port 587)</option>
-                    <option value="none">Keine Verschlüsselung</option>
+                    <option value="ssl">{t('pages.settings.notif.sslDirect')}</option>
+                    <option value="starttls">{t('pages.settings.notif.starttls')}</option>
+                    <option value="none">{t('pages.settings.notif.noEncryption')}</option>
                   </select>
                   <p className="text-xs text-slate-500 mt-1">
-                    Für SMTP Port 465 bitte SSL/TLS direkt wählen. STARTTLS ist typischerweise Port 587.
+                    {t('pages.settings.notif.portHint')}
                   </p>
                 </div>
                 {emailNotif.last_test_status && emailNotif.last_test_status !== 'unknown' && (
                   <p className="text-sm text-slate-400">
-                    Letzter Test:{' '}
+                    {t('pages.settings.notif.lastTest')}{' '}
                     <span className={emailNotif.last_test_status === 'sent' ? 'text-green-400' : 'text-red-300'}>
                       {emailNotif.last_test_status}
                       {emailNotif.last_test_error_class ? ` (${emailNotif.last_test_error_class})` : ''}
@@ -1237,7 +1238,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     disabled={savingEmailNotif}
                     className="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-sm disabled:opacity-50"
                   >
-                    {savingEmailNotif ? 'Speichere…' : 'Speichern'}
+                    {savingEmailNotif ? t('pages.settings.saving') : t('pages.settings.save')}
                   </button>
                   <button
                     type="button"
@@ -1246,7 +1247,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                     className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm disabled:opacity-50 flex items-center gap-2"
                   >
                     {testingEmailNotif ? <RefreshCw size={16} className="animate-spin" /> : <Mail size={16} />}
-                    Testmail senden
+                    {t('pages.settings.notif.sendTest')}
                   </button>
                 </div>
               </motion.div>
@@ -1259,7 +1260,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
             <Cloud className="text-sky-400" />
-            Cloud-Backup Einstellungen
+            {t('pages.settings.cloud.title')}
           </h3>
           <button
             onClick={loadCloudQuota}
@@ -1267,17 +1268,17 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
             className="px-3 py-2 bg-slate-700/60 hover:bg-slate-700 text-white rounded-lg text-sm disabled:opacity-50 flex items-center gap-2"
           >
             <RefreshCw size={16} className={loadingQuota ? 'animate-spin' : ''} />
-            Quota aktualisieren
+            {t('pages.settings.cloud.refreshQuota')}
           </button>
         </div>
 
         {!backupSettings ? (
-          <div className="text-sm text-slate-400">Lade Cloud-Einstellungen…</div>
+          <div className="text-sm text-slate-400">{t('pages.settings.cloud.loadingSettings')}</div>
         ) : (
           <div className="space-y-4">
             {/* Provider-Auswahl */}
             <div>
-              <div className="text-xs text-slate-400 mb-2">Cloud-Anbieter</div>
+              <div className="text-xs text-slate-400 mb-2">{t('pages.settings.cloud.provider')}</div>
               <select
                 value={backupSettings.cloud?.provider || 'seafile_webdav'}
                 onChange={(e) =>
@@ -1289,10 +1290,10 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 className="w-full bg-slate-900/50 border border-slate-600 rounded-lg px-3 py-2 text-white"
               >
                 <option value="seafile_webdav">WebDAV (Seafile)</option>
-                <option value="webdav">WebDAV (Allgemein)</option>
+                <option value="webdav">{t('pages.settings.cloud.webdavGeneral')}</option>
                 <option value="nextcloud_webdav">WebDAV (Nextcloud)</option>
                 <option value="s3">Amazon S3</option>
-                <option value="s3_compatible">S3-kompatibel (MinIO, etc.)</option>
+                <option value="s3_compatible">{t('pages.settings.cloud.s3Compatible')}</option>
                 <option value="google_cloud">Google Cloud Storage</option>
                 <option value="azure">Azure Blob Storage</option>
               </select>
@@ -1312,8 +1313,8 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 className="w-5 h-5 accent-sky-500"
               />
               <div>
-                <div className="font-semibold text-white">Cloud-Upload aktivieren</div>
-                <div className="text-xs text-slate-400">Backups werden automatisch in die Cloud hochgeladen</div>
+                <div className="font-semibold text-white">{t('pages.settings.cloud.enableUpload')}</div>
+                <div className="text-xs text-slate-400">{t('pages.settings.cloud.enableUploadHint')}</div>
               </div>
             </label>
 
@@ -1336,7 +1337,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <div className="text-xs text-slate-400 mb-1">Benutzername</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.username')}</div>
                     <input
                       value={backupSettings.cloud?.username ?? ''}
                       onChange={(e) =>
@@ -1346,11 +1347,11 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                         }))
                       }
                       className="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-3 py-2 text-white"
-                      placeholder="Benutzername"
+                      placeholder={t('pages.settings.cloud.username')}
                     />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400 mb-1">Passwort/Token</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.passwordToken')}</div>
                     <input
                       type="password"
                       value={backupSettings.cloud?.password ?? ''}
@@ -1361,12 +1362,12 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                         }))
                       }
                       className="w-full bg-slate-800/50 border border-slate-600 rounded-lg px-3 py-2 text-white"
-                      placeholder="Passwort/Token"
+                      placeholder={t('pages.settings.cloud.passwordToken')}
                     />
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 mb-1">Remote Unterordner (optional)</div>
+                  <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.remoteSubfolder')}</div>
                   <input
                     value={backupSettings.cloud?.remote_path ?? ''}
                     onChange={(e) =>
@@ -1417,7 +1418,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 </div>
                 {backupSettings.cloud?.provider === 's3_compatible' && (
                   <div>
-                    <div className="text-xs text-slate-400 mb-1">Endpoint URL (für S3-kompatibel)</div>
+                    <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.endpointUrl')}</div>
                     <input
                       value={backupSettings.cloud?.endpoint_url ?? ''}
                       onChange={(e) =>
@@ -1464,7 +1465,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 mb-1">Key Prefix (optional)</div>
+                  <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.keyPrefix')}</div>
                   <input
                     value={backupSettings.cloud?.key_prefix ?? ''}
                     onChange={(e) =>
@@ -1498,7 +1499,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                   />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 mb-1">Service Account JSON Datei (Pfad)</div>
+                  <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.serviceAccountFile')}</div>
                   <input
                     value={backupSettings.cloud?.service_account_file ?? ''}
                     onChange={(e) =>
@@ -1512,7 +1513,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                   />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 mb-1">Key Prefix (optional)</div>
+                  <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.keyPrefix')}</div>
                   <input
                     value={backupSettings.cloud?.key_prefix ?? ''}
                     onChange={(e) =>
@@ -1577,7 +1578,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                   />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 mb-1">Key Prefix (optional)</div>
+                  <div className="text-xs text-slate-400 mb-1">{t('pages.settings.cloud.keyPrefix')}</div>
                   <input
                     value={backupSettings.cloud?.key_prefix ?? ''}
                     onChange={(e) =>
@@ -1601,10 +1602,10 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 className="p-4 bg-sky-900/20 border border-sky-700/40 rounded-lg"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <div className="text-sm font-semibold text-white">Speicherplatz</div>
+                  <div className="text-sm font-semibold text-white">{t('pages.settings.cloud.storage')}</div>
                   {cloudQuota.used_percent !== null && (
                     <div className={`text-sm font-semibold ${cloudQuota.used_percent > 90 ? 'text-red-300' : cloudQuota.used_percent > 75 ? 'text-yellow-300' : 'text-green-300'}`}>
-                      {cloudQuota.used_percent}% belegt
+                      {t('pages.settings.cloud.usedPercent', { percent: cloudQuota.used_percent })}
                     </div>
                   )}
                 </div>
@@ -1623,19 +1624,19 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 <div className="grid grid-cols-3 gap-3 text-xs">
                   {cloudQuota.used_human && (
                     <div>
-                      <div className="text-slate-400">Verwendet</div>
+                      <div className="text-slate-400">{t('pages.settings.cloud.used')}</div>
                       <div className="text-white font-semibold">{cloudQuota.used_human}</div>
                     </div>
                   )}
                   {cloudQuota.available_human && (
                     <div>
-                      <div className="text-slate-400">Verfügbar</div>
+                      <div className="text-slate-400">{t('pages.settings.cloud.available')}</div>
                       <div className="text-green-300 font-semibold">{cloudQuota.available_human}</div>
                     </div>
                   )}
                   {cloudQuota.total_human && (
                     <div>
-                      <div className="text-slate-400">Gesamt</div>
+                      <div className="text-slate-400">{t('pages.settings.cloud.total')}</div>
                       <div className="text-white font-semibold">{cloudQuota.total_human}</div>
                     </div>
                   )}
@@ -1653,12 +1654,12 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 {testingCloud ? (
                   <>
                     <RefreshCw size={16} className="animate-spin" />
-                    Teste…
+                    {t('pages.settings.cloud.testing')}
                   </>
                 ) : (
                   <>
                     <CheckCircle size={16} />
-                    Verbindung testen
+                    {t('pages.settings.cloud.testConnection')}
                   </>
                 )}
               </button>
@@ -1666,7 +1667,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
                 onClick={saveBackupSettings}
                 className="flex-1 px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-lg"
               >
-                Speichern
+                {t('pages.settings.save')}
               </button>
             </div>
           </div>
@@ -1677,15 +1678,15 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ setCurrentPage, onExperienc
         {activeTab === 'logs' && (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card">
             <div className="flex items-center justify-between gap-3 mb-3">
-              <h3 className="text-lg font-bold text-white">Logs</h3>
+              <h3 className="text-lg font-bold text-white">{t('pages.settings.logs.title')}</h3>
               <button onClick={loadLogs} className="px-3 py-2 bg-slate-700/60 hover:bg-slate-700 text-white rounded-lg">
-                {loadingLogs ? '⏳ Lade…' : 'Logs laden'}
+                {loadingLogs ? t('pages.settings.logs.loadingWithIcon') : t('pages.settings.logs.load')}
               </button>
             </div>
             {logPath && (
               <p className="mb-2 text-sm text-slate-400">
-                Log-Datei: <code className="bg-slate-800 px-1.5 py-0.5 rounded">{logPath}</code>
-                {' '}(<code className="text-slate-500">tail -f &#39;{logPath}&#39;</code> im Terminal)
+                {t('pages.settings.logs.logFile')} <code className="bg-slate-800 px-1.5 py-0.5 rounded">{logPath}</code>
+                {' '}(<code className="text-slate-500">tail -f &#39;{logPath}&#39;</code> {t('pages.settings.logs.inTerminal')})
               </p>
             )}
             <pre className="bg-slate-950/50 border border-slate-700 rounded-lg p-3 text-xs text-slate-200 overflow-auto max-h-96 whitespace-pre-wrap">

@@ -99,7 +99,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
         try {
           localStorage.setItem('pi-installer-new-monitoring', '1')
         } catch { /* ignore */ }
-        toast.success('Monitoring konfiguriert!')
+        toast.success(t('pages.monitoring.toast.configured'))
         if (data.results && data.results.length > 0) {
           data.results.forEach((result: string) => {
             toast.success(result, { duration: 3000 })
@@ -110,11 +110,11 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
         if (data.requires_sudo_password) {
           setSudoModalOpen(true)
         } else {
-          toast.error(data.message || 'Fehler bei der Konfiguration')
+          toast.error(data.message || t('pages.monitoring.toast.configError'))
         }
       }
     } catch (error) {
-      toast.error('Fehler bei der Konfiguration')
+      toast.error(t('pages.monitoring.toast.configError'))
     } finally {
       setLoading(false)
     }
@@ -123,7 +123,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
   const configureMonitoring = async () => {
     const atLeastOne = installSelection.enable_node_exporter || installSelection.enable_prometheus || installSelection.enable_grafana
     if (!atLeastOne) {
-      toast.error('Bitte mindestens eine Komponente auswählen.')
+      toast.error(t('pages.monitoring.toast.selectOne'))
       return
     }
     setLoading(true)
@@ -139,7 +139,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
         try {
           localStorage.setItem('pi-installer-new-monitoring', '1')
         } catch { /* ignore */ }
-        toast.success('Monitoring konfiguriert!')
+        toast.success(t('pages.monitoring.toast.configured'))
         if (data.results && data.results.length > 0) {
           data.results.forEach((result: string) => {
             toast.success(result, { duration: 3000 })
@@ -150,11 +150,11 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
         if (data.requires_sudo_password) {
           setSudoModalOpen(true)
         } else {
-          toast.error(data.message || 'Fehler bei der Konfiguration')
+          toast.error(data.message || t('pages.monitoring.toast.configError'))
         }
       }
     } catch (error) {
-      toast.error('Fehler bei der Konfiguration')
+      toast.error(t('pages.monitoring.toast.configError'))
     } finally {
       setLoading(false)
     }
@@ -180,17 +180,17 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
       if (data.status === 'success') {
         setSudoModalOpen(false)
         setUninstallComponent(null)
-        toast.success(data.results?.[0] || `${component} entfernt`)
+        toast.success(data.results?.[0] || t('pages.monitoring.toast.removed', { component }))
         loadStatus()
       } else {
         if (data.requires_sudo_password) {
           setSudoModalOpen(true)
         } else {
-          toast.error(data.message || 'Entfernen fehlgeschlagen')
+          toast.error(data.message || t('pages.monitoring.toast.removeFailed'))
         }
       }
     } catch {
-      toast.error('Entfernen fehlgeschlagen')
+      toast.error(t('pages.monitoring.toast.removeFailed'))
     } finally {
       setLoading(false)
     }
@@ -220,8 +220,8 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
       <PageHeader
         visualStyle="tech-panel"
         tone="monitoring"
-        title="Monitoring Dashboard"
-        subtitle={`Behalte Systemstatus, Auslastung und Dienste einfach im Blick – ${pageSubtitleLabel}.`}
+        title={t('pages.monitoring.title')}
+        subtitle={t('pages.monitoring.subtitle', { platform: pageSubtitleLabel })}
       />
       <div className="flex flex-wrap gap-2 items-center">
         <TrafficLightBadge
@@ -259,8 +259,8 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             showTrafficLight
             trafficLightPosition="bottom-right"
             status={monitoringCompanionStatus}
-            title="Monitoring-Begleiter"
-            subtitle="Ich helfe dir, Last und Dienste Schritt für Schritt zu verstehen."
+            title={t('pages.monitoring.companion.title')}
+            subtitle={t('pages.monitoring.companion.subtitle')}
           />
         </PandaRail>
       )}
@@ -284,16 +284,16 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             {status?.prometheus?.installed ? (
               <>
                 <CheckCircle className="text-green-500 shrink-0" size={18} />
-                <span className="text-green-400 font-medium">Installiert</span>
-                {status?.prometheus?.running && <span className="text-green-400 text-xs">(läuft)</span>}
+                <span className="text-green-400 font-medium">{t('pages.monitoring.installed')}</span>
+                {status?.prometheus?.running && <span className="text-green-400 text-xs">{t('pages.monitoring.running')}</span>}
               </>
             ) : (
-              <span className="text-slate-400">Nicht installiert</span>
+              <span className="text-slate-400">{t('pages.monitoring.notInstalled')}</span>
             )}
           </p>
           {status?.prometheus?.running && (
             <a href="http://localhost:9090" target="_blank" rel="noopener noreferrer" className="text-sky-400 text-sm mt-2 block hover:underline">
-              → Prometheus öffnen
+              {t('pages.monitoring.prom.open')}
             </a>
           )}
           {status?.prometheus?.installed && (
@@ -303,20 +303,20 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               disabled={loading}
               className="mt-2 flex items-center gap-1.5 text-red-400 hover:text-red-300 text-sm"
             >
-              <Trash2 size={16} /> Entfernen
+              <Trash2 size={16} /> {t('pages.monitoring.remove')}
             </button>
           )}
           {status?.prometheus?.installed && (
             <div className="mt-4 pt-3 border-t border-slate-600" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere', maxWidth: '100%' }}>
-              <p className="text-xs font-semibold text-slate-300 mb-2">Beispiel: Was Prometheus kann</p>
+              <p className="text-xs font-semibold text-slate-300 mb-2">{t('pages.monitoring.prom.whatTitle')}</p>
               <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside" style={{ wordBreak: 'break-word', overflowWrap: 'anywhere', maxWidth: '100%' }}>
-                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>Metriken sammeln (z. B. Node Exporter auf Port 9100)</li>
-                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>PromQL-Abfragen: <code className="bg-slate-700 px-1 rounded break-all">node_cpu_seconds_total</code>, <code className="bg-slate-700 px-1 rounded break-all">rate(node_network_receive_bytes_total[5m])</code></li>
-                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>Targets prüfen unter <a href="http://localhost:9090/targets" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline break-all">localhost:9090/targets</a></li>
-                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>Grafana als Frontend: Prometheus als Datenquelle hinzufügen (URL <code className="bg-slate-700 px-1 rounded break-all">http://localhost:9090</code>)</li>
-                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>Beispiel-Abfragen: CPU-Auslastung <code className="bg-slate-700 px-1 rounded break-all">{'100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)'}</code>, Speicher <code className="bg-slate-700 px-1 rounded break-all">node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes</code></li>
+                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{t('pages.monitoring.prom.li1')}</li>
+                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{t('pages.monitoring.prom.li2')} <code className="bg-slate-700 px-1 rounded break-all">node_cpu_seconds_total</code>, <code className="bg-slate-700 px-1 rounded break-all">rate(node_network_receive_bytes_total[5m])</code></li>
+                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{t('pages.monitoring.prom.li3')} <a href="http://localhost:9090/targets" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline break-all">localhost:9090/targets</a></li>
+                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{t('pages.monitoring.prom.li4a')} <code className="bg-slate-700 px-1 rounded break-all">http://localhost:9090</code>)</li>
+                <li style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{t('pages.monitoring.prom.li5a')} <code className="bg-slate-700 px-1 rounded break-all">{'100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)'}</code>, {t('pages.monitoring.prom.li5b')} <code className="bg-slate-700 px-1 rounded break-all">node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes</code></li>
               </ul>
-              <a href="https://prometheus.io/docs/prometheus/latest/querying/basics/" target="_blank" rel="noopener noreferrer" className="text-sky-400 text-xs mt-2 inline-block hover:underline">PromQL-Dokumentation</a>
+              <a href="https://prometheus.io/docs/prometheus/latest/querying/basics/" target="_blank" rel="noopener noreferrer" className="text-sky-400 text-xs mt-2 inline-block hover:underline">{t('pages.monitoring.prom.docs')}</a>
             </div>
           )}
         </motion.div>
@@ -340,11 +340,11 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             {status?.grafana?.installed ? (
               <>
                 <CheckCircle className="text-green-500 shrink-0" size={18} />
-                <span className="text-green-400 font-medium">Installiert</span>
-                {status?.grafana?.running && <span className="text-green-400 text-xs">(läuft)</span>}
+                <span className="text-green-400 font-medium">{t('pages.monitoring.installed')}</span>
+                {status?.grafana?.running && <span className="text-green-400 text-xs">{t('pages.monitoring.running')}</span>}
               </>
             ) : (
-              <span className="text-slate-400">Nicht installiert</span>
+              <span className="text-slate-400">{t('pages.monitoring.notInstalled')}</span>
             )}
           </p>
           {status?.grafana?.installed && !status?.grafana?.running && (
@@ -352,7 +352,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
           )}
           {status?.grafana?.running && (
             <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer" className="text-sky-400 text-sm mt-2 block hover:underline">
-              → Grafana öffnen (Standard: admin/admin)
+              {t('pages.monitoring.graf.open')}
             </a>
           )}
           {status?.grafana?.installed && (
@@ -362,18 +362,18 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               disabled={loading}
               className="mt-2 flex items-center gap-1.5 text-red-400 hover:text-red-300 text-sm"
             >
-              <Trash2 size={16} /> Entfernen
+              <Trash2 size={16} /> {t('pages.monitoring.remove')}
             </button>
           )}
           {status?.grafana?.installed && (
             <div className="mt-4 pt-3 border-t border-slate-600">
-              <p className="text-xs font-semibold text-slate-300 mb-2">Was Grafana kann</p>
+              <p className="text-xs font-semibold text-slate-300 mb-2">{t('pages.monitoring.graf.whatTitle')}</p>
               <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside break-words">
-                <li>Dashboards erstellen: CPU, RAM, Disk, Netzwerk, Temperatur visualisieren</li>
-                <li>Prometheus als Datenquelle: In Grafana → Configuration → Data Sources → Prometheus (URL: <code className="bg-slate-700 px-1 rounded break-all">http://localhost:9090</code>)</li>
-                <li>Vorgefertigte Dashboards: z. B. "Node Exporter Full" (ID 1860) importieren</li>
-                <li>Alerts konfigurieren: Warnungen bei hoher CPU, niedrigem Speicher, etc.</li>
-                <li>Grafiken exportieren: PNG/PDF für Reports</li>
+                <li>{t('pages.monitoring.graf.li1')}</li>
+                <li>{t('pages.monitoring.graf.li2a')} <code className="bg-slate-700 px-1 rounded break-all">http://localhost:9090</code>)</li>
+                <li>{t('pages.monitoring.graf.li3')}</li>
+                <li>{t('pages.monitoring.graf.li4')}</li>
+                <li>{t('pages.monitoring.graf.li5')}</li>
               </ul>
             </div>
           )}
@@ -398,16 +398,16 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             {status?.node_exporter?.installed ? (
               <>
                 <CheckCircle className="text-green-500 shrink-0" size={18} />
-                <span className="text-green-400 font-medium">Installiert</span>
-                {status?.node_exporter?.running && <span className="text-green-400 text-xs">(läuft)</span>}
+                <span className="text-green-400 font-medium">{t('pages.monitoring.installed')}</span>
+                {status?.node_exporter?.running && <span className="text-green-400 text-xs">{t('pages.monitoring.running')}</span>}
               </>
             ) : (
-              <span className="text-slate-400">Nicht installiert</span>
+              <span className="text-slate-400">{t('pages.monitoring.notInstalled')}</span>
             )}
           </p>
           {status?.node_exporter?.running && (
             <a href="http://localhost:9100/metrics" target="_blank" rel="noopener noreferrer" className="text-sky-400 text-sm mt-2 block hover:underline">
-              → Metriken anzeigen (Port 9100)
+              {t('pages.monitoring.node.open')}
             </a>
           )}
           {status?.node_exporter?.installed && (
@@ -417,18 +417,18 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               disabled={loading}
               className="mt-2 flex items-center gap-1.5 text-red-400 hover:text-red-300 text-sm"
             >
-              <Trash2 size={16} /> Entfernen
+              <Trash2 size={16} /> {t('pages.monitoring.remove')}
             </button>
           )}
           {status?.node_exporter?.installed && (
             <div className="mt-4 pt-3 border-t border-slate-600">
-              <p className="text-xs font-semibold text-slate-300 mb-2">Was Node Exporter kann</p>
+              <p className="text-xs font-semibold text-slate-300 mb-2">{t('pages.monitoring.node.whatTitle')}</p>
               <ul className="text-xs text-slate-400 space-y-1 list-disc list-inside break-words">
-                <li>System-Metriken sammeln: CPU, RAM, Disk, Netzwerk, Temperatur, Boot-Zeit</li>
-                <li>Metriken unter <a href="http://localhost:9100/metrics" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline break-all">localhost:9100/metrics</a> abrufbar</li>
-                <li>Prometheus sammelt diese Metriken automatisch (wenn konfiguriert)</li>
-                <li>Beispiel-Metriken: <code className="bg-slate-700 px-1 rounded break-all">node_cpu_seconds_total</code> (CPU-Zeit), <code className="bg-slate-700 px-1 rounded break-all">node_memory_MemTotal_bytes</code> (RAM), <code className="bg-slate-700 px-1 rounded break-all">node_filesystem_avail_bytes</code> (freier Speicher)</li>
-                <li>Grafana-Dashboards nutzen diese Metriken für Visualisierungen</li>
+                <li>{t('pages.monitoring.node.li1')}</li>
+                <li>{t('pages.monitoring.node.li2a')} <a href="http://localhost:9100/metrics" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline break-all">localhost:9100/metrics</a>{t('pages.monitoring.node.li2b')}</li>
+                <li>{t('pages.monitoring.node.li3')}</li>
+                <li>{t('pages.monitoring.node.li4a')} <code className="bg-slate-700 px-1 rounded break-all">node_cpu_seconds_total</code> {t('pages.monitoring.node.li4b')}, <code className="bg-slate-700 px-1 rounded break-all">node_memory_MemTotal_bytes</code> {t('pages.monitoring.node.li4c')}, <code className="bg-slate-700 px-1 rounded break-all">node_filesystem_avail_bytes</code> {t('pages.monitoring.node.li4d')}</li>
+                <li>{t('pages.monitoring.node.li5')}</li>
               </ul>
             </div>
           )}
@@ -436,7 +436,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
       </div>
 
       {isRaspberryPi && metrics.length === 0 && (
-        <p className="text-slate-400 text-sm mb-4">Live-Auslastung nur im Dashboard – hier werden Prometheus, Grafana und Node Exporter verwaltet.</p>
+        <p className="text-slate-400 text-sm mb-4">{t('pages.monitoring.liveOnlyDashboard')}</p>
       )}
       {metrics.length > 0 && (
         <div className="grid md:grid-cols-2 gap-6">
@@ -445,7 +445,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             animate={{ opacity: 1, x: 0 }}
             className="card"
           >
-            <h3 className="text-xl font-bold text-white mb-4">System Auslastung</h3>
+            <h3 className="text-xl font-bold text-white mb-4">{t('pages.monitoring.chart.load')}</h3>
             <ResponsiveContainer width="100%" height={250}>
               <AreaChart data={metrics}>
                 <defs>
@@ -479,7 +479,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             animate={{ opacity: 1, x: 0 }}
             className="card"
           >
-            <h3 className="text-xl font-bold text-white mb-4">Temperatur & Disk</h3>
+            <h3 className="text-xl font-bold text-white mb-4">{t('pages.monitoring.chart.tempDisk')}</h3>
             <ResponsiveContainer width="100%" height={250}>
               <LineChart data={metrics}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -492,8 +492,8 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
                     borderRadius: '8px',
                   }}
                 />
-                <Line type="monotone" dataKey="temperature" stroke="#f59e0b" strokeWidth={2} name="Temperatur °C" />
-                <Line type="monotone" dataKey="disk" stroke="#ef4444" strokeWidth={2} name="Disk %" />
+                <Line type="monotone" dataKey="temperature" stroke="#f59e0b" strokeWidth={2} name={t('pages.monitoring.chart.temp')} />
+                <Line type="monotone" dataKey="disk" stroke="#ef4444" strokeWidth={2} name={t('pages.monitoring.chart.disk')} />
               </LineChart>
             </ResponsiveContainer>
           </motion.div>
@@ -502,9 +502,9 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
 
       {(!status?.prometheus?.installed || !status?.grafana?.installed || !status?.node_exporter?.installed) && (
         <div className="card bg-gradient-to-r from-green-900/30 to-blue-900/30 border-green-500/30">
-          <h3 className="text-lg font-bold text-white mb-2">🚀 Monitoring einrichten</h3>
+          <h3 className="text-lg font-bold text-white mb-2">{t('pages.monitoring.setup.title')}</h3>
           <p className="text-slate-300 text-sm mb-4">
-            Wählen Sie die gewünschten Komponenten – mindestens eine. Für die Installation wird ggf. ein Sudo-Passwort abgefragt.
+            {t('pages.monitoring.setup.intro')}
           </p>
           <div className="space-y-3 mb-4">
             <label className="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg cursor-pointer">
@@ -515,7 +515,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
                 className="w-5 h-5 accent-sky-600"
               />
               <span className="text-slate-300">Node Exporter</span>
-              <span className="text-slate-500 text-sm">(System-Metriken)</span>
+              <span className="text-slate-500 text-sm">{t('pages.monitoring.setup.nodeDesc')}</span>
             </label>
             <label className="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg cursor-pointer">
               <input
@@ -525,7 +525,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
                 className="w-5 h-5 accent-sky-600"
               />
               <span className="text-slate-300">Prometheus</span>
-              <span className="text-slate-500 text-sm">(Metriken sammeln & abfragen)</span>
+              <span className="text-slate-500 text-sm">{t('pages.monitoring.setup.promDesc')}</span>
             </label>
             <label className="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg cursor-pointer">
               <input
@@ -535,7 +535,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
                 className="w-5 h-5 accent-sky-600"
               />
               <span className="text-slate-300">Grafana</span>
-              <span className="text-slate-500 text-sm">(Dashboards & Visualisierung)</span>
+              <span className="text-slate-500 text-sm">{t('pages.monitoring.setup.grafDesc')}</span>
             </label>
           </div>
           <button
@@ -543,14 +543,14 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             disabled={loading}
             className="btn-primary"
           >
-            {loading ? '⏳ Installiere...' : 'Ausgewählte Komponenten installieren'}
+            {loading ? t('pages.monitoring.setup.installing') : t('pages.monitoring.setup.install')}
           </button>
         </div>
       )}
 
       {/* Laufende Beispiele */}
       <div className="mt-8">
-        <h2 className="text-xl font-bold text-white mb-4">Laufende Beispiele</h2>
+        <h2 className="text-xl font-bold text-white mb-4">{t('pages.monitoring.ex.title')}</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {/* Prometheus Beispiel */}
           <motion.div
@@ -559,14 +559,14 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             transition={{ delay: 0.1 }}
             className="card"
           >
-            <h3 className="font-bold text-white mb-3">Prometheus Query-Beispiel</h3>
+            <h3 className="font-bold text-white mb-3">{t('pages.monitoring.ex.prom.title')}</h3>
             <div className="bg-slate-800 rounded-lg p-4 mb-3">
-              <code className="text-xs text-green-400 block mb-2"># CPU-Auslastung berechnen</code>
+              <code className="text-xs text-green-400 block mb-2">{t('pages.monitoring.ex.prom.comment')}</code>
               <code className="text-xs text-slate-300 block break-all">
                 100 - (avg by(instance) (rate(node_cpu_seconds_total{'{'}mode="idle"{'}'}[5m])) * 100)
               </code>
             </div>
-            <p className="text-xs text-slate-400 mb-2">Ergebnis (wenn Node Exporter läuft):</p>
+            <p className="text-xs text-slate-400 mb-2">{t('pages.monitoring.ex.prom.result')}</p>
             <div className="bg-slate-800 rounded-lg p-3">
               <code className="text-xs text-sky-400">
                 {`{instance="localhost:9100"} => 23.45`}
@@ -578,7 +578,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               rel="noopener noreferrer"
               className="text-sky-400 text-xs mt-2 inline-block hover:underline"
             >
-              → In Prometheus ausführen
+              {t('pages.monitoring.ex.prom.run')}
             </a>
           </motion.div>
 
@@ -589,23 +589,23 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             transition={{ delay: 0.2 }}
             className="card"
           >
-            <h3 className="font-bold text-white mb-3">Grafana Dashboard-Beispiel</h3>
+            <h3 className="font-bold text-white mb-3">{t('pages.monitoring.ex.graf.title')}</h3>
             <div className="bg-slate-800 rounded-lg p-4 mb-3">
-              <code className="text-xs text-green-400 block mb-2"># Dashboard importieren</code>
+              <code className="text-xs text-green-400 block mb-2">{t('pages.monitoring.ex.graf.comment')}</code>
               <code className="text-xs text-slate-300 block">
-                Dashboard ID: <span className="text-sky-400">1860</span>
+                {t('pages.monitoring.ex.graf.id')} <span className="text-sky-400">1860</span>
               </code>
               <code className="text-xs text-slate-300 block mt-1">
-                Name: Node Exporter Full
+                {t('pages.monitoring.ex.graf.name')}: Node Exporter Full
               </code>
             </div>
-            <p className="text-xs text-slate-400 mb-2">Enthält Visualisierungen für:</p>
+            <p className="text-xs text-slate-400 mb-2">{t('pages.monitoring.ex.graf.contains')}</p>
             <ul className="text-xs text-slate-400 list-disc list-inside space-y-1 mb-3">
-              <li>CPU-Auslastung (alle Kerne)</li>
-              <li>RAM-Verbrauch</li>
-              <li>Disk I/O</li>
-              <li>Netzwerk-Traffic</li>
-              <li>System-Load</li>
+              <li>{t('pages.monitoring.ex.graf.v1')}</li>
+              <li>{t('pages.monitoring.ex.graf.v2')}</li>
+              <li>{t('pages.monitoring.ex.graf.v3')}</li>
+              <li>{t('pages.monitoring.ex.graf.v4')}</li>
+              <li>{t('pages.monitoring.ex.graf.v5')}</li>
             </ul>
             <a 
               href="http://localhost:3000/dashboard/import" 
@@ -613,7 +613,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               rel="noopener noreferrer"
               className="text-sky-400 text-xs mt-2 inline-block hover:underline"
             >
-              → Dashboard importieren
+              {t('pages.monitoring.ex.graf.import')}
             </a>
           </motion.div>
 
@@ -624,9 +624,9 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
             transition={{ delay: 0.3 }}
             className="card"
           >
-            <h3 className="font-bold text-white mb-3">Node Exporter Metriken-Beispiel</h3>
+            <h3 className="font-bold text-white mb-3">{t('pages.monitoring.ex.node.title')}</h3>
             <div className="bg-slate-800 rounded-lg p-4 mb-3">
-              <code className="text-xs text-green-400 block mb-2"># Beispiel-Metriken (localhost:9100/metrics)</code>
+              <code className="text-xs text-green-400 block mb-2">{t('pages.monitoring.ex.node.comment')}</code>
               <code className="text-xs text-slate-300 block break-all">
                 <span className="text-sky-400">node_cpu_seconds_total</span>{'{'}cpu="0",mode="user"{'}'} 1234.56
               </code>
@@ -637,14 +637,14 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
                 <span className="text-sky-400">node_filesystem_avail_bytes</span>{'{'}device="/dev/sda1",fstype="ext4",mountpoint="/"{'}'} 1234567890
               </code>
             </div>
-            <p className="text-xs text-slate-400 mb-2">Prometheus sammelt diese Metriken alle 15 Sekunden</p>
+            <p className="text-xs text-slate-400 mb-2">{t('pages.monitoring.ex.node.every15')}</p>
             <a 
               href="http://localhost:9100/metrics" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-sky-400 text-xs mt-2 inline-block hover:underline"
             >
-              → Alle Metriken anzeigen
+              {t('pages.monitoring.ex.node.all')}
             </a>
           </motion.div>
         </div>
@@ -656,37 +656,37 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
           transition={{ delay: 0.4 }}
           className="card mt-6"
         >
-          <h3 className="font-bold text-white mb-4">Workflow-Beispiel: Monitoring einrichten</h3>
+          <h3 className="font-bold text-white mb-4">{t('pages.monitoring.wf.title')}</h3>
           <div className="space-y-3">
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center text-xs font-bold">1</div>
               <div>
-                <p className="text-sm text-white font-medium">Node Exporter starten</p>
-                <p className="text-xs text-slate-400 mt-1">Sammelt System-Metriken auf Port 9100</p>
+                <p className="text-sm text-white font-medium">{t('pages.monitoring.wf.s1.title')}</p>
+                <p className="text-xs text-slate-400 mt-1">{t('pages.monitoring.wf.s1.desc')}</p>
                 <code className="text-xs text-slate-500 block mt-1 bg-slate-800 px-2 py-1 rounded">curl http://localhost:9100/metrics</code>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center text-xs font-bold">2</div>
               <div>
-                <p className="text-sm text-white font-medium">Prometheus konfigurieren</p>
-                <p className="text-xs text-slate-400 mt-1">Prometheus sammelt Metriken von Node Exporter</p>
+                <p className="text-sm text-white font-medium">{t('pages.monitoring.wf.s2.title')}</p>
+                <p className="text-xs text-slate-400 mt-1">{t('pages.monitoring.wf.s2.desc')}</p>
                 <code className="text-xs text-slate-500 block mt-1 bg-slate-800 px-2 py-1 rounded">scrape_configs: - job_name: 'node' static_configs: - targets: ['localhost:9100']</code>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center text-xs font-bold">3</div>
               <div>
-                <p className="text-sm text-white font-medium">Grafana Dashboard erstellen</p>
-                <p className="text-xs text-slate-400 mt-1">Prometheus als Datenquelle hinzufügen (http://localhost:9090)</p>
-                <p className="text-xs text-slate-400 mt-1">Dashboard "Node Exporter Full" (ID 1860) importieren</p>
+                <p className="text-sm text-white font-medium">{t('pages.monitoring.wf.s3.title')}</p>
+                <p className="text-xs text-slate-400 mt-1">{t('pages.monitoring.wf.s3.d1')}</p>
+                <p className="text-xs text-slate-400 mt-1">{t('pages.monitoring.wf.s3.d2')}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-green-600 text-white flex items-center justify-center text-xs font-bold">✓</div>
               <div>
-                <p className="text-sm text-white font-medium">Fertig: Live-Monitoring läuft</p>
-                <p className="text-xs text-slate-400 mt-1">CPU, RAM, Disk, Netzwerk werden in Echtzeit visualisiert</p>
+                <p className="text-sm text-white font-medium">{t('pages.monitoring.wf.s4.title')}</p>
+                <p className="text-xs text-slate-400 mt-1">{t('pages.monitoring.wf.s4.desc')}</p>
               </div>
             </div>
           </div>
@@ -695,11 +695,11 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
 
       <SudoPasswordModal
         open={sudoModalOpen}
-        title="Sudo-Passwort erforderlich"
+        title={t('pages.monitoring.sudo.title')}
         subtitle={uninstallComponent
-          ? `Zum Entfernen von ${uninstallComponent === 'node_exporter' ? 'Node Exporter' : uninstallComponent === 'grafana' ? 'Grafana' : 'Prometheus'} werden Administrator-Rechte benötigt.`
-          : 'Für die Monitoring-Installation werden Administrator-Rechte benötigt.'}
-        confirmText={uninstallComponent ? 'Komponente entfernen' : 'Installation starten'}
+          ? t('pages.monitoring.sudo.removeSub', { name: uninstallComponent === 'node_exporter' ? 'Node Exporter' : uninstallComponent === 'grafana' ? 'Grafana' : 'Prometheus' })
+          : t('pages.monitoring.sudo.installSub')}
+        confirmText={uninstallComponent ? t('pages.monitoring.sudo.removeBtn') : t('pages.monitoring.sudo.installBtn')}
         onCancel={() => { setSudoModalOpen(false); setUninstallComponent(null) }}
         onConfirm={onSudoConfirm}
       />

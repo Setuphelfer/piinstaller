@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useTranslation, Trans } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   BookOpen, Cloud, HardDrive, Settings, Cpu, Monitor, HelpCircle, Film,
@@ -137,8 +137,8 @@ const Documentation: React.FC = () => {
       <PageHeader
         visualStyle="tech-panel"
         tone="docs"
-        title="Dokumentation"
-        subtitle="Hier findest du Schritt-für-Schritt-Hilfe und Referenzen für alle Bereiche."
+        title={t('pages.docs.title')}
+        subtitle={t('pages.docs.subtitle')}
       />
       <motion.div
         initial={{ opacity: 0 }}
@@ -197,56 +197,56 @@ const Documentation: React.FC = () => {
             >
               <h2 className="text-2xl font-bold text-white dark:text-white mb-4 flex items-center gap-2">
                 <LayoutDashboard className="text-sky-500" />
-                Dashboard
+                {t('documentation.nav.dashboard')}
               </h2>
               <div className="space-y-4 opacity-95">
                 <p className="text-sm">
-                  Das Dashboard ist die Startseite von SetupHelfer und gibt einen Überblick über den Zustand deines {systemLabel}.
+                  {t('pages.docs.dash.intro', { system: systemLabel })}
                 </p>
                 <div className="p-3 bg-slate-900/40 border border-slate-600 rounded-lg">
-                  <h4 className="text-sm font-semibold text-sky-300 mb-1">📖 Handbuch: Erste Schritte</h4>
+                  <h4 className="text-sm font-semibold text-sky-300 mb-1">{t('pages.docs.dash.manual.title')}</h4>
                   <ol className="list-decimal list-inside text-xs space-y-1 text-slate-300">
-                    <li>Öffne SetupHelfer im Browser (http://localhost:3001) oder als Desktop-App</li>
-                    <li>Das Dashboard zeigt sofort Systeminfos, CPU, RAM und Sensoren</li>
-                    <li>Nutze die Quick-Links für schnellen Sprung zu Assistent, Sicherheit, Backup</li>
-                    <li>Bei „Backend nicht erreichbar“: Backend automatisch starten mit <code className="bg-slate-700 px-1 rounded">./scripts/install-backend-service.sh</code> (richtet systemd-Service ein) oder einmalig <code className="bg-slate-700 px-1 rounded">./start-backend.sh</code></li>
+                    <li>{t('pages.docs.dash.manual.s1')}</li>
+                    <li>{t('pages.docs.dash.manual.s2')}</li>
+                    <li>{t('pages.docs.dash.manual.s3')}</li>
+                    <li><Trans i18nKey="pages.docs.dash.manual.s4" components={{ code1: <code className="bg-slate-700 px-1 rounded" />, code2: <code className="bg-slate-700 px-1 rounded" /> }} /></li>
                   </ol>
                 </div>
                 <div className="p-3 bg-emerald-950/25 border border-emerald-600/40 rounded-lg">
-                  <h4 className="text-sm font-semibold text-emerald-300 mb-1">🐼 Wissensbasis: Einsteiger, Begleiter, Fortgeschrittene</h4>
+                  <h4 className="text-sm font-semibold text-emerald-300 mb-1">{t('pages.docs.dash.kb.title')}</h4>
                   <ul className="list-disc list-inside text-xs space-y-1 text-slate-300">
-                    <li><strong>Erfahrungslevel:</strong> In <strong>Einstellungen</strong> zwischen Einsteiger, Fortgeschritten und Entwickler wählen – Navigation und Hinweise passen sich an (Profil wird über die API gespeichert).</li>
-                    <li><strong>Panda-Begleiter:</strong> Kontext-Hilfen u. a. auf Dashboard, Backup und App Store; Illustrationen unter <code className="bg-slate-700 px-1 rounded">frontend/src/assets/pandas/</code>.</li>
-                    <li><strong>Geführte Bereiche:</strong> Dashboard mit „Nächster sinnvoller Schritt“, App Store mit empfohlenen Apps, Backup mit drei klaren Einstiegen; Badges für „Später“ / „Fortgeschritten“ / gesperrte Bereiche.</li>
-                    <li>Ausführlich im Repo: <code className="bg-slate-700 px-1 rounded">docs/user/GUIDED_UX_AND_COMPANION.md</code></li>
+                    <li><Trans i18nKey="pages.docs.dash.kb.level" components={{ strong: <strong /> }} /></li>
+                    <li><Trans i18nKey="pages.docs.dash.kb.panda" components={{ strong: <strong />, code: <code className="bg-slate-700 px-1 rounded" /> }} /></li>
+                    <li><Trans i18nKey="pages.docs.dash.kb.guided" components={{ strong: <strong /> }} /></li>
+                    <li><Trans i18nKey="pages.docs.dash.kb.repo" components={{ code: <code className="bg-slate-700 px-1 rounded" /> }} /></li>
                   </ul>
                 </div>
                 {/* Screenshots: doc-*.png via npm run screenshots:docs; Platzhalter wenn Datei fehlt. */}
-                <ScreenshotImg src="/docs/screenshots/doc-dashboard.png" alt="Dashboard" title="Dashboard mit Systeminfos und Karten" hint="Zeigt Karten Systeminformationen, CPU & Grafik, Sensoren." />
-                <h4 className="text-base font-semibold text-white">Ausschnitt: Quick-Links</h4>
+                <ScreenshotImg src="/docs/screenshots/doc-dashboard.png" alt={t('documentation.nav.dashboard')} title={t('pages.docs.dash.shot.title')} hint={t('pages.docs.dash.shot.hint')} />
+                <h4 className="text-base font-semibold text-white">{t('pages.docs.dash.detail.heading')}</h4>
                 <ScreenshotDetail
                   src="/docs/screenshots/doc-dashboard.png"
-                  alt="Quick-Links"
-                  title="Quick-Links für schnelle Navigation"
+                  alt={t('pages.docs.dash.detail.alt')}
+                  title={t('pages.docs.dash.detail.title')}
                   position="50% 85%"
                   height={140}
                   highlight="sky"
                 />
                 <div>
-                  <h3 className="text-lg font-semibold text-white dark:text-white mb-2">Funktionen</h3>
+                  <h3 className="text-lg font-semibold text-white dark:text-white mb-2">{t('pages.docs.dash.features')}</h3>
                   <ul className="list-disc list-inside text-sm space-y-1 ml-4">
-                    <li><strong>Systeminformationen:</strong> CPU, Hauptspeicher gesamt, Arbeitsspeicher (RAM) mit Typ (DDR4/DDR5), Kapazität und Takt; Motherboard; Grafik getrennt als Integriert (iGPU) und Grafikkarte (diskret) mit Handelsbezeichnung und Grafikspeicher (z. B. NVIDIA RTX 4070 Laptop · 8 GB GDDR6); Betriebssystem</li>
-                    <li><strong>CPU & Grafik:</strong> Auslastung pro physikalischem Kern, Temperatur; Grafik getrennt Integrierte Grafik (iGPU) und Grafikkarte (diskret) mit Kurzname und Speicher; Link „Treiber beim Hersteller suchen“ (Intel/AMD)</li>
-                    <li><strong>Sensoren & Schnittstellen:</strong> Alle Temperatursensoren (thermal_zone, hwmon), Laufwerke (inkl. NVMe), Lüfter, angeschlossene Displays</li>
-                    <li><strong>Systembezogene Treiber:</strong> Alle PCI-Geräte mit Treiber-Status (geladen oder „—“)</li>
-                    <li><strong>Quick-Links:</strong> Sprung zu Assistent, Sicherheit, Musikbox, Backup, Einstellungen usw.</li>
+                    <li><Trans i18nKey="pages.docs.dash.feat.sys" components={{ strong: <strong /> }} /></li>
+                    <li><Trans i18nKey="pages.docs.dash.feat.cpu" components={{ strong: <strong /> }} /></li>
+                    <li><Trans i18nKey="pages.docs.dash.feat.sens" components={{ strong: <strong /> }} /></li>
+                    <li><Trans i18nKey="pages.docs.dash.feat.drv" components={{ strong: <strong /> }} /></li>
+                    <li><Trans i18nKey="pages.docs.dash.feat.ql" components={{ strong: <strong /> }} /></li>
                   </ul>
                 </div>
-                <ScreenshotImg src="/docs/screenshots/doc-dashboard.png" alt="Dashboard" title="Dashboard mit Systeminfos und Karten" hint="Zeigt Karten Systeminformationen, CPU & Grafik, Sensoren." />
+                <ScreenshotImg src="/docs/screenshots/doc-dashboard.png" alt={t('documentation.nav.dashboard')} title={t('pages.docs.dash.shot.title')} hint={t('pages.docs.dash.shot.hint')} />
                 <div className="card-info">
-                  <h4 className="text-sm font-semibold  mb-1">💡 Tipp</h4>
+                  <h4 className="text-sm font-semibold  mb-1">{t('pages.docs.tip')}</h4>
                   <p className="text-xs opacity-95">
-                    Wenn „Backend nicht erreichbar“ erscheint: Backend als Service einrichten mit <code className="bg-slate-700 px-1 rounded">./scripts/install-backend-service.sh</code> oder mit <code className="bg-slate-700 px-1 rounded">./start-backend.sh</code> starten, dann Seite neu laden. <strong>System-Update:</strong> Über „System-Update (apt update & upgrade)“ → „Im Terminal ausführen“ ein Terminal öffnen; Passwort dort eingeben. Nutze die Quick-Links, um schnell zu den häufig genutzten Bereichen zu wechseln.
+                    <Trans i18nKey="pages.docs.dash.tip" components={{ code1: <code className="bg-slate-700 px-1 rounded" />, code2: <code className="bg-slate-700 px-1 rounded" />, strong: <strong /> }} />
                   </p>
                 </div>
               </div>

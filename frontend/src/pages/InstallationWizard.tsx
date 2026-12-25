@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import React, { useEffect, useMemo, useState } from 'react'
 import { ChevronRight, Loader2, CheckCircle2, AlertTriangle, Info } from 'lucide-react'
 import AppIcon from '../components/AppIcon'
@@ -9,6 +10,7 @@ import { PandaCompanion, PandaRail, type PandaStatus } from '../components/compa
 import PageHeader from '../components/layout/PageHeader'
 
 const InstallationWizard: React.FC = () => {
+  const { t } = useTranslation()
   const { isRaspberryPi, pageSubtitleLabel, wizardWelcomeHeadline } = usePlatform()
   const [step, setStep] = useState(1)
   const [sudoOpen, setSudoOpen] = useState(false)
@@ -37,35 +39,35 @@ const InstallationWizard: React.FC = () => {
   const [showDetails, setShowDetails] = useState(false)
 
   const steps = [
-    { number: 1, title: 'System erkennen', processIcon: 'search' as const },
-    { number: 2, title: 'Ziel wählen', processIcon: 'connect' as const },
-    { number: 3, title: 'Optionen prüfen', processIcon: 'prepare' as const },
-    { number: 4, title: 'Ausführen', processIcon: 'write' as const },
-    { number: 5, title: 'Ergebnis', processIcon: 'complete' as const },
+    { number: 1, title: t('pages.wizard.step1'), processIcon: 'search' as const },
+    { number: 2, title: t('pages.wizard.step2'), processIcon: 'connect' as const },
+    { number: 3, title: t('pages.wizard.step3'), processIcon: 'prepare' as const },
+    { number: 4, title: t('pages.wizard.step4'), processIcon: 'write' as const },
+    { number: 5, title: t('pages.wizard.step5'), processIcon: 'complete' as const },
   ]
 
   const prerequisites = useMemo(() => {
     const items = [
-      { label: 'System erreichbar', ok: !!systemFacts, hint: 'Systemdaten konnten geladen werden.' },
-      { label: 'Betriebssystem erkannt', ok: !!systemFacts?.os?.name || !!systemFacts?.platform?.system, hint: systemFacts?.os?.name || systemFacts?.platform?.system || 'Unbekannt' },
-      { label: 'Netzwerk verfügbar', ok: !!systemFacts?.network?.online || (systemFacts?.network?.ips?.length ?? 0) > 0, hint: systemFacts?.network?.online ? 'Online' : 'Prüfen' },
-      { label: 'Speicher erkannt', ok: (systemFacts?.memory?.total ?? 0) > 0, hint: systemFacts?.memory?.total ? `${Math.round(systemFacts.memory.total / 1024 / 1024 / 1024)} GB RAM` : 'Keine Daten' },
-      { label: 'Datenträger erkannt', ok: (systemFacts?.disk?.total ?? 0) > 0, hint: systemFacts?.disk?.total ? `${Math.round(systemFacts.disk.total / 1024 / 1024 / 1024)} GB` : 'Keine Daten' },
+      { label: t('pages.wizard.prereq.system'), ok: !!systemFacts, hint: t('pages.wizard.prereq.systemHint') },
+      { label: t('pages.wizard.prereq.os'), ok: !!systemFacts?.os?.name || !!systemFacts?.platform?.system, hint: systemFacts?.os?.name || systemFacts?.platform?.system || t('pages.wizard.prereq.unknown') },
+      { label: t('pages.wizard.prereq.network'), ok: !!systemFacts?.network?.online || (systemFacts?.network?.ips?.length ?? 0) > 0, hint: systemFacts?.network?.online ? t('pages.wizard.prereq.online') : t('pages.wizard.prereq.check') },
+      { label: t('pages.wizard.prereq.memory'), ok: (systemFacts?.memory?.total ?? 0) > 0, hint: systemFacts?.memory?.total ? t('pages.wizard.prereq.ram', { gb: Math.round(systemFacts.memory.total / 1024 / 1024 / 1024) }) : t('pages.wizard.prereq.noData') },
+      { label: t('pages.wizard.prereq.disk'), ok: (systemFacts?.disk?.total ?? 0) > 0, hint: systemFacts?.disk?.total ? t('pages.wizard.prereq.gb', { gb: Math.round(systemFacts.disk.total / 1024 / 1024 / 1024) }) : t('pages.wizard.prereq.noData') },
     ]
     return items
-  }, [systemFacts])
+  }, [systemFacts, t])
 
   const riskHints = useMemo(() => {
     const hints: { level: 'info' | 'warning'; text: string }[] = []
     if ((systemFacts?.memory?.total ?? 0) > 0 && systemFacts.memory.total < 2 * 1024 * 1024 * 1024) {
-      hints.push({ level: 'warning', text: 'Wenig RAM erkannt. Für größere Module zuerst Basiskonfiguration wählen.' })
+      hints.push({ level: 'warning', text: t('pages.wizard.risk.lowRam') })
     }
     if (!(systemFacts?.network?.online || (systemFacts?.network?.ips?.length ?? 0) > 0)) {
-      hints.push({ level: 'warning', text: 'Kein stabiles Netzwerk erkannt. Paketinstallationen können fehlschlagen.' })
+      hints.push({ level: 'warning', text: t('pages.wizard.risk.noNetwork') })
     }
-    hints.push({ level: 'info', text: 'Während der Einrichtung können Dienste neu gestartet werden.' })
+    hints.push({ level: 'info', text: t('pages.wizard.risk.restart') })
     return hints
-  }, [systemFacts])
+  }, [systemFacts, t])
 
   const wizardCompanionStatus = useMemo((): PandaStatus => {
     if (installing) return 'info'
@@ -117,19 +119,19 @@ const InstallationWizard: React.FC = () => {
       const data = await response.json()
 
       if (data.status === 'success') {
-        toast.success('Einrichtung gestartet')
+        toast.success(t('pages.wizard.toast.started'))
         await pollProgress()
         setInstallProgress(100)
         setInstallDone(true)
         setStep(5)
         const results: string[] = Array.isArray(data.results) ? data.results : []
-        setInstallResultText(results.length > 0 ? results : ['Einrichtung abgeschlossen.'])
-        toast.success('Einrichtung abgeschlossen')
+        setInstallResultText(results.length > 0 ? results : [t('pages.wizard.toast.doneLine')])
+        toast.success(t('pages.wizard.toast.done'))
       } else {
-        toast.error(data.message || 'Fehler beim Starten der Einrichtung')
+        toast.error(data.message || t('pages.wizard.toast.startError'))
       }
     } catch {
-      toast.error('Fehler beim Starten der Einrichtung')
+      toast.error(t('pages.wizard.toast.startError'))
     } finally {
       setInstalling(false)
     }
@@ -179,8 +181,8 @@ const InstallationWizard: React.FC = () => {
       <PageHeader
         visualStyle="hero-card"
         tone="setup"
-        title="Setupflow"
-        subtitle={`Geführte Einrichtung – ${pageSubtitleLabel}`}
+        title={t('pages.wizard.title')}
+        subtitle={t('pages.wizard.subtitle', { label: pageSubtitleLabel })}
         badge={<AppIcon name="installation" category="navigation" size={32} className="shrink-0" />}
       />
 
@@ -193,8 +195,8 @@ const InstallationWizard: React.FC = () => {
           showTrafficLight
           trafficLightPosition="bottom-right"
           status={wizardCompanionStatus}
-          title="Installations-Begleiter"
-          subtitle="Schritt-für-Schritt-Einrichtung: Voraussetzungen prüfen, Optionen wählen, ausführen. Ampel = geschätzter Stand (Hinweise gelb, Abschluss grün)."
+          title={t('pages.wizard.companion.title')}
+          subtitle={t('pages.wizard.companion.subtitle')}
         />
       </PandaRail>
 
@@ -204,7 +206,7 @@ const InstallationWizard: React.FC = () => {
           <h3 className="text-xl font-bold text-green-300 mb-4 flex items-center gap-2">
             <Loader2 className="w-6 h-6 text-green-400 animate-spin shrink-0" aria-hidden />
             <AppIcon name="running" category="status" size={24} statusColor="ok" />
-            Einrichtung wird ausgeführt
+            {t('pages.wizard.running')}
           </h3>
           <div className="space-y-4">
             <div className="w-full bg-slate-700 rounded-full h-3 overflow-hidden">
@@ -213,7 +215,7 @@ const InstallationWizard: React.FC = () => {
                 style={{ width: `${installProgress}%` }}
               />
             </div>
-            <p className="text-sm text-slate-300">{installProgress}% abgeschlossen</p>
+            <p className="text-sm text-slate-300">{t('pages.wizard.progress', { percent: installProgress })}</p>
           </div>
         </div>
       )}
@@ -226,10 +228,10 @@ const InstallationWizard: React.FC = () => {
         {step === 1 && (
           <div className="space-y-6">
             <h2 className="text-2xl font-bold text-white">
-              {isRaspberryPi ? 'System erkennen und prüfen' : wizardWelcomeHeadline}
+              {isRaspberryPi ? t('pages.wizard.s1.title') : wizardWelcomeHeadline}
             </h2>
             <p className="text-slate-300">
-              Bevor die Einrichtung startet, prüfen wir die wichtigsten Systeminformationen.
+              {t('pages.wizard.s1.intro')}
             </p>
             <div className="grid md:grid-cols-2 gap-3">
               {prerequisites.map((item) => (
@@ -244,10 +246,10 @@ const InstallationWizard: React.FC = () => {
             </div>
             <div className="flex gap-2">
               <button onClick={loadSystemFacts} className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm" disabled={systemCheckLoading}>
-                {systemCheckLoading ? 'Prüfe…' : 'System erneut prüfen'}
+                {systemCheckLoading ? t('pages.wizard.s1.checking') : t('pages.wizard.s1.recheck')}
               </button>
               <button onClick={() => setShowDetails((v) => !v)} className="px-4 py-2 bg-slate-700/70 hover:bg-slate-700 text-white rounded-lg text-sm">
-                {showDetails ? 'Details ausblenden' : 'Details anzeigen'}
+                {showDetails ? t('pages.wizard.s1.hideDetails') : t('pages.wizard.s1.showDetails')}
               </button>
             </div>
             {showDetails && (
@@ -260,49 +262,49 @@ const InstallationWizard: React.FC = () => {
 
         {step === 2 && (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">Ziel auswählen</h2>
+            <h2 className="text-2xl font-bold text-white">{t('pages.wizard.s2.title')}</h2>
             <p className="text-slate-300">
-              Wähle ein Setup-Ziel. Du kannst später weitere Module ergänzen.
+              {t('pages.wizard.s2.intro')}
             </p>
             <div className="grid md:grid-cols-2 gap-3">
-              <SelectableOption label="Basis-Setup" desc="Sicherheit, Grundkonfiguration, stabile Basis." selected={targetProfile === 'basic'} onClick={() => setTargetProfile('basic')} />
-              <SelectableOption label="Server / Dienste" desc="Web-/Netzwerkdienste und Betriebsgrundlagen." selected={targetProfile === 'server'} onClick={() => setTargetProfile('server')} />
-              <SelectableOption label="Medien / Tools" desc="Medienorientierte Pakete und Hilfstools." selected={targetProfile === 'media'} onClick={() => setTargetProfile('media')} />
-              <SelectableOption label="Anfänger-Setup" desc="Geführte, vorsichtige Standardeinstellungen." selected={targetProfile === 'beginner'} onClick={() => setTargetProfile('beginner')} />
-              <SelectableOption label="Erweiterte Einrichtung" desc="Mehr Optionen und technische Konfiguration." selected={targetProfile === 'advanced'} onClick={() => setTargetProfile('advanced')} />
+              <SelectableOption label={t('pages.wizard.profile.basic.label')} desc={t('pages.wizard.profile.basic.desc')} selected={targetProfile === 'basic'} onClick={() => setTargetProfile('basic')} />
+              <SelectableOption label={t('pages.wizard.profile.server.label')} desc={t('pages.wizard.profile.server.desc')} selected={targetProfile === 'server'} onClick={() => setTargetProfile('server')} />
+              <SelectableOption label={t('pages.wizard.profile.media.label')} desc={t('pages.wizard.profile.media.desc')} selected={targetProfile === 'media'} onClick={() => setTargetProfile('media')} />
+              <SelectableOption label={t('pages.wizard.profile.beginner.label')} desc={t('pages.wizard.profile.beginner.desc')} selected={targetProfile === 'beginner'} onClick={() => setTargetProfile('beginner')} />
+              <SelectableOption label={t('pages.wizard.profile.advanced.label')} desc={t('pages.wizard.profile.advanced.desc')} selected={targetProfile === 'advanced'} onClick={() => setTargetProfile('advanced')} />
             </div>
           </div>
         )}
 
         {step === 3 && (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">Optionen und Hinweise</h2>
+            <h2 className="text-2xl font-bold text-white">{t('pages.wizard.s3.title')}</h2>
             <p className="text-slate-300">
-              Diese Optionen werden angewendet. Prüfe die Hinweise vor dem Start.
+              {t('pages.wizard.s3.intro')}
             </p>
             <div className="space-y-3">
               <CheckOption
-                label="Firewall aktivieren"
+                label={t('pages.wizard.opt.firewall')}
                 checked={allConfigs.security.enable_firewall}
                 onChange={(v: boolean) => setAllConfigs((prev) => ({ ...prev, security: { ...prev.security, enable_firewall: v } }))}
               />
               <CheckOption
-                label="Fail2Ban aktivieren"
+                label={t('pages.wizard.opt.fail2ban')}
                 checked={allConfigs.security.enable_fail2ban}
                 onChange={(v: boolean) => setAllConfigs((prev) => ({ ...prev, security: { ...prev.security, enable_fail2ban: v } }))}
               />
               <CheckOption
-                label="Automatische Sicherheitsupdates"
+                label={t('pages.wizard.opt.autoUpdates')}
                 checked={allConfigs.security.enable_auto_updates}
                 onChange={(v: boolean) => setAllConfigs((prev) => ({ ...prev, security: { ...prev.security, enable_auto_updates: v } }))}
               />
               <CheckOption
-                label="SSH-Härtung"
+                label={t('pages.wizard.opt.sshHardening')}
                 checked={allConfigs.security.enable_ssh_hardening}
                 onChange={(v: boolean) => setAllConfigs((prev) => ({ ...prev, security: { ...prev.security, enable_ssh_hardening: v } }))}
               />
               <CheckOption
-                label="Audit-Logging"
+                label={t('pages.wizard.opt.auditLogging')}
                 checked={allConfigs.security.enable_audit_logging}
                 onChange={(v: boolean) => setAllConfigs((prev) => ({ ...prev, security: { ...prev.security, enable_audit_logging: v } }))}
               />
@@ -320,13 +322,13 @@ const InstallationWizard: React.FC = () => {
 
         {step === 4 && (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">Ausführen</h2>
+            <h2 className="text-2xl font-bold text-white">{t('pages.wizard.s4.title')}</h2>
             <p className="text-slate-300">
-              Starte jetzt die Einrichtung. Fortschritt und Rückmeldungen werden live angezeigt.
+              {t('pages.wizard.s4.intro')}
             </p>
             <div className="p-4 rounded-xl border border-slate-600 bg-slate-800/40">
-              <p className="text-sm text-slate-200 mb-2">Ausgewähltes Profil: <span className="font-semibold text-white">{targetProfile}</span></p>
-              <p className="text-xs text-slate-400">Während der Einrichtung können Dienste neu gestartet werden.</p>
+              <p className="text-sm text-slate-200 mb-2">{t('pages.wizard.s4.profile')} <span className="font-semibold text-white">{targetProfile}</span></p>
+              <p className="text-xs text-slate-400">{t('pages.wizard.risk.restart')}</p>
             </div>
             <button
               onClick={() => setSudoOpen(true)}
@@ -334,28 +336,28 @@ const InstallationWizard: React.FC = () => {
               className="w-full btn-primary text-lg py-3 mt-2 flex items-center justify-center gap-2"
             >
               {installing ? <Loader2 className="animate-spin" size={18} /> : null}
-              Einrichtung starten
+              {t('pages.wizard.s4.start')}
             </button>
           </div>
         )}
 
         {step === 5 && (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-white">Ergebnis</h2>
+            <h2 className="text-2xl font-bold text-white">{t('pages.wizard.step5')}</h2>
             <p className="text-slate-300">
-              {installDone ? 'Einrichtung abgeschlossen. Prüfe die Ergebnisse und starte mit den nächsten Schritten.' : 'Noch keine abgeschlossene Einrichtung vorhanden.'}
+              {installDone ? t('pages.wizard.s5.done') : t('pages.wizard.s5.none')}
             </p>
             <div className="space-y-3">
-              {(installResultText.length > 0 ? installResultText : ['Noch keine Ergebnisdaten vorhanden.']).map((line, i) => (
+              {(installResultText.length > 0 ? installResultText : [t('pages.wizard.s5.noResults')]).map((line, i) => (
                 <div key={i} className="p-3 rounded-lg bg-slate-800/50 border border-slate-600 text-sm text-slate-200">
                   {line}
                 </div>
               ))}
             </div>
             <div className="grid md:grid-cols-3 gap-3">
-              <button onClick={() => toast('Zur Übersicht: Dashboard öffnen')} className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm">Zur Übersicht</button>
-              <button onClick={() => toast('Logs findest du unter Einstellungen > Logs')} className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm">Logs ansehen</button>
-              <button onClick={() => toast('Weitere Module über App-Store oder Sidebar öffnen')} className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm">Weitere Module</button>
+              <button onClick={() => toast(t('pages.wizard.s5.toastOverview'))} className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm">{t('pages.wizard.s5.overview')}</button>
+              <button onClick={() => toast(t('pages.wizard.s5.toastLogs'))} className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm">{t('pages.wizard.s5.logs')}</button>
+              <button onClick={() => toast(t('pages.wizard.s5.toastModules'))} className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm">{t('pages.wizard.s5.modules')}</button>
             </div>
           </div>
         )}
@@ -363,9 +365,9 @@ const InstallationWizard: React.FC = () => {
 
       <SudoPasswordModal
         open={sudoOpen}
-        title="Sudo-Berechtigung für Einrichtung"
-        subtitle="Für Installation und Systemkonfiguration wird ein Passwort benötigt."
-        confirmText="Einrichtung starten"
+        title={t('pages.wizard.sudo.title')}
+        subtitle={t('pages.wizard.sudo.subtitle')}
+        confirmText={t('pages.wizard.s4.start')}
         onCancel={() => setSudoOpen(false)}
         onConfirm={async (password) => {
           setSudoOpen(false)
@@ -381,14 +383,14 @@ const InstallationWizard: React.FC = () => {
             disabled={step === 1}
             className="btn-secondary px-8"
           >
-            Zurück
+            {t('pages.wizard.nav.back')}
           </button>
           <button
             onClick={() => setStep(Math.min(5, step + 1))}
             disabled={step === 5}
             className="btn-primary px-8 flex items-center gap-2"
           >
-            Weiter <ChevronRight size={20} />
+            {t('pages.wizard.nav.next')} <ChevronRight size={20} />
           </button>
         </div>
       )}

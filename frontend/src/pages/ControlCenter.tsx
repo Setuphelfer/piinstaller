@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Settings, Printer, Scan, Keyboard, Globe, Shield, Eye, Laptop, Mouse, Layout, Palette, Link2Off, Bluetooth, Fan, Headphones, Lightbulb, Wifi } from 'lucide-react'
 import AppIcon from '../components/AppIcon'
 import toast from 'react-hot-toast'
@@ -42,6 +43,7 @@ const ADVANCED_SECTIONS: ControlCenterSection[] = ['performance', 'asus-rog-fan'
 const ADVANCED_CC_KEY = 'pi-installer-control-center-advanced'
 
 const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) => {
+  const { t } = useTranslation()
   const { pageSubtitleLabel } = usePlatform()
   const [activeSection, setActiveSection] = useState<ControlCenterSection>('wifi')
   const [showAdvancedSections, setShowAdvancedSections] = useState(() => {
@@ -173,21 +175,21 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
   const [asusRogSettingProfile, setAsusRogSettingProfile] = useState(false)
   
   const sections: SectionConfig[] = [
-    { id: 'wifi', name: 'WLAN', appIcon: { name: 'wifi', category: 'devices' }, description: 'WiFi-Netzwerke verwalten' },
-    { id: 'ssh', name: 'SSH', icon: <Shield />, description: 'SSH-Zugriff konfigurieren' },
-    { id: 'vnc', name: 'VNC', icon: <Eye />, description: 'VNC Remote-Desktop' },
-    { id: 'keyboard', name: 'Tastatur', icon: <Keyboard />, description: 'Tastatur-Layout' },
-    { id: 'locale', name: 'Lokalisierung', icon: <Globe />, description: 'Sprache & Zeitzone' },
-    { id: 'desktop', name: 'Desktop', icon: <Laptop />, description: 'Desktop-Einstellungen' },
-    { id: 'display', name: 'Display', appIcon: { name: 'display', category: 'devices' }, description: 'Bildschirm-Einstellungen' },
-    { id: 'printer', name: 'Drucker', icon: <Printer />, description: 'Drucker verwalten' },
-    { id: 'scanner', name: 'Scanner', icon: <Scan />, description: 'Scanner verwalten' },
-    ...(isRaspberryPi ? [{ id: 'performance' as const, name: 'Performance', icon: <Settings />, description: 'System-Performance (Raspberry Pi)' }] : []),
-    ...(!isRaspberryPi ? [{ id: 'asus-rog-fan' as const, name: 'ASUS ROG Lüfter', icon: <Fan />, description: 'Lüftersteuerung (ASUS ROG)' }] : []),
-    { id: 'corsair-rgb' as const, name: 'Corsair & RGB', icon: <Headphones />, description: 'K100, Scimitar, Kopfhörer, RGB' },
-    { id: 'mouse', name: 'Maus', icon: <Mouse />, description: 'Maus-Einstellungen' },
-    { id: 'taskbar', name: 'Taskleiste', icon: <Layout />, description: 'Taskleiste konfigurieren' },
-    { id: 'theme', name: 'Theme', icon: <Palette />, description: 'Erscheinungsbild' },
+    { id: 'wifi', name: t('pages.controlCenter.section.wifi.name'), appIcon: { name: 'wifi', category: 'devices' }, description: t('pages.controlCenter.section.wifi.description') },
+    { id: 'ssh', name: t('pages.controlCenter.section.ssh.name'), icon: <Shield />, description: t('pages.controlCenter.section.ssh.description') },
+    { id: 'vnc', name: t('pages.controlCenter.section.vnc.name'), icon: <Eye />, description: t('pages.controlCenter.section.vnc.description') },
+    { id: 'keyboard', name: t('pages.controlCenter.section.keyboard.name'), icon: <Keyboard />, description: t('pages.controlCenter.section.keyboard.description') },
+    { id: 'locale', name: t('pages.controlCenter.section.locale.name'), icon: <Globe />, description: t('pages.controlCenter.section.locale.description') },
+    { id: 'desktop', name: t('pages.controlCenter.section.desktop.name'), icon: <Laptop />, description: t('pages.controlCenter.section.desktop.description') },
+    { id: 'display', name: t('pages.controlCenter.section.display.name'), appIcon: { name: 'display', category: 'devices' }, description: t('pages.controlCenter.section.display.description') },
+    { id: 'printer', name: t('pages.controlCenter.section.printer.name'), icon: <Printer />, description: t('pages.controlCenter.section.printer.description') },
+    { id: 'scanner', name: t('pages.controlCenter.section.scanner.name'), icon: <Scan />, description: t('pages.controlCenter.section.scanner.description') },
+    ...(isRaspberryPi ? [{ id: 'performance' as const, name: t('pages.controlCenter.section.performance.name'), icon: <Settings />, description: t('pages.controlCenter.section.performance.description') }] : []),
+    ...(!isRaspberryPi ? [{ id: 'asus-rog-fan' as const, name: t('pages.controlCenter.section.asus-rog-fan.name'), icon: <Fan />, description: t('pages.controlCenter.section.asus-rog-fan.description') }] : []),
+    { id: 'corsair-rgb' as const, name: t('pages.controlCenter.section.corsair-rgb.name'), icon: <Headphones />, description: t('pages.controlCenter.section.corsair-rgb.description') },
+    { id: 'mouse', name: t('pages.controlCenter.section.mouse.name'), icon: <Mouse />, description: t('pages.controlCenter.section.mouse.description') },
+    { id: 'taskbar', name: t('pages.controlCenter.section.taskbar.name'), icon: <Layout />, description: t('pages.controlCenter.section.taskbar.description') },
+    { id: 'theme', name: t('pages.controlCenter.section.theme.name'), icon: <Palette />, description: t('pages.controlCenter.section.theme.description') },
   ]
 
   const visibleSections = showAdvancedSections
@@ -355,7 +357,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           setBluetoothDevices(d.devices || [])
           toast.success(`${d.devices?.length || 0} Bluetooth-Geräte gefunden`)
         } else {
-          toast.error(d.message || 'Fehler beim Scannen')
+          toast.error(d.message || t('pages.controlCenter.wifi.scan.error'))
         }
       } catch (e) {
         toast.error('Fehler beim Bluetooth-Scan')
@@ -378,8 +380,8 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
     await requireSudo(
       {
         title: enabled ? 'Bluetooth aktivieren' : 'Bluetooth deaktivieren',
-        subtitle: 'Administrator-Rechte erforderlich (rfkill).',
-        confirmText: 'Bestätigen',
+        subtitle: t('pages.controlCenter.wifi.toggle.subtitle'),
+        confirmText: t('pages.controlCenter.common.confirm'),
       },
       async (pwd?: string) => {
         setBluetoothEnabledToggling(true)
@@ -397,10 +399,10 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
             loadBluetoothStatus()
             if (enabled) setBluetoothDevices([])
           } else {
-            toast.error(d.message || 'Aktion fehlgeschlagen')
+            toast.error(d.message || t('pages.controlCenter.common.actionFailed'))
           }
         } catch (e) {
-          toast.error('Fehler beim Ändern')
+          toast.error(t('pages.controlCenter.common.changeError'))
         } finally {
           setBluetoothEnabledToggling(false)
         }
@@ -420,12 +422,12 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
         const d = await r.json()
         if (d.status === 'success') {
           setWifiNetworks(d.networks || [])
-          toast.success(`${d.networks?.length || 0} Netzwerke gefunden`)
+          toast.success(t('pages.controlCenter.wifi.scan.found', { count: d.networks?.length || 0 }))
         } else {
-          toast.error(d.message || 'Fehler beim Scannen')
+          toast.error(d.message || t('pages.controlCenter.wifi.scan.error'))
         }
       } catch (e) {
-        toast.error('Fehler beim Scannen der Netzwerke')
+        toast.error(t('pages.controlCenter.wifi.scan.networkError'))
       } finally {
         setScanningNetworks(false)
       }
@@ -440,7 +442,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
         const d = await r.json()
         if (d.status === 'success') {
           setWifiNetworks(d.networks || [])
-          toast.success(`${d.networks?.length || 0} Netzwerke gefunden`)
+          toast.success(t('pages.controlCenter.wifi.scan.found', { count: d.networks?.length || 0 }))
         } else if (d.requires_sudo_password) {
           setSudoModalOpen(true)
           setPendingAction(() => async (pwd: string) => {
@@ -449,10 +451,10 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           })
           return
         } else {
-          toast.error(d.message || 'Fehler beim Scannen')
+          toast.error(d.message || t('pages.controlCenter.wifi.scan.error'))
         }
       } catch (e) {
-        toast.error('Fehler beim Scannen der Netzwerke')
+        toast.error(t('pages.controlCenter.wifi.scan.networkError'))
       } finally {
         setScanningNetworks(false)
       }
@@ -972,15 +974,15 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
 
   const addWifiNetwork = async () => {
     if (!newWifiSSID) {
-      toast.error('SSID erforderlich')
+      toast.error(t('pages.controlCenter.wifi.ssidRequired'))
       return
     }
 
     await requireSudo(
       {
-        title: 'WiFi-Netzwerk hinzufügen',
-        subtitle: 'Für die WiFi-Konfiguration werden Administrator-Rechte benötigt.',
-        confirmText: 'Hinzufügen',
+        title: t('pages.controlCenter.wifi.add.title'),
+        subtitle: t('pages.controlCenter.wifi.add.subtitle'),
+        confirmText: t('pages.controlCenter.wifi.add.confirm'),
       },
       async (pwd?: string) => {
         try {
@@ -997,16 +999,16 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           })
           const d = await r.json()
           if (d.status === 'success') {
-            toast.success('WiFi-Netzwerk hinzugefügt')
+            toast.success(t('pages.controlCenter.wifi.add.success'))
             setNewWifiSSID('')
             setNewWifiPassword('')
             loadWifiConfig()
             loadWifiStatus()
           } else {
-            toast.error(d.message || 'Fehler beim Hinzufügen')
+            toast.error(d.message || t('pages.controlCenter.wifi.add.error'))
           }
         } catch (e) {
-          toast.error('Fehler beim Hinzufügen des WiFi-Netzwerks')
+          toast.error(t('pages.controlCenter.wifi.add.networkError'))
         }
       }
     )
@@ -1015,9 +1017,9 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
   const connectWifi = async (ssid: string) => {
     await requireSudo(
       {
-        title: 'Mit WLAN verbinden',
-        subtitle: 'Für die Verbindung mit dem Netzwerk werden Administrator-Rechte benötigt.',
-        confirmText: 'Verbinden',
+        title: t('pages.controlCenter.wifi.connect.title'),
+        subtitle: t('pages.controlCenter.wifi.connect.subtitle'),
+        confirmText: t('pages.controlCenter.wifi.connect.confirm'),
       },
       async (pwd?: string) => {
         try {
@@ -1030,14 +1032,14 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           })
           const d = await r.json()
           if (d.status === 'success') {
-            toast.success(d.message || 'Verbunden')
+            toast.success(d.message || t('pages.controlCenter.wifi.connect.success'))
             loadWifiStatus()
             loadWifiConfig()
           } else {
-            toast.error(d.message || 'Verbinden fehlgeschlagen')
+            toast.error(d.message || t('pages.controlCenter.wifi.connect.failed'))
           }
         } catch (e) {
-          toast.error('Fehler beim Verbinden')
+          toast.error(t('pages.controlCenter.wifi.connect.error'))
         }
       }
     )
@@ -1046,9 +1048,9 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
   const disconnectWifi = async () => {
     await requireSudo(
       {
-        title: 'WLAN trennen',
-        subtitle: 'Administrator-Rechte erforderlich.',
-        confirmText: 'Trennen',
+        title: t('pages.controlCenter.wifi.disconnect'),
+        subtitle: t('pages.controlCenter.common.adminRequired'),
+        confirmText: t('pages.controlCenter.wifi.disconnect.confirm'),
       },
       async (pwd?: string) => {
         setWifiDisconnecting(true)
@@ -1061,14 +1063,14 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           })
           const d = await r.json()
           if (d.status === 'success') {
-            toast.success(d.message || 'WLAN getrennt')
+            toast.success(d.message || t('pages.controlCenter.wifi.disconnect.success'))
             loadWifiStatus()
             loadWifiConfig()
           } else {
-            toast.error(d.message || 'Trennen fehlgeschlagen')
+            toast.error(d.message || t('pages.controlCenter.wifi.disconnect.failed'))
           }
         } catch (e) {
-          toast.error('Fehler beim Trennen')
+          toast.error(t('pages.controlCenter.wifi.disconnect.error'))
         } finally {
           setWifiDisconnecting(false)
         }
@@ -1079,9 +1081,9 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
   const setWifiEnabled = async (enabled: boolean) => {
     await requireSudo(
       {
-        title: enabled ? 'WLAN aktivieren' : 'WLAN deaktivieren',
-        subtitle: 'Administrator-Rechte erforderlich (rfkill).',
-        confirmText: 'Bestätigen',
+        title: enabled ? t('pages.controlCenter.wifi.enable') : t('pages.controlCenter.wifi.disable'),
+        subtitle: t('pages.controlCenter.wifi.toggle.subtitle'),
+        confirmText: t('pages.controlCenter.common.confirm'),
       },
       async (pwd?: string) => {
         setWifiEnabledToggling(true)
@@ -1095,14 +1097,14 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           })
           const d = await r.json()
           if (d.status === 'success') {
-            toast.success(d.message || (enabled ? 'WLAN aktiviert' : 'WLAN deaktiviert'))
+            toast.success(d.message || (enabled ? t('pages.controlCenter.wifi.enabled') : t('pages.controlCenter.wifi.disabled')))
             loadWifiStatus()
             if (enabled) loadWifiConfig()
           } else {
-            toast.error(d.message || 'Aktion fehlgeschlagen')
+            toast.error(d.message || t('pages.controlCenter.common.actionFailed'))
           }
         } catch (e) {
-          toast.error('Fehler beim Ändern')
+          toast.error(t('pages.controlCenter.common.changeError'))
         } finally {
           setWifiEnabledToggling(false)
         }
@@ -1115,7 +1117,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
       {
         title: 'SSH ' + (sshEnabled ? 'deaktivieren' : 'aktivieren'),
         subtitle: 'Für die SSH-Konfiguration werden Administrator-Rechte benötigt.',
-        confirmText: 'Bestätigen',
+        confirmText: t('pages.controlCenter.common.confirm'),
       },
       async () => {
         try {
@@ -1143,7 +1145,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
       {
         title: 'VNC ' + (vncEnabled ? 'deaktivieren' : 'aktivieren'),
         subtitle: 'Für die VNC-Konfiguration werden Administrator-Rechte benötigt.',
-        confirmText: 'Bestätigen',
+        confirmText: t('pages.controlCenter.common.confirm'),
       },
       async () => {
         try {
@@ -1169,7 +1171,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
 
   const startSSH = async () => {
     await requireSudo(
-      { title: 'SSH starten', subtitle: 'Administrator-Rechte erforderlich.', confirmText: 'Starten' },
+      { title: 'SSH starten', subtitle: t('pages.controlCenter.common.adminRequired'), confirmText: 'Starten' },
       async (pwd?: string) => {
         try {
           const body: Record<string, string> = {}
@@ -1195,7 +1197,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
 
   const startVNC = async () => {
     await requireSudo(
-      { title: 'VNC starten', subtitle: 'Administrator-Rechte erforderlich.', confirmText: 'Starten' },
+      { title: 'VNC starten', subtitle: t('pages.controlCenter.common.adminRequired'), confirmText: 'Starten' },
       async (pwd?: string) => {
         try {
           const body: Record<string, string> = {}
@@ -1286,7 +1288,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           <div className="space-y-6">
             {/* Status: aktuelles WLAN, Trennen, WLAN deaktivieren */}
             <div className="card">
-              <h3 className="text-xl font-bold text-white mb-4">WLAN-Status</h3>
+              <h3 className="text-xl font-bold text-white mb-4">{t('pages.controlCenter.wifi.status.title')}</h3>
               <div className="space-y-4">
                 {wifiStatus && (
                   <div className="p-4 bg-slate-700/30 rounded-lg border border-slate-600">
@@ -1294,13 +1296,13 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                       <div>
                         <div className="font-semibold text-white">
                           {wifiStatus.connected && wifiStatus.ssid
-                            ? `Verbunden mit ${wifiStatus.ssid}`
-                            : 'Nicht verbunden'}
+                            ? t('pages.controlCenter.wifi.status.connectedTo', { ssid: wifiStatus.ssid })
+                            : t('pages.controlCenter.wifi.status.notConnected')}
                         </div>
                         <div className="text-sm text-slate-400 mt-1">
-                          {wifiStatus.interface && `Interface: ${wifiStatus.interface}`}
+                          {wifiStatus.interface && t('pages.controlCenter.wifi.status.interface', { name: wifiStatus.interface })}
                           {wifiStatus.connected && typeof wifiStatus.signal === 'number' && (
-                            <span className="ml-2">• Signal: {wifiStatus.signal} %</span>
+                            <span className="ml-2">{t('pages.controlCenter.wifi.status.signal', { value: wifiStatus.signal })}</span>
                           )}
                         </div>
                       </div>
@@ -1311,7 +1313,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                           className="px-4 py-2 bg-amber-600/80 hover:bg-amber-500 text-white rounded-lg flex items-center gap-2 disabled:opacity-50"
                         >
                           <Link2Off size={16} />
-                          {wifiDisconnecting ? 'Trennen…' : 'WLAN trennen'}
+                          {wifiDisconnecting ? t('pages.controlCenter.wifi.disconnect.busy') : t('pages.controlCenter.wifi.disconnect')}
                         </button>
                       )}
                     </div>
@@ -1325,20 +1327,20 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                     disabled={wifiEnabledToggling}
                     className="w-5 h-5 accent-amber-500"
                   />
-                  <span className="text-white">WLAN deaktivieren</span>
+                  <span className="text-white">{t('pages.controlCenter.wifi.disable')}</span>
                   {wifiEnabledToggling && <span className="text-sm text-slate-400">…</span>}
                 </label>
                 <p className="text-xs text-slate-500">
-                  Bei deaktiviertem WLAN sind Scan und Hinzufügen nicht möglich. Aktivieren Sie WLAN wieder, um Netzwerke zu verwalten.
+                  {t('pages.controlCenter.wifi.disabledHint')}
                 </p>
               </div>
             </div>
 
             <div className="card">
-              <h3 className="text-xl font-bold text-white mb-4">WiFi-Netzwerke</h3>
+              <h3 className="text-xl font-bold text-white mb-4">{t('pages.controlCenter.wifi.networks.title')}</h3>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">Neues Netzwerk hinzufügen</label>
+                  <label className="block text-sm font-medium text-slate-300 mb-2">{t('pages.controlCenter.wifi.form.addNew')}</label>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <input
                       type="text"
@@ -1349,7 +1351,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                     />
                     <input
                       type="password"
-                      placeholder="Passwort"
+                      placeholder={t('pages.controlCenter.wifi.form.password')}
                       value={newWifiPassword}
                       onChange={(e) => setNewWifiPassword(e.target.value)}
                       className="bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white"
@@ -1361,7 +1363,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                     >
                       <option value="WPA2">WPA2</option>
                       <option value="WPA">WPA</option>
-                      <option value="None">Keine Verschlüsselung</option>
+                      <option value="None">{t('pages.controlCenter.wifi.form.noEncryption')}</option>
                     </select>
                   </div>
                   <button
@@ -1369,27 +1371,27 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                     disabled={wifiStatus?.wifi_enabled === false}
                     className="mt-3 px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Netzwerk hinzufügen
+                    {t('pages.controlCenter.wifi.form.addButton')}
                   </button>
                 </div>
                 
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-lg font-semibold text-white">Verfügbare Netzwerke</h4>
+                    <h4 className="text-lg font-semibold text-white">{t('pages.controlCenter.wifi.available')}</h4>
                     <button
                       onClick={scanWifiNetworks}
                       disabled={scanningNetworks || wifiStatus?.wifi_enabled === false}
                       className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                     >
                       <Wifi size={16} className={scanningNetworks ? 'animate-spin' : ''} />
-                      {scanningNetworks ? 'Scanne...' : 'Netzwerke scannen'}
+                      {scanningNetworks ? t('pages.controlCenter.wifi.scanning') : t('pages.controlCenter.wifi.scanButton')}
                     </button>
                   </div>
                   {wifiNetworks.length > 0 && (
                     <div className="mb-3">
                       <input
                         type="text"
-                        placeholder="Netzwerke durchsuchen..."
+                        placeholder={t('pages.controlCenter.wifi.search')}
                         value={wifiSearchTerm}
                         onChange={(e) => setWifiSearchTerm(e.target.value)}
                         className="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white"
@@ -1397,11 +1399,11 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                     </div>
                   )}
                   {wifiNetworks.length === 0 ? (
-                    <p className="text-slate-400">Keine Netzwerke gescannt. Klicken Sie auf "Netzwerke scannen".</p>
+                    <p className="text-slate-400">{t('pages.controlCenter.wifi.noneScanned')}</p>
                   ) : (
                     <div className="space-y-2 max-h-96 overflow-y-auto">
                       {filteredWifiNetworks.length === 0 ? (
-                        <p className="text-slate-400">Keine Netzwerke gefunden</p>
+                        <p className="text-slate-400">{t('pages.controlCenter.wifi.noneFound')}</p>
                       ) : (
                         filteredWifiNetworks.map((net, idx) => (
                           <div
@@ -1413,10 +1415,10 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                           >
                             <div className="flex items-center justify-between">
                               <div>
-                                <div className="font-semibold text-white">{net.ssid || 'Unbekannt'}</div>
+                                <div className="font-semibold text-white">{net.ssid || t('pages.controlCenter.common.unknown')}</div>
                                 <div className="text-sm text-slate-400">
-                                  {net.security || 'Unbekannt'} {net.encrypted ? '• Verschlüsselt' : '• Offen'}
-                                  {net.signal_strength !== undefined && ` • Signal: ${net.signal_strength}%`}
+                                  {net.security || t('pages.controlCenter.common.unknown')} {net.encrypted ? t('pages.controlCenter.wifi.encrypted') : t('pages.controlCenter.wifi.open')}
+                                  {net.signal_strength !== undefined && ` ${t('pages.controlCenter.wifi.signalInline', { value: net.signal_strength })}`}
                                 </div>
                               </div>
                               {net.signal_strength !== undefined && (
@@ -1445,16 +1447,16 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                 </div>
                 
                 <div>
-                  <h4 className="text-lg font-semibold text-white mb-2">Konfigurierte Netzwerke</h4>
+                  <h4 className="text-lg font-semibold text-white mb-2">{t('pages.controlCenter.wifi.configured')}</h4>
                   {wifiConfig.length === 0 ? (
-                    <p className="text-slate-400">Keine Netzwerke konfiguriert</p>
+                    <p className="text-slate-400">{t('pages.controlCenter.wifi.noneConfigured')}</p>
                   ) : (
                     <div className="space-y-2">
                       {wifiConfig.map((net, idx) => (
                         <div key={idx} className="p-3 bg-slate-700/30 rounded-lg border border-slate-600 flex items-center justify-between gap-3">
                           <div>
                             <div className="font-semibold text-white">{net.ssid}</div>
-                            <div className="text-sm text-slate-400">{net.security || 'Unbekannt'}</div>
+                            <div className="text-sm text-slate-400">{net.security || t('pages.controlCenter.common.unknown')}</div>
                           </div>
                           <button
                             type="button"
@@ -1462,7 +1464,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                             disabled={wifiStatus?.wifi_enabled === false || wifiStatus?.ssid === net.ssid}
                             className="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-sm rounded-lg disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                           >
-                            {wifiStatus?.ssid === net.ssid ? 'Verbunden' : 'Verbinden'}
+                            {wifiStatus?.ssid === net.ssid ? t('pages.controlCenter.wifi.connect.success') : t('pages.controlCenter.wifi.connect.confirm')}
                           </button>
                         </div>
                       ))}
@@ -2567,9 +2569,9 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
     <div className="space-y-8 animate-fade-in page-transition">
       <SudoPasswordModal
         open={sudoModalOpen}
-        title="Sudo-Passwort erforderlich"
-        subtitle="Für diese Aktion werden Administrator-Rechte benötigt."
-        confirmText="Bestätigen"
+        title={t('pages.controlCenter.sudo.required')}
+        subtitle={t('pages.controlCenter.sudo.needAdmin')}
+        confirmText={t('pages.controlCenter.common.confirm')}
         onCancel={() => {
           setSudoModalOpen(false)
           setPendingAction(null)
@@ -2579,11 +2581,11 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           try {
             if (!pendingAction) return
             await pendingAction(pwd)
-            toast.success('Sudo-Passwort gespeichert (Session)')
+            toast.success(t('pages.controlCenter.sudo.saved'))
             setSudoModalOpen(false)
             setPendingAction(null)
           } catch (e: any) {
-            toast.error(e?.message || 'Sudo-Passwort ungültig')
+            toast.error(e?.message || t('pages.controlCenter.sudo.invalid'))
           }
         }}
       />
@@ -2592,10 +2594,10 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
         <div className="page-title-category mb-2 inline-flex">
           <h1 className="flex items-center gap-3">
             <Settings className="text-purple-500" />
-            Control Center
+            {t('pages.controlCenter.header.title')}
           </h1>
         </div>
-        <p className="text-slate-400">Control Center – {pageSubtitleLabel}</p>
+        <p className="text-slate-400">{t('pages.controlCenter.header.subtitle', { platform: pageSubtitleLabel })}</p>
       </div>
 
       <PandaRail>
@@ -2607,8 +2609,8 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
           showTrafficLight
           trafficLightPosition="bottom-right"
           status={controlCenterCompanionStatus}
-          title="Netzwerk- & System-Begleiter"
-          subtitle="WLAN, Bluetooth, SSH und mehr: Der Panda steht für diesen Bereich. Die Ampel nutzt z. B. WLAN-Status (verbunden = grün, WLAN aus = gelb)."
+          title={t('pages.controlCenter.companion.title')}
+          subtitle={t('pages.controlCenter.companion.subtitle')}
         />
       </PandaRail>
 
@@ -2616,7 +2618,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
         {/* Menü */}
         <div className="lg:col-span-1">
           <div className="card">
-            <h2 className="text-lg font-bold text-white mb-4">Bereiche</h2>
+            <h2 className="text-lg font-bold text-white mb-4">{t('pages.controlCenter.nav.title')}</h2>
             {sections.some((s) => ADVANCED_SECTIONS.includes(s.id)) && (
               <label className="flex items-center gap-2 mb-3 p-2 rounded bg-slate-700/30 cursor-pointer">
                 <input
@@ -2629,7 +2631,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                   }}
                   className="rounded border-slate-500"
                 />
-                <span className="text-sm text-slate-400">Erweiterte Optionen (Performance, Lüfter, RGB)</span>
+                <span className="text-sm text-slate-400">{t('pages.controlCenter.nav.advanced')}</span>
               </label>
             )}
             <div className="space-y-2">
