@@ -49,7 +49,7 @@ export function buildRoadmapVisibilityStatus(params?: {
     },
     evidence_links: DCC_VISIBILITY_CHANGELOG.map((c) => c.evidencePath).filter(Boolean) as string[],
     changelog_items: DCC_VISIBILITY_CHANGELOG,
-    supported_languages: ['de', 'en', 'fr', 'nl'],
+    supported_languages: ['de', 'en', 'fr', 'nl', 'es'],
     docs_status: 'stub',
     faq_status: 'stub',
     kb_status: 'stub',

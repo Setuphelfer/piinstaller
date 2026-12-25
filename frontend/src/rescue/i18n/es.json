@@ -1,0 +1,614 @@
+{
+  "title": "Setuphelfer",
+  "subtitle": "Primero analizar. Después copia de seguridad. Actuar con seguridad.",
+  "hint": "No se repara ni se instala nada si usted no lo confirma expresamente.",
+  "menuPrompt": "¿Qué desea hacer?",
+  "nav": {
+    "backup": {
+      "title": "Copia de seguridad y protección de datos",
+      "subtitle": "Copia de seguridad completa y rescate rápido de archivos a destinos externos."
+    },
+    "analyze": {
+      "title": "Análisis",
+      "subtitle": "Análisis del sistema: equipo, estado y recomendaciones."
+    },
+    "network": {
+      "title": "Red",
+      "subtitle": "Configurar Wi-Fi y conexiones."
+    },
+    "partitions": {
+      "title": "Asistente de particiones",
+      "subtitle": "Comprender las unidades y planificar una distribución segura."
+    },
+    "linuxInstall": {
+      "title": "Reinstalar",
+      "subtitle": "Planificar la instalación de Linux (vista previa)."
+    },
+    "linuxMigration": {
+      "title": "Pasar este PC a Linux",
+      "subtitle": "Analizar Windows u otros sistemas existentes, copiar los datos y planificar la instalación de Linux."
+    },
+    "dataRescue": {
+      "title": "Rescatar archivos",
+      "subtitle": "Leer las carpetas importantes de Windows y crear un plan de rescate."
+    },
+    "settings": {
+      "title": "Ajustes",
+      "subtitle": "Idioma, pantalla y opciones de rescate."
+    },
+    "system": {
+      "title": "Sistema",
+      "subtitle": "Resumen de estado, registros y diagnósticos."
+    }
+  },
+  "branding": {
+    "copyright": "© Setuphelfer — Lápiz de rescate"
+  },
+  "common": {
+    "back": "Volver al menú"
+  },
+  "section": {
+    "analyze": {
+      "intro": "Resumen del equipo, los servicios y el almacenamiento, sin la tabla de particiones completa.",
+      "loading": "Cargando el análisis del sistema…",
+      "computerTitle": "Equipo",
+      "statusTitle": "Estado del sistema",
+      "storageTitle": "Resumen del almacenamiento",
+      "recommendTitle": "Recomendación",
+      "diskCount": "Número de unidades",
+      "windowsFound": "Windows encontrado",
+      "externalTargets": "Destinos externos",
+      "smartWarnings": "Advertencias SMART",
+      "recWindowsFound": "Se han encontrado datos de Windows: haga una copia de seguridad antes de realizar cambios.",
+      "recBackupFirst": "Haga una copia de seguridad de los datos antes de realizar cambios.",
+      "recTargetOk": "Hay un destino de copia de seguridad externo.",
+      "recTargetMissing": "No hay destino de copia de seguridad externo: conecte una unidad USB."
+    },
+    "backup": {
+      "breadcrumb": "Copia de seguridad y protección de datos",
+      "quickRescueTitle": "Rescate rápido de archivos",
+      "quickRescueHint": "Leer las carpetas importantes de Windows y copiarlas a un destino externo, sin modificar las particiones.",
+      "quickRescueButton": "Rescatar archivos importantes de Windows"
+    },
+    "partitions": {
+      "intro": "Las particiones y unidades aparecerán aquí cuando la detección de discos esté activa.",
+      "introLoaded": "Unidades y particiones detectadas (solo lectura). Las acciones de escritura solo se realizan mediante copia de seguridad con confirmación.",
+      "searching": "Buscando unidades…",
+      "hint": "Las unidades de origen y destino se comprueban por separado en el área de copia de seguridad.",
+      "error": "No se han podido leer los dispositivos de almacenamiento.",
+      "empty": "No se ha detectado ningún dispositivo de almacenamiento.",
+      "blocked": "Bloqueado",
+      "colPath": "Dispositivo",
+      "colType": "Tipo",
+      "colFs": "Sistema de archivos",
+      "colSize": "Tamaño",
+      "colMount": "Montaje",
+      "colRole": "Función",
+      "scanOk": "Gestor de particiones: {count} unidad(es) detectada(s).",
+      "helperIntro": "Comprenda las unidades y planifique una distribución segura: aquí no se modifica nada.",
+      "beginnerNote": "Aquí no se modifica nada. Setuphelfer solo explica la distribución actual.",
+      "overviewTitle": "Resumen",
+      "internalDisks": "Unidades internas",
+      "externalDisks": "Unidades externas",
+      "windowsParts": "Particiones de Windows",
+      "rescueStick": "Lápiz de rescate",
+      "goalTitle": "¿Qué desea hacer?",
+      "goals": {
+        "dualboot": "Conservar Windows y añadir Linux",
+        "replace_windows": "Reemplazar Windows",
+        "data_disk": "Usar la unidad para datos",
+        "external_backup": "Usar un disco externo como destino de copia de seguridad",
+        "view_only": "Solo ver"
+      },
+      "recSystemDisk": "Sistema Linux (unidad más rápida)",
+      "recDataDisk": "Datos/copia de seguridad (HDD más grande)",
+      "recSwap": "Swap solo si está activada; en tal caso, en la unidad interna más rápida. USB solo para copias de seguridad o pruebas.",
+      "writeBlocked": "Las acciones de escritura están bloqueadas (write_allowed=false).",
+      "roles": {
+        "rescue_usb_stick": "Lápiz de rescate",
+        "backup_target": "Destino de copia de seguridad",
+        "external_backup_hdd": "Copia de seguridad externa",
+        "windows_system_disk": "Sistema Windows",
+        "linux_system_disk": "Sistema Linux",
+        "external_test": "Externo/prueba",
+        "unknown": "Desconocido",
+        "windows_data": "Datos de Windows"
+      }
+    },
+    "linuxInstall": {
+      "intro": "La reinstalación se muestra solo como vista previa del plan en el lápiz de rescate: sin formateo ni instalación automáticos sin aprobación expresa.",
+      "planTitle": "Flujo previsto (Debian/Linux)",
+      "stepAnalyze": "Analizar el sistema y las particiones",
+      "stepBackup": "Crear una copia de seguridad en un destino externo",
+      "stepPartition": "Preparar el particionado (traspaso)",
+      "stepInstall": "Iniciar la instalación (Pro/Private; no ejecutable aquí)",
+      "statusReady": "Ejecución permitida (Pro/Private).",
+      "statusBlocked": "Ejecución bloqueada: en el rescate público solo se planifica. Primero copia de seguridad y análisis.",
+      "rescueHint": "Desde el lápiz de rescate: primero haga y verifique la copia de seguridad; después, particione desde el escritorio de Setuphelfer.",
+      "wipeHint": "Para borrar los datos e instalar Linux: cree un plan en «Pasar este PC a Linux», rescate los archivos y verifique la copia de seguridad antes. El lápiz nunca formatea discos automáticamente."
+    },
+    "dataRescue": {
+      "intro": "Rescate los archivos importantes de Windows antes de que cambien las particiones o se instale Linux. No se elimina, formatea ni sobrescribe nada.",
+      "planOnlyBanner": "Solo lectura y planificación: el inicio de la copia se habilitará en el siguiente paso (RS-P3V.1).",
+      "loading": "Buscando perfiles de usuario de Windows (solo lectura)…",
+      "error": "No se han podido leer los perfiles.",
+      "estimateError": "Ha fallado la estimación del tamaño.",
+      "planError": "No se ha podido crear el plan de rescate.",
+      "targetRequired": "Seleccione un destino.",
+      "stepUser": "1. Elegir el usuario de Windows",
+      "stepFolders": "2. Seleccionar carpetas",
+      "stepTarget": "3. Elegir el destino",
+      "noProfiles": "No se ha encontrado ningún perfil de usuario de Windows",
+      "noWindowsHint": "La partición de Windows debe montarse en modo de solo lectura. El lápiz de rescate lo intenta automáticamente. Si falla: desactive el inicio rápido de Windows y reinicie.",
+      "noNtfs": "No se ha detectado ninguna partición NTFS (no se encuentra la unidad de Windows).",
+      "ntfsFound": "Particiones NTFS detectadas",
+      "usersPathMissing": "Se ha encontrado Windows, pero la carpeta Users falta o está dañada: el sistema puede estar muy dañado.",
+      "diagnostics": {
+        "profiles_found": "Se han encontrado perfiles de usuario de Windows.",
+        "mount_failed": "No se ha podido montar Windows en modo de solo lectura. Desactive el inicio rápido en Windows y reinicie.",
+        "no_ntfs": "No se ha encontrado ninguna partición NTFS de Windows. Compruebe si Windows está instalado o si el disco está cifrado.",
+        "users_empty_or_damaged": "La carpeta Users está vacía o no se puede leer: los perfiles pueden estar dañados o eliminados.",
+        "windows_without_users": "Se ha encontrado un sistema Windows, pero ningún perfil de usuario: puede haber una reinstalación o corrupción.",
+        "ntfs_not_mounted": "NTFS presente pero no montada: se intentará el montaje automático.",
+        "unknown": "No se ha encontrado ningún perfil de usuario de Windows. Compruebe todas las particiones NTFS."
+      },
+      "mountFailed": "No se ha podido montar Windows:",
+      "chooseTarget": "Elegir destino…",
+      "selectedSize": "Tamaño estimado de los datos",
+      "nextTarget": "Continuar con la selección del destino",
+      "createPlan": "Crear plan de rescate",
+      "planTitle": "4. Plan de rescate",
+      "planStatus": "Estado del plan",
+      "targetFree": "Espacio libre en el destino",
+      "executeDisabled": "La operación de copia está desactivada cuando execute_allowed=false.",
+      "startCopy": "Iniciar copia",
+      "startCopyNow": "Rescatar archivos ahora",
+      "executeError": "La operación de copia ha fallado.",
+      "running": "Copiando archivos…",
+      "resultTitle": "Resultado",
+      "resultStatus": "Estado",
+      "filesCopied": "Archivos copiados",
+      "targetPath": "Ruta de destino",
+      "verifyStatus": "Verificación",
+      "verifyOk": "Verificación superada",
+      "verifyFail": "Verificación fallida",
+      "confirmIntro": "Confirme la operación de copia:",
+      "confirmSource": "Origen",
+      "confirmTarget": "Destino",
+      "confirmSize": "Tamaño estimado",
+      "confirmFree": "Espacio libre",
+      "confirmNoDelete": "Solo copia: no se elimina, formatea ni sobrescribe nada.",
+      "confirmStart": "Copiar ahora",
+      "confirmCancel": "Cancelar",
+      "disabled": "desactivado",
+      "files": "archivos",
+      "folders": {
+        "documents": "Documentos",
+        "pictures": "Imágenes",
+        "videos": "Vídeos",
+        "music": "Música",
+        "downloads": "Descargas",
+        "desktop": "Escritorio",
+        "onedrive": "OneDrive"
+      }
+    },
+    "linuxMigration": {
+      "intro": "Este asistente le guía paso a paso hacia Linux. No se elimina ni se instala nada: solo análisis, recomendaciones y un plan de instalación.",
+      "planOnlyBanner": "No se realiza ningún cambio en los dispositivos de almacenamiento. Esta función solo crea análisis y propuestas de instalación.",
+      "loading": "Analizando el sistema (solo lectura)…",
+      "error": "Ha fallado el análisis. Inténtelo de nuevo.",
+      "planError": "No se ha podido crear el plan.",
+      "hardwareTitle": "Su equipo",
+      "identityTitle": "Equipo detectado",
+      "identityConfirm": "Este es el equipo que quiero pasar a Linux.",
+      "mainboard": "Placa base",
+      "manufacturer": "Fabricante",
+      "model": "Modelo",
+      "cpu": "Procesador",
+      "ram": "Memoria",
+      "bootMode": "Modo de arranque (UEFI/BIOS)",
+      "secureBoot": "Secure Boot",
+      "msiDetected": "Hardware de prueba MSI detectado",
+      "nextDisks": "Continuar con las unidades",
+      "nextProfile": "Continuar con el perfil de uso",
+      "profileTitle": "¿Para qué usará Linux?",
+      "profile": {
+        "office": "Internet y ofimática",
+        "standard_pc": "PC estándar",
+        "gaming": "PC para juegos",
+        "developer": "PC para desarrollo",
+        "home_server": "Servidor doméstico",
+        "nas": "NAS",
+        "custom": "Distribución personalizada"
+      },
+      "health": {
+        "excellent": "Excelente",
+        "good": "Bueno",
+        "warning": "Precaución",
+        "critical": "Crítico"
+      },
+      "disksTitle": "Evaluación de las unidades",
+      "suitableFor": "Apropiado para:",
+      "nextVariants": "Continuar con las opciones de migración",
+      "variantsTitle": "¿Cómo desea realizar el cambio?",
+      "riskRecommended": "Recomendado",
+      "riskCaution": "Precaución",
+      "riskDataLoss": "Posible pérdida de datos",
+      "nextDistro": "Continuar con las sugerencias de Linux",
+      "nextPartitions": "Continuar con la vista previa de particiones",
+      "partitionsTitle": "Sugerencia de particiones",
+      "partitionsPreviewOnly": "Solo vista previa: no se particiona ni se formatea nada.",
+      "dualDiskIntro": "Se han detectado varias unidades internas; recomendación según las buenas prácticas de Linux:",
+      "dualDiskSystem": "Disco de sistema rápido (arranque)",
+      "dualDiskData": "Segundo disco para datos",
+      "dualDiskSingle": "Se ha detectado una unidad interna: el sistema y los datos se planifican en ella.",
+      "nextReadiness": "Continuar con la evaluación de seguridad",
+      "readinessTitle": "Evaluación de seguridad",
+      "readinessOverall": "Valoración global",
+      "risksTitle": "Riesgos",
+      "exportJson": "Exportar el plan como JSON",
+      "exportMarkdown": "Exportar el plan como Markdown",
+      "distrosTitle": "Recomendaciones de Linux",
+      "group": {
+        "beginner": "Principiante",
+        "advanced": "Avanzado",
+        "server": "Servidor"
+      },
+      "recommended": "Recomendado",
+      "nextBackup": "Continuar",
+      "warningTitle": "ADVERTENCIA",
+      "warningBody": "La migración seleccionada puede borrar todos los datos de este equipo.",
+      "warningBackup": "Crear una copia de seguridad completa",
+      "warningVerify": "Verificar la copia de seguridad",
+      "warningRestoreTest": "Realizar una prueba de restauración",
+      "warningContinue": "Puede continuar: se recomienda encarecidamente la copia de seguridad, pero no es obligatoria.",
+      "nextConfirm": "Continuar con la confirmación",
+      "confirmTitle": "Confirmación",
+      "confirmDataLoss": "Entiendo que se pueden perder datos.",
+      "confirmPhrasePrompt": "Escriba exactamente para confirmar:",
+      "confirmSafe": "Esta opción no debería borrar los datos existentes. Puede crear el plan de instalación.",
+      "generatePlan": "Crear plan de instalación",
+      "planGenerating": "Creando el plan…",
+      "planTitle": "Plan de instalación",
+      "planSource": "Origen",
+      "planTarget": "Destino",
+      "planSystemDisk": "Unidad del sistema",
+      "planPartitions": "Particionado previsto",
+      "planStatus": "Estado"
+    }
+  },
+  "migration": {
+    "panda": {
+      "welcome": "¡Hola! Le guiaré hacia Linux, sin acciones ocultas.",
+      "identity": "Compruebe que este es realmente su equipo.",
+      "profile": "Elija su uso principal: la sugerencia de particiones se adapta a él.",
+      "partitions": "Esto es solo una sugerencia. El particionado se planificará más adelante en el asistente de particiones.",
+      "readiness": "Verde = bien preparado, amarillo = revise las indicaciones, rojo = resuelva los puntos críticos.",
+      "analysisDone": "Análisis completado. Esto es lo que hay dentro de su equipo.",
+      "disks": "Los SSD rápidos son ideales para Linux y las aplicaciones; las unidades grandes, para fotos y copias de seguridad.",
+      "variants": "Verde = recomendado, amarillo = precaución, rojo = posible pérdida de datos.",
+      "distros": "Para principiantes recomendamos Linux Mint o Ubuntu LTS.",
+      "backup": "Una copia de seguridad protege sus archivos: puede continuar sin ella, pero se lo aconsejamos encarecidamente.",
+      "confirm": "Lea con atención. El plan solo se crea tras la confirmación; todavía no se escribe nada en el disco.",
+      "planReady": "Esto es solo un plan. Todavía no se instala ni se borra nada."
+    },
+    "variant": {
+      "dualBoot": {
+        "title": "Instalar Linux junto a Windows",
+        "pro1": "Windows sigue disponible",
+        "pro2": "Menor riesgo",
+        "con1": "Menos espacio libre",
+        "con2": "Distribución más compleja"
+      },
+      "replace": {
+        "title": "Reemplazar Windows por completo",
+        "pro1": "Máximo rendimiento de Linux",
+        "pro2": "Distribución sencilla",
+        "con1": "Se borrarán todos los datos existentes"
+      },
+      "newDisk": {
+        "title": "Usar una unidad nueva para el sistema Linux",
+        "pro1": "Máxima seguridad",
+        "pro2": "Windows sin cambios",
+        "con1": "Se necesita un SSD adicional"
+      }
+    },
+    "distros": {
+      "linuxMint": {
+        "desc": "Muy apta para principiantes, con un escritorio parecido a Windows.",
+        "hardware": "Adecuada para PC y portátiles habituales con 4 GB de RAM o más.",
+        "pro1": "Fácil de usar",
+        "pro2": "Gran comunidad",
+        "con1": "No siempre tiene el software más reciente"
+      },
+      "ubuntu": {
+        "desc": "Linux popular con soporte LTS y mucha ayuda en línea.",
+        "hardware": "Funciona en la mayoría de PC y portátiles.",
+        "pro1": "Mucha documentación",
+        "pro2": "Actualizaciones LTS",
+        "con1": "Los paquetes Snap no gustan a todo el mundo"
+      },
+      "debian": {
+        "desc": "Muy estable: adecuada para usuarios con experiencia.",
+        "hardware": "Eficiente, funciona también en hardware antiguo.",
+        "pro1": "Muy estable",
+        "pro2": "Enfoque en el software libre",
+        "con1": "Los controladores más recientes a veces llegan más tarde"
+      },
+      "debianServer": {
+        "desc": "Debian sin escritorio, para servidores y servicios.",
+        "hardware": "Uso mínimo de RAM.",
+        "pro1": "Estable para funcionar 24/7",
+        "con1": "Sin escritorio gráfico por defecto"
+      },
+      "ubuntuServer": {
+        "desc": "Ubuntu Server LTS para la nube y servidores domésticos.",
+        "hardware": "Adecuado para servidores x86 y máquinas virtuales.",
+        "pro1": "LTS e integración con la nube",
+        "con1": "Se requieren conocimientos de línea de comandos"
+      }
+    }
+  },
+  "settings": {
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeDark": "Oscuro (Rescate)",
+    "telemetry": "Telemetría",
+    "telemetryOn": "Activada (opt-in)",
+    "telemetryOff": "Desactivada",
+    "telemetryEnable": "Activar telemetría",
+    "telemetryEnabling": "Activando…",
+    "telemetryEnableFailed": "No se ha podido activar la telemetría.",
+    "telemetryTest": "Ejecutar prueba de telemetría",
+    "telemetryTestRunning": "Probando…",
+    "telemetryTestOk": "Subida correcta o estado accesible.",
+    "telemetryTestSpooled": "Almacenado localmente en el lápiz (servidor de subida inaccesible).",
+    "telemetryTestPending": "Prueba finalizada sin subida correcta.",
+    "telemetryTestFailed": "Ha fallado la prueba funcional.",
+    "networkRequired": "Se requiere red",
+    "rescueMode": "Modo de rescate",
+    "rescueModeReact": "Interfaz gráfica (React)",
+    "expertMode": "Modo experto (JSON sin procesar)",
+    "expertHint": "Active el modo experto para ver los datos técnicos sin procesar.",
+    "noSystemdDump": "No hay errores de systemd en la pantalla estándar.",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "menu": {
+    "system_analyze": {
+      "title": "Analizar el sistema",
+      "subtitle": "Comprobar hardware, unidades y sistema"
+    },
+    "backup_create": {
+      "title": "Crear copia de seguridad",
+      "subtitle": "Crear una copia de seguridad completa del sistema"
+    },
+    "backup_verify": {
+      "title": "Verificar copia de seguridad",
+      "subtitle": "Verificar la copia de seguridad y su integridad"
+    },
+    "restore": {
+      "title": "Restaurar",
+      "subtitle": "Restaurar el sistema desde una copia de seguridad"
+    },
+    "malware_scan": {
+      "title": "Comprobar malware",
+      "subtitle": "Buscar malware y rootkits"
+    },
+    "cloudserver_manage": {
+      "title": "Gestionar servidor en la nube",
+      "subtitle": "Analizar y proteger su servidor en la nube"
+    },
+    "settings": {
+      "title": "Ajustes",
+      "subtitle": "Idioma, red y más opciones"
+    }
+  },
+  "status": {
+    "medium": "Medio",
+    "network": "Red",
+    "telemetry": "Telemetría",
+    "optional": "opcional",
+    "off": "desactivado",
+    "on": "activado"
+  },
+  "statusLabels": {
+    "ok": "Listo",
+    "review_required": "Requiere revisión",
+    "failed": "Fallido",
+    "not_configured": "No configurado",
+    "disabled": "Desactivado",
+    "skipped": "Omitido"
+  },
+  "network": {
+    "hardware": "Hardware Wi-Fi",
+    "hardwareUnknown": "Buscando adaptador inalámbrico…",
+    "available": "Redes disponibles",
+    "rescan": "Buscar de nuevo",
+    "scanning": "Buscando…",
+    "scanFailed": "Ha fallado la búsqueda de redes Wi-Fi.",
+    "connect": "Conectar",
+    "connecting": "Conectando…",
+    "connectFailed": "Ha fallado la conexión.",
+    "passwordFor": "Contraseña de",
+    "connected": "Conectado",
+    "disconnected": "Sin conexión",
+    "ethernetConnected": "Conectado por cable Ethernet",
+    "ip": "Dirección IP",
+    "gateway": "Puerta de enlace",
+    "internet": "Internet",
+    "telemetry": "Telemetría",
+    "telemetryLocalOk": "Accesible localmente (backend en el lápiz)",
+    "telemetryLocalFail": "La telemetría local no responde: compruebe el backend.",
+    "yes": "Sí",
+    "no": "No",
+    "noAutoConnect": "No hay conexión sin su confirmación expresa.",
+    "telemetryPeerTitle": "Conexión con el servidor de telemetría",
+    "telemetryPeerHint": "Este equipo es visible para el servidor de estado de Setuphelfer.",
+    "machineLabel": "Equipo",
+    "lanLabel": "LAN (Ethernet)",
+    "wifiLabel": "Wi-Fi",
+    "dualLink": "LAN conectada, Wi-Fi también disponible",
+    "dualConnected": "LAN y Wi-Fi conectadas",
+    "scanAllowed": "Búsqueda de Wi-Fi permitida",
+    "scanBlocked": "Búsqueda de Wi-Fi bloqueada",
+    "radioOff": "Wi-Fi desactivada: se activa para buscar"
+  },
+  "statusBar": {
+    "offline": "Sin conexión",
+    "rescue": "Rescate"
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "English",
+    "fr": "Français",
+    "nl": "Nederlands",
+    "es": "Español"
+  },
+  "systemMenu": {
+    "title": "Sistema",
+    "shell": "Abrir shell",
+    "terminal": "Abrir terminal",
+    "logs": "Mostrar registros",
+    "exportDiagnostic": "Exportar diagnósticos",
+    "tui": "Cambiar a interfaz de texto",
+    "confirmReboot": "¿Reiniciar ahora?",
+    "confirmShutdown": "¿Apagar ahora?",
+    "cancel": "Cancelar",
+    "exportOk": "Exportación de diagnóstico iniciada (descarga + evento de memoria USB).",
+    "exportFail": "Error en la exportación de diagnóstico.",
+    "shutdownOk": "Apagado iniciado.",
+    "tuiHint": "Interfaz de texto: entrada de GRUB “Modo texto” o F10 → Reiniciar.",
+    "shutdownHint": "Apagado no disponible: use el botón de encendido del dispositivo."
+  },
+  "footer": {
+    "help": "Ayuda",
+    "language": "Idioma",
+    "network": "Red",
+    "debug": "Depuración",
+    "reboot": "Reiniciar",
+    "shutdown": "Apagar",
+    "select": "Seleccionar"
+  },
+  "lang": "Idioma",
+  "backup": {
+    "guideTitle": "Guía: copia de seguridad paso a paso",
+    "guideStep1": "Conecte una unidad externa por USB (no la memoria de rescate).",
+    "guideStep2": "En “Unidad de destino”, elija el disco externo, no /dev/sda (memoria USB).",
+    "guideStep3": "Haga clic en “Montar ext4 …” si la partición de copia aún no está montada.",
+    "guideStep4": "Elija un origen: para pruebas, use un disco USB NTFS pequeño o una partición NTFS.",
+    "guideStep5": "Haga clic en “Crear plan de copia” y, cuando el plan esté listo, en “Iniciar copia”.",
+    "guideNote": "Deje el cifrado desactivado en la primera prueba. ¿Error al montar? Vuelva a conectar la unidad e inténtelo de nuevo.",
+    "mountHint": "La partición ext4 del disco de destino debe estar montada; de lo contrario, no hay botón de inicio.",
+    "mountSuccess": "Partición montada en",
+    "refreshDevices": "Actualizar dispositivos"
+  },
+  "boot": {
+    "title": "Setuphelfer Rescue",
+    "subtitle": "Asistente de rescate",
+    "cardTitle": "Memoria de rescate de Setuphelfer",
+    "cardSubtitle": "Preparando el entorno de rescate",
+    "starting": "Iniciando la memoria de rescate…",
+    "pleaseWait": "Espere: se están cargando la interfaz y los servicios.",
+    "steps": {
+      "hardware": "Detectando hardware",
+      "network": "Comprobando la red",
+      "services": "Iniciando servicios",
+      "ui": "Preparando la interfaz"
+    }
+  },
+  "guide": {
+    "title": "Guía rápida",
+    "summary": "1) Archivos de rescate  2) Copia de seguridad  3) Plan de Linux. No se cambia nada sin su confirmación.",
+    "step1": "Guarde las carpetas importantes de Windows en “Archivos de rescate”.",
+    "step2": "Cree una copia de seguridad completa en una unidad externa.",
+    "step3": "Cree un plan de instalación en “Cambiar este PC a Linux”.",
+    "step4": "Reinstale solo después de tener el plan y la copia: la memoria de rescate nunca formatea automáticamente."
+  },
+  "backupPanel": {
+    "discoveryFailed": "Error en la detección de dispositivos",
+    "planCheckFailed": "No se pudo comprobar el plan de copia (API no accesible).",
+    "cloudSaveFailed": "No se pudo guardar localmente la configuración de la nube",
+    "loadingDevices": "Cargando dispositivos…",
+    "back": "Atrás",
+    "createPlan": "Crear plan de copia",
+    "checking": "Comprobando…",
+    "refreshDevices": "Actualizar dispositivos",
+    "nextStepBlocked": "Siguiente paso: compruebe los dispositivos, elija el destino y vuelva a comprobar el plan. Ejecución bloqueada (RS-P1).",
+    "title": "Copia de seguridad: imagen de bloques",
+    "subtitle": "Origen Windows/NTFS → destino externo o nube (local)",
+    "computer": "Equipo",
+    "boot": "Arranque",
+    "backupType": "Tipo de copia",
+    "modeAuto": "Detectar automáticamente",
+    "modeRawImage": "Imagen completa (Windows/NTFS)",
+    "modeLinuxTar": "Raíz completa de Linux (tar)",
+    "encryptionRequest": "Solicitar cifrado (comprobación previa, sin ejecutar)",
+    "verifyRequired": "Verificación obligatoria",
+    "source": "Origen",
+    "sourceHint": "El sistema Windows (EFI + Windows + Recovery) se detecta automáticamente como un único origen.",
+    "targetDrive": "Unidad de destino",
+    "targetHdd": "HDD/USB externo",
+    "targetCloud": "Nube (local, prueba)",
+    "backupDevice": "Dispositivo de copia",
+    "selectPlaceholder": "— seleccionar —",
+    "mountpoint": "Punto de montaje (partición de copia ext4)",
+    "cloudHint": "Las credenciales de la nube se guardan solo localmente en la memoria de rescate, no en GitHub ni en el repositorio público.",
+    "endpoint": "Endpoint / URL",
+    "user": "Usuario",
+    "passwordToken": "Contraseña / token",
+    "bucketOptional": "Bucket / ruta (opcional)",
+    "saveLocal": "Guardar localmente",
+    "cloudSavedOk": "Configuración de la nube guardada localmente.",
+    "rescueBootOnly": "Ejecución de la copia solo tras arrancar desde la memoria de rescate; en el portátil de desarrollo, solo plan/comprobación previa.",
+    "planTitleBlocked": "No se pudo crear el plan de copia",
+    "planTitleReview": "Plan de copia creado con advertencias",
+    "planTitleOk": "Plan de copia creado",
+    "cause": "Causa",
+    "hint": "Nota",
+    "wifiNotRequired": "No se encontró Wi-Fi. Para la copia local en un HDD externo no se necesita Wi-Fi.",
+    "wifiBlocksPlan": "Copia en la nube seleccionada, pero sin conexión de red. Elija un HDD externo o configure el Wi-Fi."
+  },
+  "evidence": {
+    "title": "Diagnóstico y evidencias",
+    "loadFailed": "No se pudo cargar el estado.",
+    "systemHealth": "Estado del sistema",
+    "noOpenIssues": "Sin problemas abiertos.",
+    "bootDiagnostics": "Diagnóstico de arranque",
+    "lastPhase": "Última fase",
+    "bootStatusVisible": "Estado de arranque visible",
+    "blackScreenWarning": "Aviso de pantalla negra",
+    "firstScreenshot": "Primera captura de pantalla",
+    "aiExport": "Exportación para IA",
+    "yes": "sí",
+    "no": "no",
+    "active": "activo",
+    "inactive": "inactivo",
+    "available": "disponible",
+    "detectedDrives": "Unidades detectadas",
+    "noDevices": "Sin dispositivos.",
+    "unknownRole": "desconocido",
+    "setupLogsTitle": "SETUP_LOGS / evidencias",
+    "setupLogsPersistent": "Persistente en SETUP_LOGS",
+    "setupLogsRamFallback": "Solo respaldo en RAM: SETUP_LOGS no es escribible",
+    "exportForAi": "Exportar evidencias para IA",
+    "exportCreated": "Exportación creada",
+    "exportFailed": "Error en la exportación",
+    "msiCollecting": "Recopilando evidencias de MSI…",
+    "msiCollect": "Recopilar evidencias de prueba de MSI",
+    "msiFailed": "Error al recopilar las evidencias de MSI",
+    "msiNoBackup": "(sin copia de seguridad)",
+    "recentOperatorSteps": "Últimos pasos del operador",
+    "expertMode": "Modo experto (sin procesar)",
+    "mountRw": "lectura/escritura correcta",
+    "mountRo": "solo lectura",
+    "notMounted": "no montado",
+    "unknown": "desconocido"
+  },
+  "evidenceIntro": {
+    "summary": "Los registros y las evidencias se guardan localmente en la memoria de rescate (en la medida de lo posible)."
+  },
+  "operatorChecklist": {
+    "title": "Lista de comprobación del operador (beta)"
+  }
+}

@@ -801,6 +801,7 @@
   "settings.language.en": "English",
   "settings.language.fr": "Français",
   "settings.language.nl": "Nederlands",
+  "settings.language.es": "Spanisch",
   "settings.language.active": "Aktive Sprache: {{language}} ({{code}})",
   "settings.language.activeShort": "Sprache: {{code}}",
   "settings.language.hint": "Gilt für Menüs, Schaltflächen und Hilfetexte in der App. FR/NL nutzen Englisch als Fallback für noch nicht übersetzte Bereiche.",

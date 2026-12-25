@@ -801,6 +801,7 @@
   "settings.language.en": "English",
   "settings.language.fr": "French",
   "settings.language.nl": "Dutch",
+  "settings.language.es": "Spanish",
   "settings.language.active": "Active language: {{language}} ({{code}})",
   "settings.language.activeShort": "Language: {{code}}",
   "settings.language.hint": "Applies to menus, buttons and help text. FR/NL fall back to English for areas not yet translated.",

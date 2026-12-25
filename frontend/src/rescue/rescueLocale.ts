@@ -2,17 +2,19 @@ import de from './i18n/de.json';
 import en from './i18n/en.json';
 import fr from './i18n/fr.json';
 import nl from './i18n/nl.json';
+import es from './i18n/es.json';
 
-export type RescueLocale = 'de' | 'en' | 'fr' | 'nl';
+export type RescueLocale = 'de' | 'en' | 'fr' | 'nl' | 'es';
 
 export const RESCUE_LOCALES: { code: RescueLocale; flag: string }[] = [
   { code: 'de', flag: '🇩🇪' },
   { code: 'en', flag: '🇬🇧' },
   { code: 'fr', flag: '🇫🇷' },
   { code: 'nl', flag: '🇳🇱' },
+  { code: 'es', flag: '🇪🇸' },
 ];
 
-const DICTS: Record<RescueLocale, Record<string, unknown>> = { de, en, fr, nl };
+const DICTS: Record<RescueLocale, Record<string, unknown>> = { de, en, fr, nl, es };
 
 export function getRescueDict(locale: RescueLocale): Record<string, unknown> {
   return DICTS[locale] ?? en;

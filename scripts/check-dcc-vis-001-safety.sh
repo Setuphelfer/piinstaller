@@ -45,8 +45,8 @@ for f in \
   [[ -f "$f" ]] || die "missing doc stub: $f"
 done
 
-# i18n keys present for de/en/fr/nl
-for loc in dccVis001.de.json dccVis001.en.json dccVis001.fr.json dccVis001.nl.json; do
+# i18n keys present for de/en/fr/nl/es
+for loc in dccVis001.de.json dccVis001.en.json dccVis001.fr.json dccVis001.nl.json dccVis001.es.json; do
   [[ -f "frontend/src/locales/$loc" ]] || die "missing locale: $loc"
 done
 

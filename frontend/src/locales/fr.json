@@ -4734,7 +4734,8 @@
       "fr": "French",
       "hint": "Applies to menus, buttons and help text. FR/NL fall Retour to English for areas Nont yet translated.",
       "label": "Interface Langue",
-      "nl": "Dutch"
+      "nl": "Dutch",
+      "es": "Espagnol"
     },
     "network": {
       "loadError": "Could Nont load Réseau info.",

@@ -29,6 +29,6 @@ describe('roadmapStatus', () => {
     expect(status.current_workspace).toBe(DEFAULT_WORKSPACE_HANDOFF.currentWorkspace)
     expect(status.next_required_workspace).toBe(DEFAULT_WORKSPACE_HANDOFF.nextWorkspace)
     expect(status.changelog_items.length).toBe(DCC_VISIBILITY_CHANGELOG.length)
-    expect(status.supported_languages).toEqual(['de', 'en', 'fr', 'nl'])
+    expect(status.supported_languages).toEqual(['de', 'en', 'fr', 'nl', 'es'])
   })
 })

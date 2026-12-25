@@ -7,6 +7,7 @@ const LOCALE_META: Record<AppLocale, { short: string; labelKey: string; flag: st
   en: { short: 'EN', labelKey: 'settings.language.en', flag: '🇬🇧' },
   fr: { short: 'FR', labelKey: 'settings.language.fr', flag: '🇫🇷' },
   nl: { short: 'NL', labelKey: 'settings.language.nl', flag: '🇳🇱' },
+  es: { short: 'ES', labelKey: 'settings.language.es', flag: '🇪🇸' },
 }
 
 type Variant = 'compact' | 'settings' | 'dcc'

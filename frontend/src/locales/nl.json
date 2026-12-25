@@ -4734,7 +4734,8 @@
       "fr": "French",
       "hint": "Applies to menus, buttons and help text. FR/NL fall Terug to English for areas Neet yet translated.",
       "label": "Interface Taal",
-      "nl": "Dutch"
+      "nl": "Dutch",
+      "es": "Spaans"
     },
     "network": {
       "loadError": "Could Neet load Netwerk info.",
