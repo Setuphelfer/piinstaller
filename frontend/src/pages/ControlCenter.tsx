@@ -2639,12 +2639,12 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                   onClick={() => setActiveSection(section.id)}
                   className={`w-full text-left p-3 rounded-lg transition-colors duration-150 ${
                     activeSection === section.id
-                      ? 'bg-sky-600/60 text-white'
+                      ? 'bg-sky-600 text-white'
                       : 'bg-slate-700/30 text-slate-300 hover:bg-slate-700/50'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <div className="text-sky-400 flex items-center">
+                    <div className={`${activeSection === section.id ? 'text-white' : 'text-sky-400'} flex items-center`}>
                       {section.appIcon ? (
                         <AppIcon name={section.appIcon.name} category={section.appIcon.category} size={32} />
                       ) : (
@@ -2653,7 +2653,7 @@ const ControlCenter: React.FC<ControlCenterProps> = ({ isRaspberryPi = false }) 
                     </div>
                     <div>
                       <div className="font-semibold">{section.name}</div>
-                      <div className="text-xs opacity-75">{section.description}</div>
+                      <div className="text-xs">{section.description}</div>
                     </div>
                   </div>
                 </button>

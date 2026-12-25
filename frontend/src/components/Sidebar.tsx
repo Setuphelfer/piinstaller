@@ -31,6 +31,7 @@ import {
   Upload,
   Smartphone,
   Terminal,
+  SlidersHorizontal,
 } from 'lucide-react'
 import BeginnerGuidanceMarker from '../beginner/BeginnerGuidanceMarker'
 import { getModuleDefinition, type ExperienceLevel } from '../beginner/moduleModel'
@@ -83,7 +84,7 @@ function buildMenuItems(
     { id: 'security', labelKey: 'sidebar.menu.security', icon: Shield, modes: ['advanced'] },
     { id: 'users', labelKey: 'sidebar.menu.users', icon: Users, modes: ['advanced'] },
     { type: 'divider' },
-    { id: 'control-center', labelKey: 'sidebar.menu.controlCenter', appIcon: 'control-center', modes: ['advanced'] },
+    { id: 'control-center', labelKey: 'sidebar.menu.controlCenter', icon: SlidersHorizontal, modes: ['advanced'] },
     { id: 'periphery-scan', labelKey: 'sidebar.menu.peripheryScan', appIcon: 'periphery-scan', modes: ['advanced', 'diagnose'] },
     { id: 'inspect', labelKey: 'sidebar.menu.inspect', appIcon: 'diagnose', modes: ['advanced', 'diagnose'] },
     { id: 'webserver', labelKey: 'sidebar.menu.webserver', icon: Globe, modes: ['advanced'] },
@@ -161,11 +162,15 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
         })
         .sort((a, b) => beginnerRank(a.id) - beginnerRank(b.id))
     }
-    return menuItems.filter((item) => {
+    const visible = menuItems.filter((item) => {
       if (item.type === 'divider') return true
       if (item.developerOnly && experienceLevel !== 'developer') return false
       return item.modes?.includes(mode)
     })
+    // Trennlinien nur zwischen zwei sichtbaren Einträgen
+    return visible.filter(
+      (item, i) => item.type !== 'divider' || (i > 0 && i < visible.length - 1 && visible[i + 1].type !== 'divider' && visible.slice(0, i).some((v) => v.type !== 'divider')),
+    )
   }, [menuItems, mode, isBeginnerSidebar, experienceLevel])
   
   const handlePageChange = useCallback(
@@ -201,61 +206,56 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
     <>
       {mobileOpen && <div className="fixed inset-0 bg-black/50 z-30 md:hidden" aria-hidden onClick={onClose} />}
       <div
-        className={`w-64 min-h-0 bg-slate-200 dark:bg-slate-800 border-r border-slate-300 dark:border-slate-700 flex flex-col h-screen max-h-screen shadow-2xl
+        className={`w-64 min-h-0 bg-[var(--app-sidebar)] border-r border-[color:var(--app-line)] flex-col h-screen max-h-screen
           ${mobileOpen ? 'flex fixed inset-y-0 left-0 z-40' : 'hidden'} md:flex md:relative md:inset-auto`}
       >
       {/* Logo-Bereich */}
-      <div className="px-4 pt-4 pb-3 border-b border-slate-300 dark:border-slate-700">
-        <div className="flex items-center justify-center mb-3">
-          <div className="flex flex-col items-center min-w-0">
-            {/* Primäres Branding: SetupHelfer-Logo (vergrößert) */}
-            <div className="relative">
-              <img
-                src="/assets/branding/logo/logo-main.svg"
-                alt="SetupHelfer Logo"
-                className="w-40 h-40 rounded-2xl object-contain bg-white/90 dark:bg-slate-900/80 p-2 shadow-md"
-                loading="eager"
-                decoding="async"
-              />
-              <span className="absolute inset-x-3 bottom-2 text-[10px] font-semibold text-slate-700 dark:text-slate-100/90 text-center bg-white/85 dark:bg-slate-900/85 rounded-full px-2 py-0.5 shadow-sm">
-                v{version}
-              </span>
-            </div>
+      <div className="px-4 pt-4 pb-3 border-b border-[color:var(--app-line)]">
+        <div className="flex items-center gap-3 mb-3">
+          <img
+            src="/assets/branding/logo/logo-main.svg"
+            alt="SetupHelfer Logo"
+            className="w-14 h-14 shrink-0 rounded-xl object-contain bg-white border border-[color:var(--app-line)] p-0.5"
+            loading="eager"
+            decoding="async"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-lg font-bold leading-tight tracking-tight text-[color:var(--app-heading)]">
+              Setup<span className="text-emerald-500">helfer</span>
+            </p>
+            <p className="text-xs text-slate-500 tabular-nums">v{version}</p>
           </div>
-        </div>
-        {mobileOpen && onClose && (
-          <div className="flex justify-end -mt-8 mb-2 md:hidden">
+          {mobileOpen && onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700"
+              className="p-2 rounded-lg text-slate-300 hover:bg-slate-700 md:hidden"
               aria-label={t('sidebar.closeMenu')}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-          </div>
-        )}
+          )}
+        </div>
         {/* Phase 5: Tabs nur für Fortgeschrittene/Entwickler – Einsteiger sehen nur die 6 Hauptpunkte. */}
         {!isBeginnerSidebar && (
-          <div className="flex gap-0.5 p-0.5 bg-slate-300/50 dark:bg-slate-800/50 rounded-lg" role="tablist" aria-label={t('sidebar.modeTabs.aria')}>
+          <div className="flex gap-0.5 p-0.5 bg-slate-700/60 rounded-lg" role="tablist" aria-label={t('sidebar.modeTabs.aria')}>
             {([
-              { id: 'basic' as const, label: t('sidebar.modeTabs.basic'), title: t('sidebar.modeTabs.basicTitle'), appIcon: 'dashboard' as const },
-              { id: 'advanced' as const, label: t('sidebar.modeTabs.advanced'), title: t('sidebar.modeTabs.advancedTitle'), appIcon: 'advanced' as const },
-              { id: 'diagnose' as const, label: t('sidebar.modeTabs.diagnose'), title: t('sidebar.modeTabs.diagnoseTitle'), appIcon: 'diagnose' as const },
-            ]).map(({ id, label, title, appIcon }) => (
+              { id: 'basic' as const, label: t('sidebar.modeTabs.basic'), title: t('sidebar.modeTabs.basicTitle') },
+              { id: 'advanced' as const, label: t('sidebar.modeTabs.advanced'), title: t('sidebar.modeTabs.advancedTitle') },
+              { id: 'diagnose' as const, label: t('sidebar.modeTabs.diagnose'), title: t('sidebar.modeTabs.diagnoseTitle') },
+            ]).map(({ id, label, title }) => (
               <button
                 key={id}
                 role="tab"
                 aria-selected={mode === id}
                 title={title}
                 onClick={() => setMode(id)}
-                className={`flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded text-xs font-medium transition-colors duration-150 ${
-                  mode === id ? 'bg-sky-600 text-white shadow' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                className={`flex-auto min-w-0 px-1.5 py-1.5 rounded-md text-xs text-center font-medium truncate transition-colors duration-150 ${
+                  mode === id ? 'bg-sky-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                 }`}
               >
-                <AppIcon name={appIcon} category="navigation" size={16} />
                 {label}
               </button>
             ))}
@@ -264,10 +264,10 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
       </div>
 
       {/* Menu */}
-      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+      <nav className="flex-1 min-h-0 p-3 space-y-0.5 overflow-y-auto">
         {filteredItems.map((item, index) => {
           if (item.type === 'divider') {
-            return <div key={`divider-${index}`} className="h-px bg-slate-300 dark:bg-slate-700 my-1" />
+            return <div key={`divider-${index}`} className="h-px bg-[var(--app-line)] my-2" />
           }
 
           const pageId = item.id
@@ -284,19 +284,20 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
           return (
             <button
               key={pageId}
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => !isPiConfigDisabled && handlePageChange(pageId)}
               disabled={isPiConfigDisabled}
               title={isPiConfigDisabled ? t('sidebar.raspberryOnly') : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-150 ${
+              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors duration-150 ${
                 isPiConfigDisabled
                   ? 'text-slate-400 dark:text-slate-500 cursor-not-allowed opacity-60'
                   : isActive
-                    ? 'bg-sky-600 text-white shadow-lg shadow-sky-600/50'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-sky-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {appIconName ? (
-                <AppIcon name={appIconName} category="navigation" size={24} className={isActive ? 'opacity-90' : ''} />
+                <AppIcon name={appIconName} category="navigation" size={24} className="!w-[18px] !h-[18px]" />
               ) : (
                 Icon && <Icon size={18} />
               )}
@@ -305,7 +306,7 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
                 const mod = getModuleDefinition(pageId)
                 const badge = mod?.beginnerNavBadge
                 if (!badge) return null
-                return <BeginnerGuidanceMarker kind={badge} compact className="shrink-0" />
+                return <BeginnerGuidanceMarker kind={badge} compact iconOnly className="shrink-0" />
               })()}
               {pageRisk && (
                 <RiskLevelBadge level={pageRisk.level} showLabel={false} title={pageRisk.label} className={isActive ? 'border-white/50' : ''} />
@@ -319,9 +320,8 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
       </nav>
 
       {/* Footer */}
-      <div className="p-3 border-t border-slate-300 dark:border-slate-700 space-y-2">
-        <div className="text-xs px-2">
-          <p className="font-semibold mb-1.5 text-slate-600 dark:text-slate-300">{t('sidebar.runtimeStatus.title')}</p>
+      <div className="p-3 border-t border-[color:var(--app-line)] space-y-2">
+        <div className="text-xs px-2" title={t('sidebar.runtimeStatus.hint')}>
           <p className="text-green-600 dark:text-green-400 font-semibold flex items-center gap-1.5">
             <AppIcon name="ok" category="status" size={16} statusColor="ok" />
             {t('sidebar.runtimeStatus.ok')}
@@ -331,11 +331,9 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
               {runtimeIps.slice(0, 2).join(' · ')}
             </p>
           )}
-          <p className="mt-1.5 text-[10px] leading-snug text-slate-500 dark:text-slate-400">{t('sidebar.runtimeStatus.hint')}</p>
-          <div className="mt-2.5 pt-2.5 border-t border-slate-300 dark:border-slate-700 space-y-2">
-            <p className="text-slate-500 dark:text-slate-400 text-xs mb-2">{t('sidebar.copyright')}</p>
+          <div className="mt-2 space-y-2">
             {/* Theme Toggle */}
-            <div className="flex gap-1 p-1 bg-slate-300/50 dark:bg-slate-800/50 rounded-lg">
+            <div className="flex gap-1 p-0.5 bg-slate-700/60 rounded-lg">
               <button
                 onClick={() => handleThemeChange('light')}
                 className={`flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded text-xs transition-colors duration-150 ${
@@ -367,13 +365,13 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
           </div>
         </div>
         {/* Buttons gleich breit - beide auf derselben Ebene */}
-        <div className="space-y-2">
+        <div className="flex gap-2">
           <button
             onClick={() => handlePageChange('documentation')}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-sky-600/60 hover:bg-sky-600/80 text-sky-100 rounded-lg transition-colors duration-150 text-xs font-medium"
+            className="flex-auto flex items-center justify-center gap-1.5 px-2 py-2 min-w-0 border border-[color:var(--app-line)] hover:bg-slate-700 text-slate-300 rounded-lg transition-colors duration-150 text-xs font-medium"
           >
-            <AppIcon name="documentation" category="navigation" size={24} />
-            <span>{t('sidebar.footerDocs')}</span>
+            <AppIcon name="documentation" category="navigation" size={16} />
+            <span className="truncate">{t('sidebar.footerDocs')}</span>
           </button>
           <button
             type="button"
@@ -391,12 +389,13 @@ const SidebarComponent: React.FC<SidebarProps> = ({ currentPage, setCurrentPage,
                 }, 200)
               }
             }}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-red-600/50 hover:bg-red-600/70 text-red-100 rounded-lg transition-colors duration-150 text-xs font-medium"
+            className="flex-auto flex items-center justify-center gap-1.5 px-2 py-2 min-w-0 border border-[color:var(--app-line)] hover:bg-red-950/40 hover:text-red-300 text-slate-300 rounded-lg transition-colors duration-150 text-xs font-medium"
           >
             <LogOut size={16} />
-            <span>{t('sidebar.quit')}</span>
+            <span className="truncate">{t('sidebar.quit')}</span>
           </button>
         </div>
+        <p className="px-2 text-[11px] text-slate-500">{t('sidebar.copyright')}</p>
       </div>
     </div>
     </>

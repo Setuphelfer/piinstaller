@@ -23,11 +23,21 @@
 }
 
 .rootDark {
-  border-color: rgba(148, 163, 184, 0.35);
-  background: rgba(15, 23, 42, 0.88);
-  box-shadow:
-    0 2px 16px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --panda-success: #6cb591;
+  --panda-info: #6aaee3;
+  --panda-warning: #fbbf24;
+  --panda-danger: #f87171;
+  border-color: var(--app-line, rgba(148, 163, 184, 0.35));
+  background: var(--app-surface, #0f172a);
+  box-shadow: var(--app-shadow, none);
+}
+
+/* surface="dark" meint „auf App-Fläche": im hellen Thema wird die Fläche hell. */
+:global(html.light) .rootDark {
+  --panda-success: #2f6b51;
+  --panda-info: #295a84;
+  --panda-warning: #854d0e;
+  --panda-danger: #b91c1c;
 }
 
 @media (min-width: 768px) {
@@ -133,7 +143,7 @@
 }
 
 .rootDark .title {
-  color: #f8fafc;
+  color: var(--app-text, #f8fafc);
 }
 
 .subtitle {
@@ -143,7 +153,7 @@
 }
 
 .rootDark .subtitle {
-  color: #e2e8f0;
+  color: rgb(var(--sh-text-slate-200, 226 232 240));
 }
 
 .badge {
@@ -157,7 +167,7 @@
 }
 
 .rootDark .badge {
-  background: rgba(51, 65, 85, 0.6);
+  background: rgb(var(--sh-bg-slate-700, 51 65 85));
 }
 
 .helper {
@@ -167,5 +177,5 @@
 }
 
 .rootDark .helper {
-  color: #cbd5e1;
+  color: rgb(var(--sh-text-slate-300, 203 213 225));
 }

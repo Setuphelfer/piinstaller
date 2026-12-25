@@ -1,3 +1,5 @@
+const tokens = require('./theme-tokens.cjs')
+
 module.exports = {
   darkMode: 'class',
   content: [
@@ -6,12 +8,16 @@ module.exports = {
   ],
   theme: {
     extend: {
+      ...tokens.colors,
+      fontFamily: {
+        sans: ['"Inter Variable"', 'Inter', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
+      },
       colors: {
         primary: {
-          50: '#f0f9ff',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
+          50: '#f1f7fd',
+          500: '#3d8bd0',
+          600: '#2f79bf',
+          700: '#295a84',
         },
         success: '#10b981',
         warning: '#f59e0b',
@@ -23,5 +29,5 @@ module.exports = {
       }
     },
   },
-  plugins: [],
+  plugins: [tokens.plugin],
 }

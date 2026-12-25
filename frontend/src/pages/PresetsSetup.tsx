@@ -33,7 +33,6 @@ const PresetsSetup: React.FC = () => {
       name: 'NAS Server',
       icon: Server,
       description: 'Netzwerk-Speicher für Dateien, Backups und Media',
-      color: 'from-blue-600 to-blue-800',
       features: [
         'Samba (Windows-kompatibel)',
         'NFS (Linux/Unix)',
@@ -56,7 +55,6 @@ const PresetsSetup: React.FC = () => {
       name: 'Webserver',
       icon: Zap,
       description: 'Vollständiger Webserver mit CMS und SSL',
-      color: 'from-green-600 to-green-800',
       features: [
         'Nginx Webserver',
         'PHP Support',
@@ -79,7 +77,6 @@ const PresetsSetup: React.FC = () => {
       name: 'Home Automation',
       icon: Home,
       description: 'Smart Home Server für Hausautomatisierung',
-      color: 'from-purple-600 to-purple-800',
       features: [
         'Home Assistant',
         'OpenHAB',
@@ -100,7 +97,6 @@ const PresetsSetup: React.FC = () => {
       name: 'Musikbox',
       icon: Music,
       description: 'Media Server für Musik, Podcasts und Streaming',
-      color: 'from-pink-600 to-pink-800',
       features: [
         'Mopidy Music Server',
         'Plex Media Server',
@@ -121,7 +117,6 @@ const PresetsSetup: React.FC = () => {
       name: 'Lerncomputer',
       icon: BookOpen,
       description: 'Lernumgebung für Kinder ab 14 Jahren',
-      color: 'from-orange-600 to-orange-800',
       features: [
         'Scratch Programmierung',
         'Python Lernumgebung',
@@ -296,16 +291,13 @@ const PresetsSetup: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
-              className={`card bg-gradient-to-br ${preset.color} cursor-pointer group relative overflow-hidden`}
+              className="card cursor-pointer relative overflow-hidden"
               onClick={() => setSelectedPreset(selectedPreset === preset.id ? null : preset.id)}
             >
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
               <div className="relative z-10">
                 <div className="flex items-start justify-between mb-4">
-                  <div className={`p-3 rounded-lg bg-white/10 backdrop-blur-sm`}>
-                    <Icon className="text-white" size={32} />
+                  <div className="p-3 rounded-lg bg-sky-600/20">
+                    <Icon className="text-sky-500" size={28} />
                   </div>
                   {selectedPreset === preset.id && (
                     <motion.div
@@ -318,19 +310,19 @@ const PresetsSetup: React.FC = () => {
                   )}
                 </div>
 
-                <h3 className="text-2xl font-bold text-white mb-2">{preset.name}</h3>
-                <p className="text-white/80 text-sm mb-4">{preset.description}</p>
+                <h3 className="text-xl font-bold text-white mb-2">{preset.name}</h3>
+                <p className="text-slate-300 text-sm mb-4">{preset.description}</p>
 
                 {/* Features List */}
                 <div className="space-y-2 mb-4">
                   {preset.features.slice(0, 3).map((feature, i) => (
-                    <div key={i} className="flex items-center gap-2 text-white/70 text-sm">
-                      <div className="w-1.5 h-1.5 bg-white/50 rounded-full" />
+                    <div key={i} className="flex items-center gap-2 text-slate-300 text-sm">
+                      <div className="w-1.5 h-1.5 bg-sky-500 rounded-full" />
                       {feature}
                     </div>
                   ))}
                   {preset.features.length > 3 && (
-                    <div className="text-white/60 text-xs">
+                    <div className="text-slate-400 text-xs">
                       + {preset.features.length - 3} weitere Features
                     </div>
                   )}
@@ -345,7 +337,7 @@ const PresetsSetup: React.FC = () => {
                     applyPreset(preset)
                   }}
                   disabled={loading}
-                  className="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-2 px-4 rounded-lg transition-all flex items-center justify-center gap-2 backdrop-blur-sm"
+                  className="w-full bg-slate-700 hover:bg-slate-600 text-slate-100 font-semibold py-2 px-4 rounded-lg transition-all flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>⏳ Installiere...</>
@@ -364,13 +356,13 @@ const PresetsSetup: React.FC = () => {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="mt-4 pt-4 border-t border-white/20"
+                  className="mt-4 pt-4 border-t border-slate-700"
                 >
                   <h4 className="text-white font-semibold mb-2">Alle Features:</h4>
                   <div className="space-y-1">
                     {preset.features.map((feature, i) => (
-                      <div key={i} className="flex items-center gap-2 text-white/80 text-sm">
-                        <CheckCircle size={14} className="text-green-300" />
+                      <div key={i} className="flex items-center gap-2 text-slate-300 text-sm">
+                        <CheckCircle size={14} className="text-green-400" />
                         {feature}
                       </div>
                     ))}

@@ -23,34 +23,24 @@
   }
 }
 
-/* Glass Morphism Effect */
-.glass {
-  background: rgba(30, 41, 59, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(14, 165, 233, 0.1);
-}
-
-.glass:hover {
-  border-color: rgba(14, 165, 233, 0.3);
-  background: rgba(30, 41, 59, 0.9);
-}
-
-/* Card Styling - Glasmorphism */
+/* Karten: ruhige Fläche, klare Kante. Kein Blur (auf dem Raspberry Pi teuer). */
+.glass,
 .card {
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 0.75rem;
-  padding: 1.5rem;
-  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.37);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  box-shadow: var(--app-shadow);
 }
 
-.card:hover {
-  border-color: rgba(14, 165, 233, 0.3);
-  background: rgba(30, 41, 59, 0.8);
-  box-shadow: 0 12px 40px 0 rgba(14, 165, 233, 0.15);
+.card {
+  border-radius: var(--app-radius);
+  padding: 1.5rem;
+}
+
+/* Gefüllte Knöpfe: Schrift immer weiß (Tokens siehe theme-tokens.cjs) */
+.btn-primary,
+.btn-danger,
+.btn-success {
+  --sh-on-surface: 255 255 255;
 }
 
 /* Button Styles */
@@ -64,7 +54,7 @@
 }
 
 .btn-secondary {
-  @apply bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 rounded-lg;
+  @apply bg-slate-700 hover:bg-slate-600 text-slate-100 font-semibold py-2 px-4 rounded-lg;
 }
 
 .btn-danger {
@@ -153,74 +143,31 @@
   }
 }
 
-/* Tauri-Leichtgewichtsmodus: CPU-sparend (backdrop-blur und Animationen deaktiviert) */
-[data-tauri="true"] .card,
-[data-tauri="true"] .glass,
+/* Tauri-Leichtgewichtsmodus: CPU-sparend (Blur und Animationen deaktiviert) */
 [data-tauri="true"] [class*="backdrop-blur"] {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-[data-tauri="true"] .card {
-  background: rgba(30, 41, 59, 0.92);
-}
-
-[data-tauri="true"] .gradient-animate {
-  animation: none;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-}
-
+[data-tauri="true"] .gradient-animate,
 [data-tauri="true"] .status-icon.active {
   animation: none;
 }
 
-/* Button Hover Effects */
-.btn-primary {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.btn-primary:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-/* Select & Option Styles - Bessere Lesbarkeit */
+/* Auswahlfelder: eigene Fläche und Pfeil, da appearance: none den Systempfeil entfernt */
 select {
-  background-color: rgb(30, 41, 59) !important; /* slate-800 */
-  color: rgb(255, 255, 255) !important;
+  background-color: var(--app-surface) !important;
+  color: var(--app-text) !important;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237a8ca0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  padding-right: 2rem !important;
 }
 
 select option {
-  background-color: rgb(30, 41, 59) !important; /* slate-800 */
-  color: rgb(255, 255, 255) !important;
-  padding: 0.5rem;
-}
-
-/* Für bessere Lesbarkeit im Dropdown */
-select:focus option:checked {
-  background-color: rgb(14, 165, 233) !important; /* sky-500 */
-  color: rgb(255, 255, 255) !important;
-}
-
-/* Fallback für Browser, die Option-Styling nicht unterstützen */
-select option {
-  background: rgb(30, 41, 59) !important;
-  color: rgb(255, 255, 255) !important;
+  background-color: var(--app-surface);
+  color: var(--app-text);
 }

@@ -7,6 +7,23 @@ Details und Versionsschema: [docs/developer/VERSIONING.md](./docs/developer/VERS
 
 ## [Unreleased]
 
+## [1.9.19.6] — 2026-12-25
+
+### Changed
+
+- **App-Design an setuphelfer.de angeglichen:** Farb-Tokens (`frontend/theme-tokens.cjs`), Schrift Inter lokal, neuer Seitenkopf, kompaktere Seitenleiste, ruhige Preset-Karten. Doku: `docs/design/APP_DESIGN_TOKENS_DE.md`.
+
+### Fixed
+
+- Helles Thema: dunkle Karten mit schlecht lesbarer Schrift auf fast allen Seiten.
+- Dunkles Thema: schwarze Navigations-Icons auf dunklem Grund.
+- Schmale Bildschirme: erzwungene Mindestbreite von 800 px entfernt; das Mobilmenü ist dadurch nutzbar.
+- Seitenleiste: überlaufende Modus-Tabs, fehlendes Icon beim Control Center, gestapelte Trennlinien.
+
+---
+
+## [Unreleased – Rescue/Telemetrie]
+
 ### Added
 
 - **PI-RS-MSI-GUI-002:** Payload **1.10.0.15** — GUI unter MSI-Compat/nomodeset gesperrt; kein openvt/chvt/startx; TUI primär; Operator-Meldung; Repack + Content-Check; kein USB-Write.

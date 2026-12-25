@@ -40,10 +40,10 @@ const STATUS_COLOR_MAP: Record<PandaStatus, string> = {
 };
 
 const STATUS_COLOR_MAP_DARK: Record<PandaStatus, string> = {
-  success: "#4ade80",
-  info: "#60a5fa",
-  warning: "#fbbf24",
-  danger: "#f87171",
+  success: "var(--panda-success)",
+  info: "var(--panda-info)",
+  warning: "var(--panda-warning)",
+  danger: "var(--panda-danger)",
 };
 
 export const PandaCompanion: React.FC<PandaCompanionProps> = ({

@@ -371,3 +371,12 @@
 - `target_mounted_active` für beliebige Pfade auf dem Root-Dateisystem ist absichtlich nicht pauschal aktiv (False Positives auf `/tmp`-Testzielen); Schutz primär über Allowlist + `target_device` + `is_running_system_disk`.
 - Boot-Kontext-Erkennung bleibt heuristisch (`unknown` → keine Auto-Reparatur).
 
+
+## App-Design 1.9.19.6 (2026-12-25)
+
+- **Ziel:** Oberfläche an setuphelfer.de angleichen, helles Thema lesbar machen.
+- **Umgesetzt:** Farb-Tokens, Seitenkopf, Seitenleiste, Presets, Control-Center-Navigation (siehe `docs/design/APP_DESIGN_TOKENS_DE.md`).
+- **Real getestet:** 25 Seiten in Chromium, hell/dunkel, 7 Seiten in 390 px Breite, Demo-Daten; Vitest, Produktions-Build.
+- **Nicht getestet:** Tauri-App, DSI-Display, echte Raspberry-Pi-Hardware, schreibende Aktionen.
+- **Offen:** Panda-Bilder mit weißem Hintergrund im dunklen Thema; Doku-Screenshots zeigen noch das alte Design.
+- **Bewertung:** freigabefähig mit Restrisiken.

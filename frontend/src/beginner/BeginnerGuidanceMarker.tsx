@@ -17,6 +17,8 @@ export interface BeginnerGuidanceMarkerProps {
   availability?: AvailabilityState
   className?: string
   compact?: boolean
+  /** Nur Symbol (Sidebar); der Text bleibt für Screenreader und als Tooltip erhalten. */
+  iconOnly?: boolean
 }
 
 /**
@@ -27,6 +29,7 @@ const BeginnerGuidanceMarker: React.FC<BeginnerGuidanceMarkerProps> = ({
   availability,
   className = '',
   compact = false,
+  iconOnly = false,
 }) => {
   const kind = kindProp ?? (availability ? kindFromAvailability(availability) : null)
   if (!kind) return null
@@ -35,6 +38,8 @@ const BeginnerGuidanceMarker: React.FC<BeginnerGuidanceMarkerProps> = ({
     'inline-flex items-center gap-1 rounded-md font-semibold border whitespace-nowrap ' +
     (compact ? 'px-1.5 py-0.5 text-[9px]' : 'px-2 py-0.5 text-[10px]')
 
+  const label = (text: string) => (iconOnly ? <span className="sr-only">{text}</span> : text)
+
   if (kind === 'locked') {
     return (
       <span
@@ -42,7 +47,7 @@ const BeginnerGuidanceMarker: React.FC<BeginnerGuidanceMarkerProps> = ({
         title="Im Einsteiger-Modus gesperrt – in den Einstellungen das Erfahrungslevel anheben."
       >
         <Lock className={compact ? 'w-2.5 h-2.5' : 'w-3 h-3 shrink-0'} aria-hidden />
-        Gesperrt
+        {label('Gesperrt')}
       </span>
     )
   }
@@ -53,7 +58,7 @@ const BeginnerGuidanceMarker: React.FC<BeginnerGuidanceMarkerProps> = ({
         title="Kommt später oder nach dem Basisschritten."
       >
         <Clock className={compact ? 'w-2.5 h-2.5' : 'w-3 h-3 shrink-0'} aria-hidden />
-        Später
+        {label('Später')}
       </span>
     )
   }
@@ -63,7 +68,7 @@ const BeginnerGuidanceMarker: React.FC<BeginnerGuidanceMarkerProps> = ({
       title="Für Fortgeschrittene – optional für den Einstieg."
     >
       <FlaskConical className={compact ? 'w-2.5 h-2.5' : 'w-3 h-3 shrink-0'} aria-hidden />
-      Fortgeschritten
+      {label('Fortgeschritten')}
     </span>
   )
 }

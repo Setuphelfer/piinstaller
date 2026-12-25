@@ -95,6 +95,19 @@ export function AppIcon({ name, category, size = 24, className = '', alt = '', s
 
   if (!src) return null
 
+  // Navigations-Icons sind einfarbig: als Maske übernehmen sie die Textfarbe (hell, dunkel, aktiv).
+  if (category === 'navigation') {
+    const mask = `url("${src}") center / contain no-repeat`
+    return (
+      <span
+        role="img"
+        aria-label={alt || name}
+        className={`inline-block shrink-0 ${className}`}
+        style={{ width: size, height: size, backgroundColor: 'currentColor', mask, WebkitMask: mask }}
+      />
+    )
+  }
+
   const filterStyle = statusColor && STATUS_FILTERS[statusColor] ? { filter: STATUS_FILTERS[statusColor] } : undefined
 
   return (
