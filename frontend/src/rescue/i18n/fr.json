@@ -1,138 +1,463 @@
 {
-  "backup": {
-    "guideNote": "Leave encryption off for the first test. Mount failed? Replug the drive and try again.",
-    "guideStep1": "Connect an Externe drive via USB (Nont the Clé de secours).",
-    "guideStep2": "Under “Target drive”, pick the Externe disk — Nont /dev/sda (stick).",
-    "guideStep3": "Click “Mount ext4 …” if the Retourup Partition is Nont mounted yet.",
-    "guideStep4": "Pick a source: for tests use a small USB NTFS disk or NTFS Partition.",
-    "guideStep5": "Click “Create Retourup plan” — then “Start Retourup” when the plan is ready.",
-    "guideTitle": "Guide — Retourup step by step",
-    "mountHint": "The ext4 Partition on the target disk must be mounted — otherwise Non start button.",
-    "mountSuccess": "Partition mounted at",
-    "refreshDevices": "Actualiser Périphériques"
-  },
-  "backupPanel": {
-    "back": "Retour",
-    "backupDevice": "Retourup Périphérique",
-    "backupType": "Retourup type",
-    "boot": "Boot",
-    "bucketOptional": "Bucket / path (optional)",
-    "cause": "Cause",
-    "checking": "Checking…",
-    "cloudHint": "Cloud crougeentials are storouge locally on the stick only — Nont in GitHub/public repo.",
-    "cloudSaveFailed": "Cloud configuration could Nont be Enregistrerd locally",
-    "cloudSavedOk": "Cloud configuration Enregistrerd locally.",
-    "computer": "Computer",
-    "createPlan": "Create Retourup plan",
-    "discoveryFailed": "Périphérique discovery failed",
-    "encryptionRequest": "Request encryption (preflight, Non execute)",
-    "endpoint": "Endpoint / URL",
-    "hint": "Nonte",
-    "loadingDevices": "Chargement Périphériques…",
-    "modeAuto": "Detect automatically",
-    "modeLinuxTar": "Linux full root (tar)",
-    "modeRawImage": "Full image (Windows/NTFS)",
-    "mountpoint": "Mountpoint (ext4 Retourup Partition)",
-    "nextStepBlocked": "Suivant step: check Périphériques, pick target, then re-check plan. Execution locked (RS-P1).",
-    "passwordToken": "Password / token",
-    "planCheckFailed": "Retourup plan could Nont be checked (API unreachable).",
-    "planTitleBlocked": "Retourup plan could Nont be created",
-    "planTitleOk": "Retourup plan created",
-    "planTitleReview": "Retourup plan created with Avertissements",
-    "refreshDevices": "Actualiser Périphériques",
-    "rescueBootOnly": "Retourup execution only after boot from Clé de secours — on dev laptop plan/preflight only.",
-    "saveLocal": "Enregistrer locally",
-    "selectPlaceholder": "— select —",
-    "source": "Source",
-    "sourceHint": "Windows system (EFI + Windows + Recovery) is detected automatically as one source.",
-    "subtitle": "Windows/NTFS source → Externe target or cloud (local)",
-    "targetCloud": "Cloud (local, test)",
-    "targetDrive": "Target drive",
-    "targetHdd": "Externe HDD/USB",
-    "title": "Retourup — block image",
-    "user": "User",
-    "verifyRequired": "Verify requirouge",
-    "wifiBlocksPlan": "Cloud Retourup selected but Non Réseau connection. Choose Externe HDD or set up Wi-Fi.",
-    "wifiNotRequired": "Wi-Fi Nont found. For local Retourup to Externe HDD, Wi-Fi is Nont requirouge."
-  },
-  "boot": {
-    "cardSubtitle": "Préparation de l'environnement rescue",
-    "cardTitle": "Clé rescue Setuphelfer",
-    "pleaseWait": "Veuillez patienter, l'interface graphique se charge.",
-    "starting": "Setuphelfer Rescue démarre…",
-    "steps": {
-      "hardware": "Détection du matériel",
-      "network": "Réseau wird geprüft",
-      "services": "Démarrage des services",
-      "ui": "Préparation de l'interface"
+  "title": "Setuphelfer",
+  "subtitle": "Analyser d'abord. Sauvegarder ensuite. Agir en toute sécurité.",
+  "hint": "Rien n'est réparé ni installé sans votre confirmation explicite.",
+  "menuPrompt": "Que souhaitez-vous faire ?",
+  "nav": {
+    "backup": {
+      "title": "Sauvegarde et sécurité des données",
+      "subtitle": "Sauvegarde complète et sauvetage rapide de fichiers vers des cibles externes."
     },
-    "subtitle": "Assistant rescue",
-    "title": "Setuphelfer Rescue"
+    "analyze": {
+      "title": "Analyse",
+      "subtitle": "Analyse du système — ordinateur, état et recommandations."
+    },
+    "network": {
+      "title": "Réseau",
+      "subtitle": "Configurer le Wi-Fi et les connexions."
+    },
+    "partitions": {
+      "title": "Assistant de partitions",
+      "subtitle": "Comprendre les disques et planifier une disposition sûre."
+    },
+    "linuxInstall": {
+      "title": "Réinstallation",
+      "subtitle": "Planifier l'installation de Linux (aperçu)."
+    },
+    "linuxMigration": {
+      "title": "Passer cet ordinateur à Linux",
+      "subtitle": "Analyser Windows ou les systèmes existants, sauvegarder les données et planifier l'installation de Linux."
+    },
+    "dataRescue": {
+      "title": "Sauver des fichiers",
+      "subtitle": "Lire les dossiers Windows importants et créer un plan de sauvetage."
+    },
+    "settings": {
+      "title": "Paramètres",
+      "subtitle": "Langue, affichage et options de secours."
+    },
+    "system": {
+      "title": "Système",
+      "subtitle": "État, journaux et vue d'ensemble des diagnostics."
+    }
   },
   "branding": {
-    "copyright": "© Setuphelfer — Clé rescue"
+    "copyright": "© Setuphelfer — Clé de secours"
   },
   "common": {
     "back": "Retour au menu"
   },
-  "evidence": {
-    "active": "active",
-    "aiExport": "AI export",
-    "available": "available",
-    "blackScreenWarning": "Black screen Avertissement",
-    "bootDiagnostics": "Boot diagNonstics",
-    "bootStatusVisible": "Boot status visible",
-    "detectedDrives": "Detected drives",
-    "expertMode": "Expert mode (raw)",
-    "exportCreated": "Export created",
-    "exportFailed": "Export failed",
-    "exportForAi": "Export evidence for AI",
-    "firstScreenshot": "First screenshot",
-    "inactive": "inactive",
-    "lastPhase": "Last phase",
-    "loadFailed": "Could Nont load status.",
-    "mountRo": "lecture seule",
-    "mountRw": "read/write OK",
-    "msiCollect": "Collect MSI test evidence",
-    "msiCollecting": "Collecting MSI evidence…",
-    "msiFailed": "MSI evidence collection failed",
-    "msiNoBackup": "(Non Retourup)",
-    "no": "Non",
-    "noDevices": "Non Périphériques.",
-    "noOpenIssues": "Non open issues.",
-    "notMounted": "Nont mounted",
-    "recentOperatorSteps": "Recent operator steps",
-    "setupLogsPersistent": "Persistent on SETUP_LOGS",
-    "setupLogsRamFallback": "RAM fallRetour only — SETUP_LOGS Nont writable",
-    "setupLogsTitle": "SETUP_LOGS / evidence",
-    "systemHealth": "System health",
-    "title": "DiagNonstics & evidence",
-    "unknown": "Inconnu",
-    "unknownRole": "Inconnu",
-    "yes": "Oui"
+  "section": {
+    "analyze": {
+      "intro": "Aperçu de l'ordinateur, des services et du stockage — sans table de partitions complète.",
+      "loading": "Chargement de l'analyse du système…",
+      "computerTitle": "Ordinateur",
+      "statusTitle": "État du système",
+      "storageTitle": "Résumé du stockage",
+      "recommendTitle": "Recommandation",
+      "diskCount": "Nombre de disques",
+      "windowsFound": "Windows détecté",
+      "externalTargets": "Cibles externes",
+      "smartWarnings": "Alertes SMART",
+      "recWindowsFound": "Données Windows détectées — sauvegardez avant toute modification.",
+      "recBackupFirst": "Sauvegardez les données avant toute modification.",
+      "recTargetOk": "Cible de sauvegarde externe présente.",
+      "recTargetMissing": "Aucune cible de sauvegarde externe — connectez un disque USB."
+    },
+    "backup": {
+      "breadcrumb": "Sauvegarde et sécurité des données",
+      "quickRescueTitle": "Sauvetage rapide de fichiers",
+      "quickRescueHint": "Lire les dossiers Windows importants et les copier vers une cible externe — sans modifier les partitions.",
+      "quickRescueButton": "Sauver les fichiers Windows importants"
+    },
+    "partitions": {
+      "intro": "Les partitions et disques apparaîtront ici dès que la détection des disques sera active.",
+      "introLoaded": "Disques et partitions détectés (lecture seule). Actions d'écriture uniquement via la sauvegarde, avec confirmation.",
+      "searching": "Recherche des disques…",
+      "hint": "Les disques source et cible sont vérifiés séparément dans la zone de sauvegarde.",
+      "error": "Impossible de lire les périphériques de stockage.",
+      "empty": "Aucun périphérique de stockage détecté.",
+      "blocked": "Bloqué",
+      "colPath": "Périphérique",
+      "colType": "Type",
+      "colFs": "Système de fichiers",
+      "colSize": "Taille",
+      "colMount": "Point de montage",
+      "colRole": "Rôle",
+      "scanOk": "Gestionnaire de partitions : {count} disque(s) détecté(s).",
+      "helperIntro": "Comprendre les disques et planifier une disposition sûre — rien n'est modifié ici.",
+      "beginnerNote": "Rien n'est modifié ici. Setuphelfer se contente d'expliquer la disposition actuelle.",
+      "overviewTitle": "Aperçu",
+      "internalDisks": "Disques internes",
+      "externalDisks": "Disques externes",
+      "windowsParts": "Partitions Windows",
+      "rescueStick": "Clé de secours",
+      "goalTitle": "Que souhaitez-vous faire ?",
+      "goals": {
+        "dualboot": "Conserver Windows et ajouter Linux",
+        "replace_windows": "Remplacer Windows",
+        "data_disk": "Utiliser le disque pour les données",
+        "external_backup": "Utiliser un disque externe comme cible de sauvegarde",
+        "view_only": "Consultation seule"
+      },
+      "recSystemDisk": "Système Linux (disque le plus rapide)",
+      "recDataDisk": "Données/sauvegarde (plus grand disque dur)",
+      "recSwap": "Swap uniquement s'il est activé — alors sur le disque interne le plus rapide. USB uniquement pour la sauvegarde ou les tests.",
+      "writeBlocked": "Les actions d'écriture sont bloquées (write_allowed=false).",
+      "roles": {
+        "rescue_usb_stick": "Clé de secours",
+        "backup_target": "Cible de sauvegarde",
+        "external_backup_hdd": "Sauvegarde externe",
+        "windows_system_disk": "Système Windows",
+        "linux_system_disk": "Système Linux",
+        "external_test": "Externe/test",
+        "unknown": "Inconnu",
+        "windows_data": "Données Windows"
+      }
+    },
+    "linuxInstall": {
+      "intro": "La réinstallation s'affiche en simple aperçu de plan sur la clé de secours — aucun formatage ni installation automatique sans accord explicite.",
+      "planTitle": "Déroulement prévu (Debian/Linux)",
+      "stepAnalyze": "Analyser le système et les partitions",
+      "stepBackup": "Créer une sauvegarde sur une cible externe",
+      "stepPartition": "Préparer le partitionnement (transmission)",
+      "stepInstall": "Lancer l'installation (Pro/Private — non exécutable ici)",
+      "statusReady": "Exécution autorisée (Pro/Private).",
+      "statusBlocked": "Exécution bloquée — plan seul dans le secours public. Sauvegarde et analyse d'abord.",
+      "rescueHint": "Depuis la clé de secours : sauvegardez et vérifiez d'abord, puis partitionnez via le bureau Setuphelfer.",
+      "wipeHint": "Pour effacer les données et installer Linux : créez un plan sous « Passer cet ordinateur à Linux », sauvez les fichiers et vérifiez d'abord la sauvegarde. La clé ne formate jamais les disques automatiquement."
+    },
+    "dataRescue": {
+      "intro": "Sauvez les fichiers importants de Windows avant que les partitions ne changent ou que Linux ne soit installé. Rien n'est supprimé, formaté ni écrasé.",
+      "planOnlyBanner": "Lecture et planification uniquement — le lancement de la copie sera activé à l'étape suivante (RS-P3V.1).",
+      "loading": "Recherche des profils utilisateur Windows (lecture seule)…",
+      "error": "Impossible de lire les profils.",
+      "estimateError": "Échec de l'estimation de la taille.",
+      "planError": "Impossible de créer le plan de sauvetage.",
+      "targetRequired": "Veuillez choisir une cible.",
+      "stepUser": "1. Choisir l'utilisateur Windows",
+      "stepFolders": "2. Sélectionner les dossiers",
+      "stepTarget": "3. Choisir la cible",
+      "noProfiles": "Aucun profil utilisateur Windows trouvé",
+      "noWindowsHint": "La partition Windows doit être montée en lecture seule. La clé de secours essaie de le faire automatiquement. En cas d'échec : désactivez le démarrage rapide de Windows et redémarrez.",
+      "noNtfs": "Aucune partition NTFS détectée (lecteur Windows introuvable).",
+      "ntfsFound": "Partitions NTFS détectées",
+      "usersPathMissing": "Windows trouvé, mais le dossier Users est manquant ou endommagé — le système est peut-être gravement corrompu.",
+      "diagnostics": {
+        "profiles_found": "Des profils utilisateur Windows ont été trouvés.",
+        "mount_failed": "Impossible de monter Windows en lecture seule. Désactivez le démarrage rapide dans Windows et redémarrez.",
+        "no_ntfs": "Aucune partition NTFS Windows trouvée. Vérifiez que Windows est installé ou que le disque n'est pas chiffré.",
+        "users_empty_or_damaged": "Le dossier Users est vide ou illisible — les profils sont peut-être endommagés ou supprimés.",
+        "windows_without_users": "Système Windows trouvé mais aucun profil utilisateur — réinstallation ou corruption possible.",
+        "ntfs_not_mounted": "NTFS présent mais non monté — un montage automatique est tenté.",
+        "unknown": "Aucun profil utilisateur Windows trouvé. Vérifiez toutes les partitions NTFS."
+      },
+      "mountFailed": "Impossible de monter Windows :",
+      "chooseTarget": "Choisir la cible…",
+      "selectedSize": "Taille estimée des données",
+      "nextTarget": "Continuer vers le choix de la cible",
+      "createPlan": "Créer le plan de sauvetage",
+      "planTitle": "4. Plan de sauvetage",
+      "planStatus": "État du plan",
+      "targetFree": "Espace libre sur la cible",
+      "executeDisabled": "Copie désactivée lorsque execute_allowed=false.",
+      "startCopy": "Lancer la copie",
+      "startCopyNow": "Sauver les fichiers maintenant",
+      "executeError": "Échec de la copie.",
+      "running": "Copie des fichiers…",
+      "resultTitle": "Résultat",
+      "resultStatus": "État",
+      "filesCopied": "Fichiers copiés",
+      "targetPath": "Chemin cible",
+      "verifyStatus": "Vérification",
+      "verifyOk": "Vérification réussie",
+      "verifyFail": "Vérification échouée",
+      "confirmIntro": "Veuillez confirmer la copie :",
+      "confirmSource": "Source",
+      "confirmTarget": "Cible",
+      "confirmSize": "Taille estimée",
+      "confirmFree": "Espace libre",
+      "confirmNoDelete": "Copie uniquement — rien n'est supprimé, formaté ni écrasé.",
+      "confirmStart": "Copier maintenant",
+      "confirmCancel": "Annuler",
+      "disabled": "désactivé",
+      "files": "fichiers",
+      "folders": {
+        "documents": "Documents",
+        "pictures": "Images",
+        "videos": "Vidéos",
+        "music": "Musique",
+        "downloads": "Téléchargements",
+        "desktop": "Bureau",
+        "onedrive": "OneDrive"
+      }
+    },
+    "linuxMigration": {
+      "intro": "Cet assistant vous guide pas à pas vers Linux. Rien n'est supprimé ni installé — uniquement des analyses, des recommandations et un plan d'installation.",
+      "planOnlyBanner": "Aucune modification n'est apportée aux périphériques de stockage. Cette fonction ne produit que des analyses et des suggestions d'installation.",
+      "loading": "Analyse du système (lecture seule)…",
+      "error": "Échec de l'analyse. Veuillez réessayer.",
+      "planError": "Impossible de créer le plan.",
+      "hardwareTitle": "Votre ordinateur",
+      "identityTitle": "Ordinateur détecté",
+      "identityConfirm": "C'est bien l'ordinateur que je veux passer à Linux.",
+      "mainboard": "Carte mère",
+      "manufacturer": "Fabricant",
+      "model": "Modèle",
+      "cpu": "Processeur",
+      "ram": "Mémoire",
+      "bootMode": "Mode de démarrage (UEFI/BIOS)",
+      "secureBoot": "Secure Boot",
+      "msiDetected": "Matériel de test MSI détecté",
+      "nextDisks": "Continuer vers les disques",
+      "nextProfile": "Continuer vers le profil d'utilisation",
+      "profileTitle": "À quoi servira Linux ?",
+      "profile": {
+        "office": "Internet et bureautique",
+        "standard_pc": "PC standard",
+        "gaming": "PC de jeu",
+        "developer": "PC de développement",
+        "home_server": "Serveur domestique",
+        "nas": "NAS",
+        "custom": "Disposition personnalisée"
+      },
+      "health": {
+        "excellent": "Excellent",
+        "good": "Bon",
+        "warning": "Attention",
+        "critical": "Critique"
+      },
+      "disksTitle": "Évaluation des disques",
+      "suitableFor": "Convient pour :",
+      "nextVariants": "Continuer vers les options de migration",
+      "variantsTitle": "Comment souhaitez-vous passer à Linux ?",
+      "riskRecommended": "Recommandé",
+      "riskCaution": "Attention",
+      "riskDataLoss": "Perte de données possible",
+      "nextDistro": "Continuer vers les suggestions Linux",
+      "nextPartitions": "Continuer vers l'aperçu des partitions",
+      "partitionsTitle": "Suggestion de partitionnement",
+      "partitionsPreviewOnly": "Aperçu uniquement — rien n'est partitionné ni formaté.",
+      "dualDiskIntro": "Plusieurs disques internes détectés — recommandation selon les bonnes pratiques Linux :",
+      "dualDiskSystem": "Disque système rapide (démarrage)",
+      "dualDiskData": "Second disque pour les données",
+      "dualDiskSingle": "Un seul disque interne détecté — système et données y sont prévus.",
+      "nextReadiness": "Continuer vers l'évaluation de sécurité",
+      "readinessTitle": "Évaluation de sécurité",
+      "readinessOverall": "Évaluation globale",
+      "risksTitle": "Risques",
+      "exportJson": "Exporter le plan en JSON",
+      "exportMarkdown": "Exporter le plan en Markdown",
+      "distrosTitle": "Recommandations Linux",
+      "group": {
+        "beginner": "Débutant",
+        "advanced": "Avancé",
+        "server": "Serveur"
+      },
+      "recommended": "Recommandé",
+      "nextBackup": "Continuer",
+      "warningTitle": "AVERTISSEMENT",
+      "warningBody": "La migration choisie peut effacer toutes les données de cet ordinateur.",
+      "warningBackup": "Créer une sauvegarde complète",
+      "warningVerify": "Vérifier la sauvegarde",
+      "warningRestoreTest": "Effectuer un test de restauration",
+      "warningContinue": "Vous pouvez continuer — la sauvegarde est fortement recommandée mais pas obligatoire.",
+      "nextConfirm": "Continuer vers la confirmation",
+      "confirmTitle": "Confirmation",
+      "confirmDataLoss": "Je comprends que des données peuvent être perdues.",
+      "confirmPhrasePrompt": "Saisissez exactement pour confirmer :",
+      "confirmSafe": "Cette option ne devrait pas effacer les données existantes. Vous pouvez créer le plan d'installation.",
+      "generatePlan": "Créer le plan d'installation",
+      "planGenerating": "Création du plan…",
+      "planTitle": "Plan d'installation",
+      "planSource": "Source",
+      "planTarget": "Cible",
+      "planSystemDisk": "Disque système",
+      "planPartitions": "Partitionnement prévu",
+      "planStatus": "État"
+    }
   },
-  "evidenceIntro": {
-    "summary": "Logs and evidence are storouge locally on the Clé de secours (best effort)."
+  "migration": {
+    "panda": {
+      "welcome": "Salut ! Je vous guide vers Linux — sans action cachée.",
+      "identity": "Veuillez vérifier qu'il s'agit bien de votre ordinateur.",
+      "profile": "Choisissez votre usage principal — la suggestion de partitionnement s'y adapte.",
+      "partitions": "Ce n'est qu'une suggestion. Le partitionnement sera planifié plus tard dans l'assistant de partitions.",
+      "readiness": "Vert = bien préparé, jaune = vérifier les remarques, rouge = résoudre les points critiques.",
+      "analysisDone": "Analyse terminée. Voici ce que contient votre ordinateur.",
+      "disks": "Les SSD rapides conviennent à Linux et aux applications ; les grands disques aux photos et aux sauvegardes.",
+      "variants": "Vert = recommandé, jaune = attention, rouge = perte de données possible.",
+      "distros": "Pour les débutants, nous recommandons Linux Mint ou Ubuntu LTS.",
+      "backup": "Une sauvegarde protège vos fichiers — vous pouvez continuer sans, mais nous la conseillons fortement.",
+      "confirm": "Lisez attentivement. Un plan n'est créé qu'après confirmation — rien n'est encore écrit sur le disque.",
+      "planReady": "Ce n'est qu'un plan. Rien n'est encore installé ni effacé."
+    },
+    "variant": {
+      "dualBoot": {
+        "title": "Installer Linux à côté de Windows",
+        "pro1": "Windows reste disponible",
+        "pro2": "Risque plus faible",
+        "con1": "Moins d'espace libre",
+        "con2": "Disposition plus complexe"
+      },
+      "replace": {
+        "title": "Remplacer complètement Windows",
+        "pro1": "Performances Linux maximales",
+        "pro2": "Disposition simple",
+        "con1": "Toutes les données existantes seront effacées"
+      },
+      "newDisk": {
+        "title": "Utiliser un nouveau disque système Linux",
+        "pro1": "Sécurité maximale",
+        "pro2": "Windows inchangé",
+        "con1": "SSD supplémentaire requis"
+      }
+    },
+    "distros": {
+      "linuxMint": {
+        "desc": "Très adapté aux débutants, bureau proche de Windows.",
+        "hardware": "Convient aux PC et portables courants avec 4 Go de RAM ou plus.",
+        "pro1": "Facile à utiliser",
+        "pro2": "Grande communauté",
+        "con1": "Logiciels pas toujours les plus récents"
+      },
+      "ubuntu": {
+        "desc": "Linux populaire avec support LTS et beaucoup d'aide en ligne.",
+        "hardware": "Fonctionne sur la plupart des PC et portables.",
+        "pro1": "Abondante documentation",
+        "pro2": "Mises à jour LTS",
+        "con1": "Les paquets Snap ne plaisent pas à tout le monde"
+      },
+      "debian": {
+        "desc": "Très stable — idéal pour les utilisateurs expérimentés.",
+        "hardware": "Efficace, fonctionne aussi sur du matériel plus ancien.",
+        "pro1": "Très stable",
+        "pro2": "Priorité aux logiciels libres",
+        "con1": "Les pilotes plus récents arrivent parfois plus tard"
+      },
+      "debianServer": {
+        "desc": "Debian sans bureau — pour serveurs et services.",
+        "hardware": "Utilisation minimale de la RAM.",
+        "pro1": "Stable pour un fonctionnement 24h/24 et 7j/7",
+        "con1": "Pas de bureau graphique par défaut"
+      },
+      "ubuntuServer": {
+        "desc": "Ubuntu Server LTS pour le cloud et les serveurs domestiques.",
+        "hardware": "Adapté aux serveurs x86 et aux VM.",
+        "pro1": "LTS et intégration cloud",
+        "con1": "Connaissances en ligne de commande requises"
+      }
+    }
   },
-  "footer": {
-    "debug": "Debug",
-    "help": "Aide",
+  "settings": {
     "language": "Langue",
+    "theme": "Thème",
+    "themeDark": "Sombre (Secours)",
+    "telemetry": "Télémétrie",
+    "telemetryOn": "Activée (opt-in)",
+    "telemetryOff": "Désactivée",
+    "telemetryEnable": "Activer la télémétrie",
+    "telemetryEnabling": "Activation…",
+    "telemetryEnableFailed": "Impossible d'activer la télémétrie.",
+    "telemetryTest": "Lancer le test de télémétrie",
+    "telemetryTestRunning": "Test en cours…",
+    "telemetryTestOk": "Envoi réussi ou santé joignable.",
+    "telemetryTestSpooled": "Mis en file d'attente localement sur la clé (serveur d'envoi injoignable).",
+    "telemetryTestPending": "Test terminé sans envoi réussi.",
+    "telemetryTestFailed": "Échec du test fonctionnel.",
+    "networkRequired": "Réseau requis",
+    "rescueMode": "Mode secours",
+    "rescueModeReact": "Interface graphique (React)",
+    "expertMode": "Mode expert (JSON brut)",
+    "expertHint": "Activez le mode expert pour afficher les données brutes techniques.",
+    "noSystemdDump": "Aucune erreur systemd sur l'écran standard.",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "menu": {
+    "system_analyze": {
+      "title": "Analyser le système",
+      "subtitle": "Vérifier le matériel, les disques et le système"
+    },
+    "backup_create": {
+      "title": "Créer une sauvegarde",
+      "subtitle": "Créer une sauvegarde complète du système"
+    },
+    "backup_verify": {
+      "title": "Vérifier la sauvegarde",
+      "subtitle": "Vérifier la sauvegarde et son intégrité"
+    },
+    "restore": {
+      "title": "Restaurer",
+      "subtitle": "Restaurer votre système à partir d'une sauvegarde"
+    },
+    "malware_scan": {
+      "title": "Rechercher des logiciels malveillants",
+      "subtitle": "Rechercher des logiciels malveillants et des rootkits"
+    },
+    "cloudserver_manage": {
+      "title": "Gérer le serveur cloud",
+      "subtitle": "Analyser et sécuriser votre serveur cloud"
+    },
+    "settings": {
+      "title": "Paramètres",
+      "subtitle": "Langue, réseau et autres options"
+    }
+  },
+  "status": {
+    "medium": "Moyen",
     "network": "Réseau",
-    "reboot": "Redémarrer",
-    "select": "Sélectionner",
-    "shutdown": "Éteindre"
+    "telemetry": "Télémétrie",
+    "optional": "facultatif",
+    "off": "désactivée",
+    "on": "activée"
   },
-  "guide": {
-    "step1": "Enregistrer important Windows folders under “Secours files”.",
-    "step2": "Create a full Retourup on an Externe drive.",
-    "step3": "Create an installation plan under “Switch this PC to Linux”.",
-    "step4": "Reinstall only after plan and Retourup — the stick never formats automatically.",
-    "summary": "1) Secours files  2) Retourup  3) Plan Linux. Nonthing changes without your confirmation.",
-    "title": "Quick guide"
+  "statusLabels": {
+    "ok": "Prêt",
+    "review_required": "Vérification requise",
+    "failed": "Échec",
+    "not_configured": "Non configuré",
+    "disabled": "Désactivé",
+    "skipped": "Ignoré"
   },
-  "hint": "Rien n'est réparé ou installé sans votre confirmation explicite.",
-  "lang": "Langue",
+  "network": {
+    "hardware": "Matériel Wi-Fi",
+    "hardwareUnknown": "Recherche de l'adaptateur sans fil…",
+    "available": "Réseaux disponibles",
+    "rescan": "Nouvelle recherche",
+    "scanning": "Recherche…",
+    "scanFailed": "Échec de la recherche Wi-Fi.",
+    "connect": "Se connecter",
+    "connecting": "Connexion…",
+    "connectFailed": "Échec de la connexion.",
+    "passwordFor": "Mot de passe pour",
+    "connected": "Connecté",
+    "disconnected": "Non connecté",
+    "ethernetConnected": "Connecté par câble Ethernet",
+    "ip": "Adresse IP",
+    "gateway": "Passerelle",
+    "internet": "Internet",
+    "telemetry": "Télémétrie",
+    "telemetryLocalOk": "Joignable localement (backend sur la clé)",
+    "telemetryLocalFail": "Santé de la télémétrie locale injoignable — vérifiez le backend.",
+    "yes": "Oui",
+    "no": "Non",
+    "noAutoConnect": "Aucune connexion sans votre confirmation explicite.",
+    "telemetryPeerTitle": "Connexion au serveur de télémétrie",
+    "telemetryPeerHint": "Cette machine est visible du serveur de santé Setuphelfer.",
+    "machineLabel": "Machine",
+    "lanLabel": "LAN (Ethernet)",
+    "wifiLabel": "Wi-Fi",
+    "dualLink": "LAN connecté, Wi-Fi également disponible",
+    "dualConnected": "LAN et Wi-Fi connectés",
+    "scanAllowed": "Recherche Wi-Fi autorisée",
+    "scanBlocked": "Recherche Wi-Fi bloquée",
+    "radioOff": "Radio Wi-Fi désactivée — activation pour la recherche"
+  },
+  "statusBar": {
+    "offline": "Hors ligne",
+    "rescue": "Secours"
+  },
   "language": {
     "de": "Deutsch",
     "en": "English",
@@ -140,475 +465,150 @@
     "nl": "Nederlands",
     "es": "Español"
   },
-  "menu": {
-    "backup_create": {
-      "subtitle": "Sauvegarde complète du système",
-      "title": "Créer une sauvegarde"
-    },
-    "backup_verify": {
-      "subtitle": "Vérifier l'intégrité",
-      "title": "Vérifier la sauvegarde"
-    },
-    "cloudserver_manage": {
-      "subtitle": "Analyser et sécuriser le serveur cloud",
-      "title": "Serveur cloud"
-    },
-    "malware_scan": {
-      "subtitle": "Rechercher malwares et rootkits",
-      "title": "Analyser les malwares"
-    },
-    "restore": {
-      "subtitle": "Restaurer depuis une sauvegarde",
-      "title": "Restaurer"
-    },
-    "settings": {
-      "subtitle": "Langue, réseau et options",
-      "title": "Paramètres"
-    },
-    "system_analyze": {
-      "subtitle": "Matériel, disques et système",
-      "title": "Analyser le système"
-    }
-  },
-  "menuPrompt": "Que souhaitez-vous faire ?",
-  "migration": {
-    "distros": {
-      "debian": {
-        "con1": "Newer drivers sometimes arrive later",
-        "desc": "Very stable — good for experienced users.",
-        "hardware": "Efficient, runs on older hardware too.",
-        "pro1": "Very stable",
-        "pro2": "Free software focus"
-      },
-      "debianServer": {
-        "con1": "Non graphical desktop by default",
-        "desc": "Debian without desktop — for servers and services.",
-        "hardware": "Minimal RAM use.",
-        "pro1": "Stable for 24/7 operation"
-      },
-      "linuxMint": {
-        "con1": "Nont always the newest software",
-        "desc": "Very beginner-friendly, Windows-like desktop.",
-        "hardware": "Good for typical PCs and laptops with 4 GB RAM or more.",
-        "pro1": "Easy to use",
-        "pro2": "Large community"
-      },
-      "ubuntu": {
-        "con1": "Snap packages Nont loved by everyone",
-        "desc": "Popular Linux with LTS support and lots of help online.",
-        "hardware": "Runs on most PCs and laptops.",
-        "pro1": "Lots of Documentation",
-        "pro2": "LTS updates"
-      },
-      "ubuntuServer": {
-        "con1": "Command-line skills needed",
-        "desc": "Ubuntu Server LTS for cloud and home servers.",
-        "hardware": "Good for x86 servers and VMs.",
-        "pro1": "LTS and cloud integration"
-      }
-    },
-    "panda": {
-      "analysisDone": "Analysis complete. Here is what is inside your computer.",
-      "backup": "A Retourup protects your files — you may continue without one, but we strongly advise it.",
-      "confirm": "Read carefully. A plan is created only after confirmation — Nonthing is written to disk yet.",
-      "disks": "Fast SSDs suit Linux and apps; large drives suit photos and Retourups.",
-      "distros": "For beginners we recommend Linux Mint or Ubuntu LTS.",
-      "identity": "Please verify this is really your computer.",
-      "partitions": "This is only a suggestion. Partitioning is planned later in the Partition helper.",
-      "planReady": "This is only a plan. Nonthing is installed or erased yet.",
-      "profile": "Choose your main use case — the Partition suggestion adapts to it.",
-      "readiness": "vert = well preparouge, jaune = review hints, rouge = resolve critical items.",
-      "variants": "vert = recommended, jaune = caution, rouge = data loss possible.",
-      "welcome": "Hi! I'll guide you to Linux — with Non hidden actions."
-    },
-    "variant": {
-      "dualBoot": {
-        "con1": "Less free space",
-        "con2": "More complex layout",
-        "pro1": "Windows stays available",
-        "pro2": "Lower risk",
-        "title": "Install Linux alongside Windows"
-      },
-      "newDisk": {
-        "con1": "Extra SSD requirouge",
-        "pro1": "Highest safety",
-        "pro2": "Windows unchanged",
-        "title": "Use a new Linux system drive"
-      },
-      "replace": {
-        "con1": "All existing data will be erased",
-        "pro1": "Maximum Linux performance",
-        "pro2": "Simple layout",
-        "title": "Replace Windows completely"
-      }
-    }
-  },
-  "nav": {
-    "analyze": {
-      "subtitle": "Analyse système — ordinateur, état et recommandations.",
-      "title": "Analyse"
-    },
-    "backup": {
-      "subtitle": "Sauvegarde complète et récupération rapide de fichiers.",
-      "title": "Sauvegarde & données"
-    },
-    "dataRescue": {
-      "subtitle": "Lire les dossiers Windows importants et créer un plan de récupération.",
-      "title": "Récupérer des fichiers"
-    },
-    "linuxInstall": {
-      "subtitle": "Planifier l'installation Linux (aperçu).",
-      "title": "Réinstallation"
-    },
-    "linuxMigration": {
-      "subtitle": "Analyser Windows, sauvegarder les données et planifier Linux.",
-      "title": "Passer ce PC à Linux"
-    },
-    "network": {
-      "subtitle": "Configurer le Wi-Fi et les connexions.",
-      "title": "Réseau"
-    },
-    "partitions": {
-      "subtitle": "Comprendre les disques et planifier une répartition sûre.",
-      "title": "Assistant partitions"
-    },
-    "settings": {
-      "subtitle": "Langue, affichage et options rescue.",
-      "title": "Paramètres"
-    },
-    "system": {
-      "subtitle": "État, journaux et diagnostics.",
-      "title": "Système"
-    }
-  },
-  "network": {
-    "available": "Réseaux disponibles",
-    "connect": "Connecter",
-    "connectFailed": "Connexion échouée.",
-    "connected": "Connecté",
-    "connecting": "Connexion…",
-    "disconnected": "Non connecté",
-    "dualConnected": "LAN et Wi-Fi connectés",
-    "dualLink": "LAN connecté, Wi-Fi également disponible",
-    "ethernetConnected": "Connecté par câble LAN",
-    "gateway": "Passerelle",
-    "hardware": "Matériel Wi-Fi",
-    "hardwareUnknown": "Recherche de l'adaptateur sans fil…",
-    "internet": "Internet",
-    "ip": "Adresse IP",
-    "lanLabel": "LAN (Ethernet)",
-    "machineLabel": "Poste",
-    "no": "Non",
-    "noAutoConnect": "Aucune connexion sans votre confirmation.",
-    "passwordFor": "Mot de passe pour",
-    "radioOff": "Radio Wi-Fi désactivée — activation pour le scan",
-    "rescan": "Scanner à nouveau",
-    "scanAllowed": "Scan Wi-Fi autorisé",
-    "scanBlocked": "Scan Wi-Fi bloqué",
-    "scanFailed": "Échec du scan Wi-Fi.",
-    "scanning": "Scan en cours…",
-    "telemetry": "Télémétrie",
-    "telemetryLocalFail": "Local telemetry health unreachable — check Retourend.",
-    "telemetryLocalOk": "Accessible localement (backend sur la clé)",
-    "telemetryPeerHint": "Ce poste est visible pour le serveur de santé Setuphelfer.",
-    "telemetryPeerTitle": "Connexion au serveur de télémétrie",
-    "wifiLabel": "Wi-Fi",
-    "yes": "Oui"
-  },
-  "operatorChecklist": {
-    "title": "Operator checklist (beta)"
-  },
-  "section": {
-    "analyze": {
-      "computerTitle": "Ordinateur",
-      "diskCount": "Nombre de disques",
-      "externalTargets": "Cibles externes",
-      "intro": "Vue d'ensemble ordinateur, services et stockage — sans tableau de partitions complet.",
-      "loading": "Chargement de l'analyse système…",
-      "recBackupFirst": "Sauvegardez vos données avant toute modification.",
-      "recTargetMissing": "Aucune cible externe — branchez un disque USB.",
-      "recTargetOk": "Cible de sauvegarde externe présente.",
-      "recWindowsFound": "Données Windows trouvées — sauvegardez avant toute modification.",
-      "recommendTitle": "Recommandation",
-      "smartWarnings": "Alertes SMART",
-      "statusTitle": "État du système",
-      "storageTitle": "Résumé des disques",
-      "windowsFound": "Windows détecté"
-    },
-    "backup": {
-      "breadcrumb": "Sauvegarde & données",
-      "quickRescueButton": "Récupérer les fichiers Windows importants",
-      "quickRescueHint": "Lire les dossiers Windows importants et copier vers un support externe.",
-      "quickRescueTitle": "Récupération rapide"
-    },
-    "dataRescue": {
-      "chooseTarget": "Choisir la cible…",
-      "confirmCancel": "Annuler",
-      "confirmFree": "Espace libre",
-      "confirmIntro": "Veuillez confirmer la copie :",
-      "confirmNoDelete": "Copie uniquement — rien n'est supprimé, formaté ou écrasé.",
-      "confirmSize": "Taille estimée",
-      "confirmSource": "Source",
-      "confirmStart": "Copier maintenant",
-      "confirmTarget": "Cible",
-      "createPlan": "Créer le plan de récupération",
-      "diagnostics": {
-        "mount_failed": "Could Nont mount Windows lecture seule. Disable Fast Startup in Windows and reboot.",
-        "no_ntfs": "Non Windows NTFS Partition found. Check if Windows is installed or the disk is encrypted.",
-        "ntfs_not_mounted": "NTFS present but Nont mounted — automatic mount is attempted.",
-        "profiles_found": "Windows user profiles were found.",
-        "unknown": "Non Windows user profile found. Check all NTFS Partitions.",
-        "users_empty_or_damaged": "Users folder is empty or unreadable — profiles may be damaged or removed.",
-        "windows_without_users": "Windows system found but Non user profiles — reinstall or corruption possible."
-      },
-      "disabled": "désactivé",
-      "error": "Impossible de lire les profils.",
-      "estimateError": "Estimation de taille échouée.",
-      "executeDisabled": "Copie désactivée lorsque execute_allowed=false.",
-      "executeError": "La copie a échoué.",
-      "files": "fichiers",
-      "filesCopied": "Fichiers copiés",
-      "folders": {
-        "desktop": "Bureau",
-        "documents": "Documents",
-        "downloads": "Téléchargements",
-        "music": "Musique",
-        "onedrive": "OneDrive",
-        "pictures": "Images",
-        "videos": "Vidéos"
-      },
-      "intro": "Récupérez vos fichiers Windows avant toute modification de partition ou installation Linux. Rien n'est supprimé, formaté ou écrasé.",
-      "loading": "Recherche des profils Windows (lecture seule)…",
-      "mountFailed": "Impossible de monter Windows :",
-      "nextTarget": "Continuer vers la cible",
-      "noNtfs": "Aucune partition NTFS détectée (disque Windows introuvable).",
-      "noProfiles": "Aucun profil Windows trouvé",
-      "noWindowsHint": "La partition Windows doit être montée en lecture seule. La clé rescue tente cela automatiquement. En cas d'échec : désactivez le démarrage rapide Windows et redémarrez.",
-      "ntfsFound": "NTFS Partitions detected",
-      "planError": "Impossible de créer le plan de récupération.",
-      "planOnlyBanner": "Lecture et copie ciblée vers un support externe — uniquement après confirmation.",
-      "planStatus": "Statut du plan",
-      "planTitle": "4. Plan de récupération",
-      "resultStatus": "Statut",
-      "resultTitle": "Résultat",
-      "running": "Copie des fichiers en cours…",
-      "selectedSize": "Volume estimé",
-      "startCopy": "Démarrer la copie",
-      "startCopyNow": "Récupérer les fichiers maintenant",
-      "stepFolders": "2. Sélectionner les dossiers",
-      "stepTarget": "3. Choisir la cible",
-      "stepUser": "1. Choisir l'utilisateur Windows",
-      "targetFree": "Espace libre sur la cible",
-      "targetPath": "Chemin cible",
-      "targetRequired": "Veuillez choisir une cible.",
-      "usersPathMissing": "Windows found but Users folder is missing or damaged — system may be severely corrupted.",
-      "verifyFail": "Vérification échouée",
-      "verifyOk": "Vérification réussie",
-      "verifyStatus": "Vérification"
-    },
-    "linuxInstall": {
-      "intro": "Réinstallation en mode plan uniquement sur la clé rescue.",
-      "planTitle": "Déroulement prévu (Debian/Linux)",
-      "rescueHint": "Depuis la clé rescue : sauvegarde et vérification d'abord.",
-      "statusBlocked": "Exécution bloquée — plan uniquement. Sauvegarde d'abord.",
-      "statusReady": "Exécution autorisée (Pro/Privé).",
-      "stepAnalyze": "Analyser le système et les partitions",
-      "stepBackup": "Créer une sauvegarde sur cible externe",
-      "stepInstall": "Démarrer l'installation (Pro/Privé — non exécutable ici)",
-      "stepPartition": "Préparer le partitionnement",
-      "wipeHint": "To wipe data and install Linux: create a plan under “Switch this PC to Linux”, Secours files and verify Retourup first. The stick never formats disks automatically."
-    },
-    "linuxMigration": {
-      "bootMode": "Boot mode (UEFI/BIOS)",
-      "confirmDataLoss": "I understand that data may be lost.",
-      "confirmPhrasePrompt": "Type exactly to confirm:",
-      "confirmSafe": "This option should Nont erase existing data. You can create the installation plan.",
-      "confirmTitle": "Confirmation",
-      "cpu": "Processor",
-      "disksTitle": "Drive evaluation",
-      "distrosTitle": "Linux recommendations",
-      "dualDiskData": "Second disk for data",
-      "dualDiskIntro": "Multiple Interne drives detected — recommendation per Linux best practice:",
-      "dualDiskSingle": "One Interne disk detected — system and data planned on it.",
-      "dualDiskSystem": "Fast system disk (boot)",
-      "error": "Analysis failed. Please try again.",
-      "exportJson": "Export plan as JSON",
-      "exportMarkdown": "Export plan as Markdown",
-      "generatePlan": "Create installation plan",
-      "group": {
-        "advanced": "Advanced",
-        "beginner": "Beginner",
-        "server": "Server"
-      },
-      "hardwareTitle": "Your computer",
-      "health": {
-        "critical": "Critical",
-        "excellent": "Excellent",
-        "good": "Good",
-        "warning": "Caution"
-      },
-      "identityConfirm": "This is the computer I want to switch to Linux.",
-      "identityTitle": "Detected computer",
-      "intro": "This assistant guides you step by step to Linux. Nonthing is Supprimerd or installed — only analysis, recommendations, and an installation plan.",
-      "loading": "Analyzing system (lecture seule)…",
-      "mainboard": "Motherboard",
-      "manufacturer": "Manufacturer",
-      "model": "Model",
-      "msiDetected": "MSI test hardware detected",
-      "nextBackup": "Continue",
-      "nextConfirm": "Continue to confirmation",
-      "nextDisks": "Continue to drives",
-      "nextDistro": "Continue to Linux suggestions",
-      "nextPartitions": "Continue to Partition preview",
-      "nextProfile": "Continue to usage profile",
-      "nextReadiness": "Continue to safety rating",
-      "nextVariants": "Continue to migration options",
-      "partitionsPreviewOnly": "Preview only — Nonthing is Partitioned or formatted.",
-      "partitionsTitle": "Partition suggestion",
-      "planError": "Could Nont create plan.",
-      "planGenerating": "Creating plan…",
-      "planOnlyBanner": "Non changes are made to storage Périphériques. This feature creates analysis and installation suggestions only.",
-      "planPartitions": "Planned Partitioning",
-      "planSource": "Source",
-      "planStatus": "Status",
-      "planSystemDisk": "System drive",
-      "planTarget": "Target",
-      "planTitle": "Installation plan",
-      "profile": {
-        "custom": "Custom layout",
-        "developer": "Developer PC",
-        "gaming": "Gaming PC",
-        "home_server": "Home server",
-        "nas": "NAS",
-        "office": "Internet & office",
-        "standard_pc": "Standard PC"
-      },
-      "profileTitle": "What will you use Linux for?",
-      "ram": "Memory",
-      "readinessOverall": "Overall rating",
-      "readinessTitle": "Safety rating",
-      "recommended": "Recommended",
-      "riskCaution": "Caution",
-      "riskDataLoss": "Data loss possible",
-      "riskRecommended": "Recommended",
-      "risksTitle": "Risks",
-      "secureBoot": "Secure Boot",
-      "suitableFor": "Suitable for:",
-      "variantsTitle": "How do you want to switch?",
-      "warningBackup": "Create a full Retourup",
-      "warningBody": "The selected migration may erase all data on this computer.",
-      "warningContinue": "You may continue — Retourup is strongly recommended but Nont mandatory.",
-      "warningRestoreTest": "Run a Restauration test",
-      "warningTitle": "Avertissement",
-      "warningVerify": "Verify Retourup"
-    },
-    "partitions": {
-      "beginnerNote": "Rien n'est modifié ici. Setuphelfer explique seulement la répartition actuelle.",
-      "blocked": "Bloqué",
-      "colFs": "Système de fichiers",
-      "colMount": "Point de montage",
-      "colPath": "Périphérique",
-      "colRole": "Rôle",
-      "colSize": "Taille",
-      "colType": "Type",
-      "empty": "Aucun disque détecté.",
-      "error": "Impossible de lire les disques.",
-      "externalDisks": "Disques externes",
-      "goalTitle": "Que souhaitez-vous faire ?",
-      "goals": {
-        "data_disk": "Utiliser le disque pour les données",
-        "dualboot": "Garder Windows et ajouter Linux",
-        "external_backup": "Disque externe comme cible de sauvegarde",
-        "replace_windows": "Remplacer Windows",
-        "view_only": "Afficher seulement"
-      },
-      "helperIntro": "Comprendre les disques et planifier une répartition sûre — rien n'est modifié ici.",
-      "hint": "Source et cible sont vérifiées séparément dans Sauvegarde.",
-      "internalDisks": "Disques internes",
-      "intro": "Les partitions apparaîtront ici une fois la détection active.",
-      "introLoaded": "Disques détectés (lecture seule).",
-      "overviewTitle": "Vue d'ensemble",
-      "recDataDisk": "Données/sauvegarde (plus grand HDD)",
-      "recSwap": "Swap seulement si activé — disque interne le plus rapide.",
-      "recSystemDisk": "Système Linux (disque le plus rapide)",
-      "rescueStick": "Clé rescue",
-      "roles": {
-        "backup_target": "Retourup target",
-        "external_backup_hdd": "Externe Retourup",
-        "external_test": "Externe/test",
-        "linux_system_disk": "Linux system",
-        "rescue_usb_stick": "Clé de secours",
-        "unknown": "Inconnu",
-        "windows_data": "Windows data",
-        "windows_system_disk": "Windows system"
-      },
-      "scanOk": "Partition manager: {count} drive(s) detected.",
-      "searching": "Recherche des disques…",
-      "windowsParts": "Partitions Windows",
-      "writeBlocked": "Écriture bloquée (write_allowed=false)."
-    }
-  },
-  "settings": {
-    "expertHint": "Activer le mode expert pour les données brutes.",
-    "expertMode": "Mode expert (JSON)",
-    "language": "Langue",
-    "networkRequired": "Réseau requis",
-    "no": "Non",
-    "noSystemdDump": "Pas d'erreurs systemd à l'écran standard.",
-    "rescueMode": "Mode rescue",
-    "rescueModeReact": "Interface graphique (React)",
-    "telemetry": "Télémétrie",
-    "telemetryEnable": "Activer la télémétrie",
-    "telemetryEnableFailed": "Impossible d'activer la télémétrie.",
-    "telemetryEnabling": "Activation…",
-    "telemetryOff": "Désactivée",
-    "telemetryOn": "Activée (opt-in)",
-    "telemetryTest": "Test télémétrie",
-    "telemetryTestFailed": "Test échoué.",
-    "telemetryTestOk": "Envoi réussi ou serveur joignable.",
-    "telemetryTestPending": "Test sans envoi réussi.",
-    "telemetryTestRunning": "Test en cours…",
-    "telemetryTestSpooled": "Mis en file locale (serveur injoignable).",
-    "theme": "Apparence",
-    "themeDark": "Sombre (Rescue)",
-    "yes": "Oui"
-  },
-  "status": {
-    "medium": "Médium",
-    "network": "Réseau",
-    "off": "désactivé",
-    "on": "on",
-    "optional": "optionnel",
-    "telemetry": "Télémétrie"
-  },
-  "statusBar": {
-    "offline": "Hors ligne",
-    "rescue": "Rescue"
-  },
-  "statusLabels": {
-    "disabled": "Désactivé",
-    "failed": "Échec",
-    "not_configured": "Non configuré",
-    "ok": "Prêt",
-    "review_required": "Revue requise",
-    "skipped": "Ignoré"
-  },
-  "subtitle": "D'abord analyser. Ensuite sauvegarder. Agir en toute sécurité.",
   "systemMenu": {
-    "cancel": "Annuler",
+    "title": "Système",
+    "shell": "Ouvrir le shell",
+    "terminal": "Ouvrir le terminal",
+    "logs": "Afficher les journaux",
+    "exportDiagnostic": "Exporter les diagnostics",
+    "tui": "Passer à l'interface texte",
     "confirmReboot": "Redémarrer maintenant ?",
     "confirmShutdown": "Éteindre maintenant ?",
-    "exportDiagnostic": "Exporter les diagnostics",
-    "exportFail": "Export diagnostic échoué.",
-    "exportOk": "Export diagnostic démarré.",
-    "logs": "Afficher les journaux",
-    "shell": "Ouvrir le shell",
-    "shutdownHint": "Extinction indisponible — bouton d'alimentation.",
-    "shutdownOk": "Extinction démarrée.",
-    "terminal": "Ouvrir le terminal",
-    "title": "Système",
-    "tui": "Passer en mode texte",
-    "tuiHint": "Mode texte : entrée GRUB ou F10."
+    "cancel": "Annuler",
+    "exportOk": "Export de diagnostic lancé (téléchargement + événement clé).",
+    "exportFail": "Échec de l’export de diagnostic.",
+    "shutdownOk": "Arrêt lancé.",
+    "tuiHint": "Interface texte : entrée GRUB « Mode texte » ou F10 → Redémarrer.",
+    "shutdownHint": "Arrêt impossible — utilisez le bouton d’alimentation de l’appareil."
   },
-  "title": "Setuphelfer"
+  "footer": {
+    "help": "Aide",
+    "language": "Langue",
+    "network": "Réseau",
+    "debug": "Débogage",
+    "reboot": "Redémarrer",
+    "shutdown": "Éteindre",
+    "select": "Sélectionner"
+  },
+  "lang": "Langue",
+  "backup": {
+    "guideTitle": "Guide — sauvegarde pas à pas",
+    "guideStep1": "Branchez un disque externe en USB (pas la clé de secours).",
+    "guideStep2": "Sous « Disque cible », choisissez le disque externe — pas /dev/sda (clé).",
+    "guideStep3": "Cliquez sur « Monter ext4 … » si la partition de sauvegarde n’est pas encore montée.",
+    "guideStep4": "Choisissez une source : pour les tests, utilisez un petit disque USB NTFS ou une partition NTFS.",
+    "guideStep5": "Cliquez sur « Créer un plan de sauvegarde », puis sur « Démarrer la sauvegarde » quand le plan est prêt.",
+    "guideNote": "Laissez le chiffrement désactivé pour le premier test. Échec du montage ? Rebranchez le disque et réessayez.",
+    "mountHint": "La partition ext4 du disque cible doit être montée — sinon, pas de bouton de démarrage.",
+    "mountSuccess": "Partition montée sur",
+    "refreshDevices": "Actualiser les périphériques"
+  },
+  "boot": {
+    "title": "Setuphelfer Rescue",
+    "subtitle": "Assistant de secours",
+    "cardTitle": "Clé de secours Setuphelfer",
+    "cardSubtitle": "Préparation de l’environnement de secours",
+    "starting": "Démarrage de la clé de secours…",
+    "pleaseWait": "Veuillez patienter — chargement de l’interface et des services.",
+    "steps": {
+      "hardware": "Détection du matériel",
+      "network": "Vérification du réseau",
+      "services": "Démarrage des services",
+      "ui": "Préparation de l’interface"
+    }
+  },
+  "guide": {
+    "title": "Guide rapide",
+    "summary": "1) Fichiers de secours  2) Sauvegarde  3) Plan Linux. Rien ne change sans votre confirmation.",
+    "step1": "Enregistrez les dossiers Windows importants sous « Fichiers de secours ».",
+    "step2": "Créez une sauvegarde complète sur un disque externe.",
+    "step3": "Créez un plan d’installation sous « Passer ce PC à Linux ».",
+    "step4": "Ne réinstallez qu’après le plan et la sauvegarde — la clé ne formate jamais automatiquement."
+  },
+  "backupPanel": {
+    "discoveryFailed": "Échec de la détection des périphériques",
+    "planCheckFailed": "Le plan de sauvegarde n’a pas pu être vérifié (API injoignable).",
+    "cloudSaveFailed": "La configuration cloud n’a pas pu être enregistrée localement",
+    "loadingDevices": "Chargement des périphériques…",
+    "back": "Retour",
+    "createPlan": "Créer un plan de sauvegarde",
+    "checking": "Vérification…",
+    "refreshDevices": "Actualiser les périphériques",
+    "nextStepBlocked": "Étape suivante : vérifier les périphériques, choisir la cible, puis revérifier le plan. Exécution verrouillée (RS-P1).",
+    "title": "Sauvegarde — image bloc",
+    "subtitle": "Source Windows/NTFS → cible externe ou cloud (local)",
+    "computer": "Ordinateur",
+    "boot": "Démarrage",
+    "backupType": "Type de sauvegarde",
+    "modeAuto": "Détecter automatiquement",
+    "modeRawImage": "Image complète (Windows/NTFS)",
+    "modeLinuxTar": "Racine Linux complète (tar)",
+    "encryptionRequest": "Demander le chiffrement (contrôle préalable, sans exécution)",
+    "verifyRequired": "Vérification requise",
+    "source": "Source",
+    "sourceHint": "Le système Windows (EFI + Windows + Recovery) est détecté automatiquement comme une seule source.",
+    "targetDrive": "Disque cible",
+    "targetHdd": "Disque dur/USB externe",
+    "targetCloud": "Cloud (local, test)",
+    "backupDevice": "Périphérique de sauvegarde",
+    "selectPlaceholder": "— sélectionner —",
+    "mountpoint": "Point de montage (partition de sauvegarde ext4)",
+    "cloudHint": "Les identifiants cloud sont stockés uniquement en local sur la clé — pas sur GitHub ni dans un dépôt public.",
+    "endpoint": "Point de terminaison / URL",
+    "user": "Utilisateur",
+    "passwordToken": "Mot de passe / jeton",
+    "bucketOptional": "Bucket / chemin (facultatif)",
+    "saveLocal": "Enregistrer localement",
+    "cloudSavedOk": "Configuration cloud enregistrée localement.",
+    "rescueBootOnly": "Exécution de la sauvegarde uniquement après démarrage depuis la clé de secours — sur un portable de développement, plan/contrôle préalable seulement.",
+    "planTitleBlocked": "Le plan de sauvegarde n’a pas pu être créé",
+    "planTitleReview": "Plan de sauvegarde créé avec avertissements",
+    "planTitleOk": "Plan de sauvegarde créé",
+    "cause": "Cause",
+    "hint": "Remarque",
+    "wifiNotRequired": "Wi-Fi introuvable. Pour une sauvegarde locale sur disque dur externe, le Wi-Fi n’est pas nécessaire.",
+    "wifiBlocksPlan": "Sauvegarde cloud sélectionnée, mais aucune connexion réseau. Choisissez un disque dur externe ou configurez le Wi-Fi."
+  },
+  "evidence": {
+    "title": "Diagnostic et preuves",
+    "loadFailed": "Impossible de charger l’état.",
+    "systemHealth": "État du système",
+    "noOpenIssues": "Aucun problème ouvert.",
+    "bootDiagnostics": "Diagnostic de démarrage",
+    "lastPhase": "Dernière phase",
+    "bootStatusVisible": "État du démarrage visible",
+    "blackScreenWarning": "Avertissement d’écran noir",
+    "firstScreenshot": "Première capture d’écran",
+    "aiExport": "Export IA",
+    "yes": "oui",
+    "no": "non",
+    "active": "actif",
+    "inactive": "inactif",
+    "available": "disponible",
+    "detectedDrives": "Disques détectés",
+    "noDevices": "Aucun périphérique.",
+    "unknownRole": "inconnu",
+    "setupLogsTitle": "SETUP_LOGS / preuves",
+    "setupLogsPersistent": "Persistant sur SETUP_LOGS",
+    "setupLogsRamFallback": "Repli en RAM uniquement — SETUP_LOGS non inscriptible",
+    "exportForAi": "Exporter les preuves pour l’IA",
+    "exportCreated": "Export créé",
+    "exportFailed": "Échec de l’export",
+    "msiCollecting": "Collecte des preuves MSI…",
+    "msiCollect": "Collecter les preuves de test MSI",
+    "msiFailed": "Échec de la collecte des preuves MSI",
+    "msiNoBackup": "(aucune sauvegarde)",
+    "recentOperatorSteps": "Dernières étapes de l’opérateur",
+    "expertMode": "Mode expert (brut)",
+    "mountRw": "lecture/écriture OK",
+    "mountRo": "lecture seule",
+    "notMounted": "non monté",
+    "unknown": "inconnu"
+  },
+  "evidenceIntro": {
+    "summary": "Les journaux et preuves sont stockés localement sur la clé de secours (au mieux)."
+  },
+  "operatorChecklist": {
+    "title": "Liste de contrôle de l’opérateur (bêta)"
+  }
 }

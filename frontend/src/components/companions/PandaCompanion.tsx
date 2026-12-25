@@ -5,6 +5,7 @@ import {
   getCompanionBaseDisplayUrl,
   getBundledCompanionVariantUrl,
 } from "./companionAssets";
+import { useTranslation } from "react-i18next";
 import { TrafficLight } from "./TrafficLight";
 import { PANDA_STATUS_TEXT } from "./pandaText";
 import type { PandaModuleType, PandaSize, PandaStatus } from "./pandaTypes";
@@ -76,7 +77,12 @@ export const PandaCompanion: React.FC<PandaCompanionProps> = ({
     Boolean(logoFallbackUrl) &&
     companionShouldUseLogoMainCrop();
 
-  const textBlock = PANDA_STATUS_TEXT[resolvedStatus] ?? PANDA_STATUS_TEXT.warning;
+  const { t } = useTranslation();
+  const textKey = PANDA_STATUS_TEXT[resolvedStatus] ? resolvedStatus : "warning";
+  const textBlock = {
+    label: t(`panda.status.${textKey}.label`, { defaultValue: PANDA_STATUS_TEXT[textKey].label }),
+    helper: t(`panda.status.${textKey}.helper`, { defaultValue: PANDA_STATUS_TEXT[textKey].helper }),
+  };
   const width = SIZE_MAP[size];
   const colors = surface === "dark" ? STATUS_COLOR_MAP_DARK : STATUS_COLOR_MAP;
 

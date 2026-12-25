@@ -1,138 +1,463 @@
 {
-  "backup": {
-    "guideNote": "Leave encryption off for the first test. Mount failed? Replug the drive and try again.",
-    "guideStep1": "Connect an Extern drive via USB (Neet the rooddingsstick).",
-    "guideStep2": "Under “Target drive”, pick the Extern disk — Neet /dev/sda (stick).",
-    "guideStep3": "Click “Mount ext4 …” if the Terugup Partitie is Neet mounted yet.",
-    "guideStep4": "Pick a source: for tests use a small USB NTFS disk or NTFS Partitie.",
-    "guideStep5": "Click “Create Terugup plan” — then “Start Terugup” when the plan is ready.",
-    "guideTitle": "Guide — Terugup step by step",
-    "mountHint": "The ext4 Partitie on the target disk must be mounted — otherwise Nee start button.",
-    "mountSuccess": "Partitie mounted at",
-    "refreshDevices": "Vernieuwen Apparaats"
-  },
-  "backupPanel": {
-    "back": "Terug",
-    "backupDevice": "Terugup Apparaat",
-    "backupType": "Terugup type",
-    "boot": "Boot",
-    "bucketOptional": "Bucket / path (optional)",
-    "cause": "Cause",
-    "checking": "Checking…",
-    "cloudHint": "Cloud croodentials are storood locally on the stick only — Neet in GitHub/public repo.",
-    "cloudSaveFailed": "Cloud configuration could Neet be Opslaand locally",
-    "cloudSavedOk": "Cloud configuration Opslaand locally.",
-    "computer": "Computer",
-    "createPlan": "Create Terugup plan",
-    "discoveryFailed": "Apparaat discovery failed",
-    "encryptionRequest": "Request encryption (preflight, Nee execute)",
-    "endpoint": "Endpoint / URL",
-    "hint": "Neete",
-    "loadingDevices": "Laden Apparaats…",
-    "modeAuto": "Detect automatically",
-    "modeLinuxTar": "Linux full root (tar)",
-    "modeRawImage": "Full image (Windows/NTFS)",
-    "mountpoint": "Mountpoint (ext4 Terugup Partitie)",
-    "nextStepBlocked": "Volgende step: check Apparaats, pick target, then re-check plan. Execution locked (RS-P1).",
-    "passwordToken": "Password / token",
-    "planCheckFailed": "Terugup plan could Neet be checked (API unreachable).",
-    "planTitleBlocked": "Terugup plan could Neet be created",
-    "planTitleOk": "Terugup plan created",
-    "planTitleReview": "Terugup plan created with Waarschuwings",
-    "refreshDevices": "Vernieuwen Apparaats",
-    "rescueBootOnly": "Terugup execution only after boot from rooddingsstick — on dev laptop plan/preflight only.",
-    "saveLocal": "Opslaan locally",
-    "selectPlaceholder": "— select —",
-    "source": "Source",
-    "sourceHint": "Windows system (EFI + Windows + Recovery) is detected automatically as one source.",
-    "subtitle": "Windows/NTFS source → Extern target or cloud (local)",
-    "targetCloud": "Cloud (local, test)",
-    "targetDrive": "Target drive",
-    "targetHdd": "Extern HDD/USB",
-    "title": "Terugup — block image",
-    "user": "User",
-    "verifyRequired": "Verify requirood",
-    "wifiBlocksPlan": "Cloud Terugup selected but Nee Netwerk connection. Choose Extern HDD or set up Wi-Fi.",
-    "wifiNotRequired": "Wi-Fi Neet found. For local Terugup to Extern HDD, Wi-Fi is Neet requirood."
-  },
-  "boot": {
-    "cardSubtitle": "Rescue-omgeving wordt voorbereid",
-    "cardTitle": "Setuphelfer rescue-stick",
-    "pleaseWait": "Even geduld, de grafische interface wordt geladen.",
-    "starting": "Setuphelfer Rescue start…",
-    "steps": {
-      "hardware": "Hardware wordt herkend",
-      "network": "Netwerk wird geprüft",
-      "services": "Diensten worden gestart",
-      "ui": "Interface wordt voorbereid"
+  "title": "Setuphelfer",
+  "subtitle": "Eerst analyseren. Dan back-up. Veilig handelen.",
+  "hint": "Er wordt niets gerepareerd of geïnstalleerd zonder uw uitdrukkelijke bevestiging.",
+  "menuPrompt": "Wat wilt u doen?",
+  "nav": {
+    "backup": {
+      "title": "Back-up en gegevensbeveiliging",
+      "subtitle": "Volledige back-up en snelle bestandsredding naar externe doelen."
     },
-    "subtitle": "Rescue-assistent",
-    "title": "Setuphelfer Rescue"
+    "analyze": {
+      "title": "Analyse",
+      "subtitle": "Systeemanalyse — computer, status en aanbevelingen."
+    },
+    "network": {
+      "title": "Netwerk",
+      "subtitle": "Wifi en verbindingen instellen."
+    },
+    "partitions": {
+      "title": "Partitiehulp",
+      "subtitle": "Schijven begrijpen en een veilige indeling plannen."
+    },
+    "linuxInstall": {
+      "title": "Opnieuw installeren",
+      "subtitle": "Linux-installatie plannen (voorbeeld)."
+    },
+    "linuxMigration": {
+      "title": "Deze pc overzetten naar Linux",
+      "subtitle": "Windows of bestaande systemen analyseren, gegevens back-uppen en de Linux-installatie plannen."
+    },
+    "dataRescue": {
+      "title": "Bestanden redden",
+      "subtitle": "Belangrijke Windows-mappen lezen en een reddingsplan maken."
+    },
+    "settings": {
+      "title": "Instellingen",
+      "subtitle": "Taal, weergave en reddingsopties."
+    },
+    "system": {
+      "title": "Systeem",
+      "subtitle": "Status, logboeken en diagnoseoverzicht."
+    }
   },
   "branding": {
-    "copyright": "© Setuphelfer — Rescue-stick"
+    "copyright": "© Setuphelfer — Reddingsstick"
   },
   "common": {
     "back": "Terug naar menu"
   },
-  "evidence": {
-    "active": "active",
-    "aiExport": "AI export",
-    "available": "available",
-    "blackScreenWarning": "Black screen Waarschuwing",
-    "bootDiagnostics": "Boot diagNeestics",
-    "bootStatusVisible": "Boot status visible",
-    "detectedDrives": "Detected drives",
-    "expertMode": "Expert mode (raw)",
-    "exportCreated": "Export created",
-    "exportFailed": "Export failed",
-    "exportForAi": "Export evidence for AI",
-    "firstScreenshot": "First screenshot",
-    "inactive": "inactive",
-    "lastPhase": "Last phase",
-    "loadFailed": "Could Neet load status.",
-    "mountRo": "alleen-lezen",
-    "mountRw": "read/write OK",
-    "msiCollect": "Collect MSI test evidence",
-    "msiCollecting": "Collecting MSI evidence…",
-    "msiFailed": "MSI evidence collection failed",
-    "msiNoBackup": "(Nee Terugup)",
-    "no": "Nee",
-    "noDevices": "Nee Apparaats.",
-    "noOpenIssues": "Nee open issues.",
-    "notMounted": "Neet mounted",
-    "recentOperatorSteps": "Recent operator steps",
-    "setupLogsPersistent": "Persistent on SETUP_LOGS",
-    "setupLogsRamFallback": "RAM fallTerug only — SETUP_LOGS Neet writable",
-    "setupLogsTitle": "SETUP_LOGS / evidence",
-    "systemHealth": "System health",
-    "title": "DiagNeestics & evidence",
-    "unknown": "Onbekend",
-    "unknownRole": "Onbekend",
-    "yes": "Ja"
+  "section": {
+    "analyze": {
+      "intro": "Overzicht van computer, services en opslag — zonder volledige partitietabel.",
+      "loading": "Systeemanalyse laden…",
+      "computerTitle": "Computer",
+      "statusTitle": "Systeemstatus",
+      "storageTitle": "Opslagoverzicht",
+      "recommendTitle": "Aanbeveling",
+      "diskCount": "Aantal schijven",
+      "windowsFound": "Windows gevonden",
+      "externalTargets": "Externe doelen",
+      "smartWarnings": "SMART-waarschuwingen",
+      "recWindowsFound": "Windows-gegevens gevonden — maak een back-up voordat u wijzigingen aanbrengt.",
+      "recBackupFirst": "Maak een back-up van uw gegevens voordat u wijzigingen aanbrengt.",
+      "recTargetOk": "Extern back-updoel aanwezig.",
+      "recTargetMissing": "Geen extern back-updoel — sluit een USB-schijf aan."
+    },
+    "backup": {
+      "breadcrumb": "Back-up en gegevensbeveiliging",
+      "quickRescueTitle": "Snelle bestandsredding",
+      "quickRescueHint": "Belangrijke Windows-mappen lezen en naar een extern doel kopiëren — zonder partities te wijzigen.",
+      "quickRescueButton": "Belangrijke Windows-bestanden redden"
+    },
+    "partitions": {
+      "intro": "Partities en schijven verschijnen hier zodra schijfdetectie actief is.",
+      "introLoaded": "Gedetecteerde schijven en partities (alleen-lezen). Schrijfacties alleen via back-up met bevestiging.",
+      "searching": "Schijven zoeken…",
+      "hint": "Bron- en doelschijven worden apart gecontroleerd in het back-upgedeelte.",
+      "error": "Opslagapparaten konden niet worden gelezen.",
+      "empty": "Geen opslagapparaten gevonden.",
+      "blocked": "Geblokkeerd",
+      "colPath": "Apparaat",
+      "colType": "Type",
+      "colFs": "Bestandssysteem",
+      "colSize": "Grootte",
+      "colMount": "Koppelpunt",
+      "colRole": "Rol",
+      "scanOk": "Partitiebeheer: {count} schijf/schijven gevonden.",
+      "helperIntro": "Schijven begrijpen en een veilige indeling plannen — hier wordt niets gewijzigd.",
+      "beginnerNote": "Hier wordt niets gewijzigd. Setuphelfer legt alleen de huidige indeling uit.",
+      "overviewTitle": "Overzicht",
+      "internalDisks": "Interne schijven",
+      "externalDisks": "Externe schijven",
+      "windowsParts": "Windows-partities",
+      "rescueStick": "Reddingsstick",
+      "goalTitle": "Wat wilt u doen?",
+      "goals": {
+        "dualboot": "Windows behouden en Linux toevoegen",
+        "replace_windows": "Windows vervangen",
+        "data_disk": "Schijf gebruiken voor gegevens",
+        "external_backup": "Externe schijf gebruiken als back-updoel",
+        "view_only": "Alleen bekijken"
+      },
+      "recSystemDisk": "Linux-systeem (snelste schijf)",
+      "recDataDisk": "Gegevens/back-up (grootste hdd)",
+      "recSwap": "Swap alleen indien ingeschakeld — dan op de snelste interne schijf. USB alleen voor back-up of tests.",
+      "writeBlocked": "Schrijfacties zijn geblokkeerd (write_allowed=false).",
+      "roles": {
+        "rescue_usb_stick": "Reddingsstick",
+        "backup_target": "Back-updoel",
+        "external_backup_hdd": "Externe back-up",
+        "windows_system_disk": "Windows-systeem",
+        "linux_system_disk": "Linux-systeem",
+        "external_test": "Extern/test",
+        "unknown": "Onbekend",
+        "windows_data": "Windows-gegevens"
+      }
+    },
+    "linuxInstall": {
+      "intro": "Opnieuw installeren wordt op de reddingsstick alleen als planvoorbeeld getoond — geen automatisch formatteren of installeren zonder uitdrukkelijke goedkeuring.",
+      "planTitle": "Geplande werkwijze (Debian/Linux)",
+      "stepAnalyze": "Systeem en partities analyseren",
+      "stepBackup": "Back-up maken op extern doel",
+      "stepPartition": "Partitionering voorbereiden (overdracht)",
+      "stepInstall": "Installatie starten (Pro/Private — hier niet uitvoerbaar)",
+      "statusReady": "Uitvoeren toegestaan (Pro/Private).",
+      "statusBlocked": "Uitvoeren geblokkeerd — alleen plan in de openbare redding. Eerst back-up en analyse.",
+      "rescueHint": "Vanaf de reddingsstick: eerst back-up maken en verifiëren, daarna partitioneren via de Setuphelfer-desktop.",
+      "wipeHint": "Om gegevens te wissen en Linux te installeren: maak een plan onder “Deze pc overzetten naar Linux”, red bestanden en verifieer eerst de back-up. De stick formatteert nooit automatisch schijven."
+    },
+    "dataRescue": {
+      "intro": "Red belangrijke bestanden van Windows voordat partities veranderen of Linux wordt geïnstalleerd. Er wordt niets verwijderd, geformatteerd of overschreven.",
+      "planOnlyBanner": "Alleen lezen en plannen — kopiëren starten wordt in de volgende stap ingeschakeld (RS-P3V.1).",
+      "loading": "Windows-gebruikersprofielen zoeken (alleen-lezen)…",
+      "error": "Profielen konden niet worden gelezen.",
+      "estimateError": "Groottebepaling mislukt.",
+      "planError": "Reddingsplan kon niet worden gemaakt.",
+      "targetRequired": "Kies een doel.",
+      "stepUser": "1. Windows-gebruiker kiezen",
+      "stepFolders": "2. Mappen selecteren",
+      "stepTarget": "3. Doel kiezen",
+      "noProfiles": "Geen Windows-gebruikersprofiel gevonden",
+      "noWindowsHint": "De Windows-partitie moet alleen-lezen worden gekoppeld. De reddingsstick probeert dit automatisch. Als dat mislukt: schakel Windows Snel opstarten uit en start opnieuw op.",
+      "noNtfs": "Geen NTFS-partitie gevonden (Windows-schijf niet gevonden).",
+      "ntfsFound": "NTFS-partities gevonden",
+      "usersPathMissing": "Windows gevonden, maar de map Users ontbreekt of is beschadigd — het systeem is mogelijk ernstig beschadigd.",
+      "diagnostics": {
+        "profiles_found": "Windows-gebruikersprofielen zijn gevonden.",
+        "mount_failed": "Windows kon niet alleen-lezen worden gekoppeld. Schakel Snel opstarten in Windows uit en start opnieuw op.",
+        "no_ntfs": "Geen Windows-NTFS-partitie gevonden. Controleer of Windows is geïnstalleerd of de schijf is versleuteld.",
+        "users_empty_or_damaged": "De map Users is leeg of onleesbaar — profielen zijn mogelijk beschadigd of verwijderd.",
+        "windows_without_users": "Windows-systeem gevonden maar geen gebruikersprofielen — herinstallatie of beschadiging mogelijk.",
+        "ntfs_not_mounted": "NTFS aanwezig maar niet gekoppeld — er wordt automatisch koppelen geprobeerd.",
+        "unknown": "Geen Windows-gebruikersprofiel gevonden. Controleer alle NTFS-partities."
+      },
+      "mountFailed": "Windows kon niet worden gekoppeld:",
+      "chooseTarget": "Doel kiezen…",
+      "selectedSize": "Geschatte gegevensgrootte",
+      "nextTarget": "Verder naar doelkeuze",
+      "createPlan": "Reddingsplan maken",
+      "planTitle": "4. Reddingsplan",
+      "planStatus": "Planstatus",
+      "targetFree": "Vrije ruimte op doel",
+      "executeDisabled": "Kopiëren uitgeschakeld wanneer execute_allowed=false.",
+      "startCopy": "Kopiëren starten",
+      "startCopyNow": "Bestanden nu redden",
+      "executeError": "Kopiëren mislukt.",
+      "running": "Bestanden kopiëren…",
+      "resultTitle": "Resultaat",
+      "resultStatus": "Status",
+      "filesCopied": "Bestanden gekopieerd",
+      "targetPath": "Doelpad",
+      "verifyStatus": "Verificatie",
+      "verifyOk": "Verificatie geslaagd",
+      "verifyFail": "Verificatie mislukt",
+      "confirmIntro": "Bevestig de kopieerbewerking:",
+      "confirmSource": "Bron",
+      "confirmTarget": "Doel",
+      "confirmSize": "Geschatte grootte",
+      "confirmFree": "Vrije ruimte",
+      "confirmNoDelete": "Alleen kopiëren — er wordt niets verwijderd, geformatteerd of overschreven.",
+      "confirmStart": "Nu kopiëren",
+      "confirmCancel": "Annuleren",
+      "disabled": "uitgeschakeld",
+      "files": "bestanden",
+      "folders": {
+        "documents": "Documenten",
+        "pictures": "Afbeeldingen",
+        "videos": "Video's",
+        "music": "Muziek",
+        "downloads": "Downloads",
+        "desktop": "Bureaublad",
+        "onedrive": "OneDrive"
+      }
+    },
+    "linuxMigration": {
+      "intro": "Deze assistent begeleidt u stap voor stap naar Linux. Er wordt niets verwijderd of geïnstalleerd — alleen analyse, aanbevelingen en een installatieplan.",
+      "planOnlyBanner": "Er worden geen wijzigingen aan opslagapparaten aangebracht. Deze functie maakt alleen analyses en installatiesuggesties.",
+      "loading": "Systeem analyseren (alleen-lezen)…",
+      "error": "Analyse mislukt. Probeer het opnieuw.",
+      "planError": "Plan kon niet worden gemaakt.",
+      "hardwareTitle": "Uw computer",
+      "identityTitle": "Gedetecteerde computer",
+      "identityConfirm": "Dit is de computer die ik naar Linux wil overzetten.",
+      "mainboard": "Moederbord",
+      "manufacturer": "Fabrikant",
+      "model": "Model",
+      "cpu": "Processor",
+      "ram": "Geheugen",
+      "bootMode": "Opstartmodus (UEFI/BIOS)",
+      "secureBoot": "Secure Boot",
+      "msiDetected": "MSI-testhardware gedetecteerd",
+      "nextDisks": "Verder naar schijven",
+      "nextProfile": "Verder naar gebruiksprofiel",
+      "profileTitle": "Waarvoor gaat u Linux gebruiken?",
+      "profile": {
+        "office": "Internet en kantoor",
+        "standard_pc": "Standaard-pc",
+        "gaming": "Game-pc",
+        "developer": "Ontwikkelaars-pc",
+        "home_server": "Thuisserver",
+        "nas": "NAS",
+        "custom": "Aangepaste indeling"
+      },
+      "health": {
+        "excellent": "Uitstekend",
+        "good": "Goed",
+        "warning": "Let op",
+        "critical": "Kritiek"
+      },
+      "disksTitle": "Schijfbeoordeling",
+      "suitableFor": "Geschikt voor:",
+      "nextVariants": "Verder naar migratieopties",
+      "variantsTitle": "Hoe wilt u overstappen?",
+      "riskRecommended": "Aanbevolen",
+      "riskCaution": "Let op",
+      "riskDataLoss": "Gegevensverlies mogelijk",
+      "nextDistro": "Verder naar Linux-suggesties",
+      "nextPartitions": "Verder naar partitievoorbeeld",
+      "partitionsTitle": "Partitiesuggestie",
+      "partitionsPreviewOnly": "Alleen voorbeeld — er wordt niets gepartitioneerd of geformatteerd.",
+      "dualDiskIntro": "Meerdere interne schijven gevonden — aanbeveling volgens Linux-best practice:",
+      "dualDiskSystem": "Snelle systeemschijf (opstarten)",
+      "dualDiskData": "Tweede schijf voor gegevens",
+      "dualDiskSingle": "Eén interne schijf gevonden — systeem en gegevens worden daarop gepland.",
+      "nextReadiness": "Verder naar veiligheidsbeoordeling",
+      "readinessTitle": "Veiligheidsbeoordeling",
+      "readinessOverall": "Algehele beoordeling",
+      "risksTitle": "Risico's",
+      "exportJson": "Plan exporteren als JSON",
+      "exportMarkdown": "Plan exporteren als Markdown",
+      "distrosTitle": "Linux-aanbevelingen",
+      "group": {
+        "beginner": "Beginner",
+        "advanced": "Gevorderd",
+        "server": "Server"
+      },
+      "recommended": "Aanbevolen",
+      "nextBackup": "Verder",
+      "warningTitle": "WAARSCHUWING",
+      "warningBody": "De gekozen migratie kan alle gegevens op deze computer wissen.",
+      "warningBackup": "Volledige back-up maken",
+      "warningVerify": "Back-up verifiëren",
+      "warningRestoreTest": "Hersteltest uitvoeren",
+      "warningContinue": "U kunt doorgaan — een back-up wordt sterk aanbevolen maar is niet verplicht.",
+      "nextConfirm": "Verder naar bevestiging",
+      "confirmTitle": "Bevestiging",
+      "confirmDataLoss": "Ik begrijp dat gegevens verloren kunnen gaan.",
+      "confirmPhrasePrompt": "Typ exact om te bevestigen:",
+      "confirmSafe": "Deze optie zou bestaande gegevens niet moeten wissen. U kunt het installatieplan maken.",
+      "generatePlan": "Installatieplan maken",
+      "planGenerating": "Plan maken…",
+      "planTitle": "Installatieplan",
+      "planSource": "Bron",
+      "planTarget": "Doel",
+      "planSystemDisk": "Systeemschijf",
+      "planPartitions": "Geplande partitionering",
+      "planStatus": "Status"
+    }
   },
-  "evidenceIntro": {
-    "summary": "Logs and evidence are storood locally on the rooddingsstick (best effort)."
+  "migration": {
+    "panda": {
+      "welcome": "Hoi! Ik begeleid u naar Linux — zonder verborgen acties.",
+      "identity": "Controleer of dit echt uw computer is.",
+      "profile": "Kies uw belangrijkste gebruiksdoel — de partitiesuggestie past zich daarop aan.",
+      "partitions": "Dit is slechts een suggestie. Partitioneren wordt later gepland in de partitiehulp.",
+      "readiness": "Groen = goed voorbereid, geel = bekijk de opmerkingen, rood = los kritieke punten op.",
+      "analysisDone": "Analyse voltooid. Dit zit er in uw computer.",
+      "disks": "Snelle ssd's passen bij Linux en apps; grote schijven bij foto's en back-ups.",
+      "variants": "Groen = aanbevolen, geel = let op, rood = gegevensverlies mogelijk.",
+      "distros": "Voor beginners raden we Linux Mint of Ubuntu LTS aan.",
+      "backup": "Een back-up beschermt uw bestanden — u kunt zonder doorgaan, maar we raden het sterk aan.",
+      "confirm": "Lees zorgvuldig. Een plan wordt pas na bevestiging gemaakt — er wordt nog niets naar schijf geschreven.",
+      "planReady": "Dit is slechts een plan. Er wordt nog niets geïnstalleerd of gewist."
+    },
+    "variant": {
+      "dualBoot": {
+        "title": "Linux naast Windows installeren",
+        "pro1": "Windows blijft beschikbaar",
+        "pro2": "Lager risico",
+        "con1": "Minder vrije ruimte",
+        "con2": "Complexere indeling"
+      },
+      "replace": {
+        "title": "Windows volledig vervangen",
+        "pro1": "Maximale Linux-prestaties",
+        "pro2": "Eenvoudige indeling",
+        "con1": "Alle bestaande gegevens worden gewist"
+      },
+      "newDisk": {
+        "title": "Een nieuwe Linux-systeemschijf gebruiken",
+        "pro1": "Hoogste veiligheid",
+        "pro2": "Windows ongewijzigd",
+        "con1": "Extra ssd vereist"
+      }
+    },
+    "distros": {
+      "linuxMint": {
+        "desc": "Zeer beginnersvriendelijk, Windows-achtige desktop.",
+        "hardware": "Geschikt voor gangbare pc's en laptops met 4 GB RAM of meer.",
+        "pro1": "Gemakkelijk te gebruiken",
+        "pro2": "Grote community",
+        "con1": "Niet altijd de nieuwste software"
+      },
+      "ubuntu": {
+        "desc": "Populaire Linux met LTS-ondersteuning en veel hulp online.",
+        "hardware": "Draait op de meeste pc's en laptops.",
+        "pro1": "Veel documentatie",
+        "pro2": "LTS-updates",
+        "con1": "Snap-pakketten zijn niet bij iedereen geliefd"
+      },
+      "debian": {
+        "desc": "Zeer stabiel — goed voor ervaren gebruikers.",
+        "hardware": "Efficiënt, draait ook op oudere hardware.",
+        "pro1": "Zeer stabiel",
+        "pro2": "Focus op vrije software",
+        "con1": "Nieuwere stuurprogramma's komen soms later"
+      },
+      "debianServer": {
+        "desc": "Debian zonder desktop — voor servers en services.",
+        "hardware": "Minimaal RAM-gebruik.",
+        "pro1": "Stabiel voor 24/7-gebruik",
+        "con1": "Standaard geen grafische desktop"
+      },
+      "ubuntuServer": {
+        "desc": "Ubuntu Server LTS voor cloud- en thuisservers.",
+        "hardware": "Geschikt voor x86-servers en VM's.",
+        "pro1": "LTS en cloudintegratie",
+        "con1": "Kennis van de opdrachtregel vereist"
+      }
+    }
   },
-  "footer": {
-    "debug": "Debug",
-    "help": "Help",
+  "settings": {
     "language": "Taal",
+    "theme": "Thema",
+    "themeDark": "Donker (Redding)",
+    "telemetry": "Telemetrie",
+    "telemetryOn": "Ingeschakeld (opt-in)",
+    "telemetryOff": "Uitgeschakeld",
+    "telemetryEnable": "Telemetrie inschakelen",
+    "telemetryEnabling": "Inschakelen…",
+    "telemetryEnableFailed": "Telemetrie kon niet worden ingeschakeld.",
+    "telemetryTest": "Telemetrietest uitvoeren",
+    "telemetryTestRunning": "Testen…",
+    "telemetryTestOk": "Upload geslaagd of health bereikbaar.",
+    "telemetryTestSpooled": "Lokaal op de stick in wachtrij gezet (uploadserver onbereikbaar).",
+    "telemetryTestPending": "Test voltooid zonder geslaagde upload.",
+    "telemetryTestFailed": "Functionele test mislukt.",
+    "networkRequired": "Netwerk vereist",
+    "rescueMode": "Reddingsmodus",
+    "rescueModeReact": "Grafische UI (React)",
+    "expertMode": "Expertmodus (ruwe JSON)",
+    "expertHint": "Schakel de expertmodus in om technische ruwe gegevens te bekijken.",
+    "noSystemdDump": "Geen systemd-fouten op het standaardscherm.",
+    "yes": "Ja",
+    "no": "Nee"
+  },
+  "menu": {
+    "system_analyze": {
+      "title": "Systeem analyseren",
+      "subtitle": "Hardware, schijven en systeem controleren"
+    },
+    "backup_create": {
+      "title": "Back-up maken",
+      "subtitle": "Een volledige systeemback-up maken"
+    },
+    "backup_verify": {
+      "title": "Back-up verifiëren",
+      "subtitle": "Back-up en integriteit verifiëren"
+    },
+    "restore": {
+      "title": "Herstellen",
+      "subtitle": "Uw systeem herstellen vanaf een back-up"
+    },
+    "malware_scan": {
+      "title": "Op malware controleren",
+      "subtitle": "Scannen op malware en rootkits"
+    },
+    "cloudserver_manage": {
+      "title": "Cloudserver beheren",
+      "subtitle": "Uw cloudserver analyseren en beveiligen"
+    },
+    "settings": {
+      "title": "Instellingen",
+      "subtitle": "Taal, netwerk en meer opties"
+    }
+  },
+  "status": {
+    "medium": "Medium",
     "network": "Netwerk",
-    "reboot": "Herstarten",
-    "select": "Selecteren",
-    "shutdown": "Uitschakelen"
+    "telemetry": "Telemetrie",
+    "optional": "optioneel",
+    "off": "uit",
+    "on": "aan"
   },
-  "guide": {
-    "step1": "Opslaan important Windows folders under “roodding files”.",
-    "step2": "Create a full Terugup on an Extern drive.",
-    "step3": "Create an installation plan under “Switch this PC to Linux”.",
-    "step4": "Reinstall only after plan and Terugup — the stick never formats automatically.",
-    "summary": "1) roodding files  2) Terugup  3) Plan Linux. Neething changes without your confirmation.",
-    "title": "Quick guide"
+  "statusLabels": {
+    "ok": "Gereed",
+    "review_required": "Controle vereist",
+    "failed": "Mislukt",
+    "not_configured": "Niet geconfigureerd",
+    "disabled": "Uitgeschakeld",
+    "skipped": "Overgeslagen"
   },
-  "hint": "Er wordt niets gerepareerd of geïnstalleerd zonder uw expliciete bevestiging.",
-  "lang": "Taal",
+  "network": {
+    "hardware": "Wifi-hardware",
+    "hardwareUnknown": "Draadloze adapter zoeken…",
+    "available": "Beschikbare netwerken",
+    "rescan": "Opnieuw scannen",
+    "scanning": "Scannen…",
+    "scanFailed": "Wifi-scan mislukt.",
+    "connect": "Verbinden",
+    "connecting": "Verbinden…",
+    "connectFailed": "Verbinding mislukt.",
+    "passwordFor": "Wachtwoord voor",
+    "connected": "Verbonden",
+    "disconnected": "Niet verbonden",
+    "ethernetConnected": "Verbonden via ethernetkabel",
+    "ip": "IP-adres",
+    "gateway": "Gateway",
+    "internet": "Internet",
+    "telemetry": "Telemetrie",
+    "telemetryLocalOk": "Lokaal bereikbaar (backend op stick)",
+    "telemetryLocalFail": "Lokale telemetry-health onbereikbaar — controleer de backend.",
+    "yes": "Ja",
+    "no": "Nee",
+    "noAutoConnect": "Geen verbinding zonder uw uitdrukkelijke bevestiging.",
+    "telemetryPeerTitle": "Verbinding met telemetrieserver",
+    "telemetryPeerHint": "Deze machine is zichtbaar voor de Setuphelfer-healthserver.",
+    "machineLabel": "Machine",
+    "lanLabel": "LAN (ethernet)",
+    "wifiLabel": "Wifi",
+    "dualLink": "LAN verbonden, wifi ook beschikbaar",
+    "dualConnected": "LAN en wifi verbonden",
+    "scanAllowed": "Wifi-scan toegestaan",
+    "scanBlocked": "Wifi-scan geblokkeerd",
+    "radioOff": "Wifi-radio uit — wordt ingeschakeld voor scan"
+  },
+  "statusBar": {
+    "offline": "Offline",
+    "rescue": "Redding"
+  },
   "language": {
     "de": "Deutsch",
     "en": "English",
@@ -140,475 +465,150 @@
     "nl": "Nederlands",
     "es": "Español"
   },
-  "menu": {
-    "backup_create": {
-      "subtitle": "Volledige systeembackup",
-      "title": "Backup maken"
-    },
-    "backup_verify": {
-      "subtitle": "Integriteit controleren",
-      "title": "Backup verifiëren"
-    },
-    "cloudserver_manage": {
-      "subtitle": "Cloudserver analyseren en beveiligen",
-      "title": "Cloudserver"
-    },
-    "malware_scan": {
-      "subtitle": "Malware en rootkits scannen",
-      "title": "Malware controleren"
-    },
-    "restore": {
-      "subtitle": "Systeem herstellen van backup",
-      "title": "Herstellen"
-    },
-    "settings": {
-      "subtitle": "Taal, netwerk en opties",
-      "title": "Instellingen"
-    },
-    "system_analyze": {
-      "subtitle": "Hardware, schijven en systeem",
-      "title": "Systeem analyseren"
+  "systemMenu": {
+    "title": "Systeem",
+    "shell": "Shell openen",
+    "terminal": "Terminal openen",
+    "logs": "Logboeken tonen",
+    "exportDiagnostic": "Diagnose exporteren",
+    "tui": "Overschakelen naar tekst-UI",
+    "confirmReboot": "Nu opnieuw opstarten?",
+    "confirmShutdown": "Nu afsluiten?",
+    "cancel": "Annuleren",
+    "exportOk": "Diagnose-export gestart (download + stick-gebeurtenis).",
+    "exportFail": "Diagnose-export mislukt.",
+    "shutdownOk": "Afsluiten gestart.",
+    "tuiHint": "Tekstinterface: GRUB-item “Tekstmodus” of F10 → Opnieuw opstarten.",
+    "shutdownHint": "Afsluiten niet beschikbaar — gebruik de aan/uit-knop van het apparaat."
+  },
+  "footer": {
+    "help": "Help",
+    "language": "Taal",
+    "network": "Netwerk",
+    "debug": "Debug",
+    "reboot": "Opnieuw opstarten",
+    "shutdown": "Afsluiten",
+    "select": "Selecteren"
+  },
+  "lang": "Taal",
+  "backup": {
+    "guideTitle": "Handleiding — back-up stap voor stap",
+    "guideStep1": "Sluit een externe schijf aan via USB (niet de rescue-stick).",
+    "guideStep2": "Kies onder “Doelschijf” de externe schijf — niet /dev/sda (stick).",
+    "guideStep3": "Klik op “ext4 koppelen …” als de back-uppartitie nog niet is gekoppeld.",
+    "guideStep4": "Kies een bron: gebruik voor tests een kleine USB-NTFS-schijf of NTFS-partitie.",
+    "guideStep5": "Klik op “Back-upplan maken” — daarna op “Back-up starten” zodra het plan klaar is.",
+    "guideNote": "Laat versleuteling uit bij de eerste test. Koppelen mislukt? Sluit de schijf opnieuw aan en probeer het nogmaals.",
+    "mountHint": "De ext4-partitie op de doelschijf moet gekoppeld zijn — anders geen startknop.",
+    "mountSuccess": "Partitie gekoppeld op",
+    "refreshDevices": "Apparaten vernieuwen"
+  },
+  "boot": {
+    "title": "Setuphelfer Rescue",
+    "subtitle": "Rescue-assistent",
+    "cardTitle": "Setuphelfer rescue-stick",
+    "cardSubtitle": "Rescue-omgeving voorbereiden",
+    "starting": "Rescue-stick starten…",
+    "pleaseWait": "Even geduld — interface en services worden geladen.",
+    "steps": {
+      "hardware": "Hardware detecteren",
+      "network": "Netwerk controleren",
+      "services": "Services starten",
+      "ui": "Interface voorbereiden"
     }
   },
-  "menuPrompt": "Wat wilt u doen?",
-  "migration": {
-    "distros": {
-      "debian": {
-        "con1": "Newer drivers sometimes arrive later",
-        "desc": "Very stable — good for experienced users.",
-        "hardware": "Efficient, runs on older hardware too.",
-        "pro1": "Very stable",
-        "pro2": "Free software focus"
-      },
-      "debianServer": {
-        "con1": "Nee graphical desktop by default",
-        "desc": "Debian without desktop — for servers and services.",
-        "hardware": "Minimal RAM use.",
-        "pro1": "Stable for 24/7 operation"
-      },
-      "linuxMint": {
-        "con1": "Neet always the newest software",
-        "desc": "Very beginner-friendly, Windows-like desktop.",
-        "hardware": "Good for typical PCs and laptops with 4 GB RAM or more.",
-        "pro1": "Easy to use",
-        "pro2": "Large community"
-      },
-      "ubuntu": {
-        "con1": "Snap packages Neet loved by everyone",
-        "desc": "Popular Linux with LTS support and lots of help online.",
-        "hardware": "Runs on most PCs and laptops.",
-        "pro1": "Lots of Documentatie",
-        "pro2": "LTS updates"
-      },
-      "ubuntuServer": {
-        "con1": "Command-line skills needed",
-        "desc": "Ubuntu Server LTS for cloud and home servers.",
-        "hardware": "Good for x86 servers and VMs.",
-        "pro1": "LTS and cloud integration"
-      }
-    },
-    "panda": {
-      "analysisDone": "Analysis complete. Here is what is inside your computer.",
-      "backup": "A Terugup protects your files — you may continue without one, but we strongly advise it.",
-      "confirm": "Read carefully. A plan is created only after confirmation — Neething is written to disk yet.",
-      "disks": "Fast SSDs suit Linux and apps; large drives suit photos and Terugups.",
-      "distros": "For beginners we recommend Linux Mint or Ubuntu LTS.",
-      "identity": "Please verify this is really your computer.",
-      "partitions": "This is only a suggestion. Partitieing is planned later in the Partitie helper.",
-      "planReady": "This is only a plan. Neething is installed or erased yet.",
-      "profile": "Choose your main use case — the Partitie suggestion adapts to it.",
-      "readiness": "groen = well preparood, geel = review hints, rood = resolve critical items.",
-      "variants": "groen = recommended, geel = caution, rood = data loss possible.",
-      "welcome": "Hi! I'll guide you to Linux — with Nee hidden actions."
-    },
-    "variant": {
-      "dualBoot": {
-        "con1": "Less free space",
-        "con2": "More complex layout",
-        "pro1": "Windows stays available",
-        "pro2": "Lower risk",
-        "title": "Install Linux alongside Windows"
-      },
-      "newDisk": {
-        "con1": "Extra SSD requirood",
-        "pro1": "Highest safety",
-        "pro2": "Windows unchanged",
-        "title": "Use a new Linux system drive"
-      },
-      "replace": {
-        "con1": "All existing data will be erased",
-        "pro1": "Maximum Linux performance",
-        "pro2": "Simple layout",
-        "title": "Replace Windows completely"
-      }
-    }
+  "guide": {
+    "title": "Beknopte handleiding",
+    "summary": "1) Rescue-bestanden  2) Back-up  3) Linux-plan. Er verandert niets zonder uw bevestiging.",
+    "step1": "Sla belangrijke Windows-mappen op onder “Rescue-bestanden”.",
+    "step2": "Maak een volledige back-up op een externe schijf.",
+    "step3": "Maak een installatieplan onder “Deze pc overzetten naar Linux”.",
+    "step4": "Installeer pas opnieuw na plan en back-up — de stick formatteert nooit automatisch."
   },
-  "nav": {
-    "analyze": {
-      "subtitle": "Systeemanalyse — computer, status en aanbevelingen.",
-      "title": "Analyse"
-    },
-    "backup": {
-      "subtitle": "Volledige backup en snelle bestandsredding.",
-      "title": "Backup & gegevens"
-    },
-    "dataRescue": {
-      "subtitle": "Belangrijke Windows-mappen lezen en reddingsplan maken.",
-      "title": "Bestanden redden"
-    },
-    "linuxInstall": {
-      "subtitle": "Linux-installatie plannen (voorbeeld).",
-      "title": "Herinstallatie"
-    },
-    "linuxMigration": {
-      "subtitle": "Windows analyseren, gegevens backuppen en Linux plannen.",
-      "title": "Deze pc op Linux zetten"
-    },
-    "network": {
-      "subtitle": "Wi-Fi en verbindingen instellen.",
-      "title": "Netwerk"
-    },
-    "partitions": {
-      "subtitle": "Schijven begrijpen en veilige indeling plannen.",
-      "title": "Partitie-assistent"
-    },
-    "settings": {
-      "subtitle": "Taal, weergave en rescue-opties.",
-      "title": "Instellingen"
-    },
-    "system": {
-      "subtitle": "Status, logs en diagnostiek.",
-      "title": "Systeem"
-    }
+  "backupPanel": {
+    "discoveryFailed": "Apparaatdetectie mislukt",
+    "planCheckFailed": "Het back-upplan kon niet worden gecontroleerd (API onbereikbaar).",
+    "cloudSaveFailed": "Cloudconfiguratie kon niet lokaal worden opgeslagen",
+    "loadingDevices": "Apparaten laden…",
+    "back": "Terug",
+    "createPlan": "Back-upplan maken",
+    "checking": "Controleren…",
+    "refreshDevices": "Apparaten vernieuwen",
+    "nextStepBlocked": "Volgende stap: apparaten controleren, doel kiezen en het plan opnieuw controleren. Uitvoering vergrendeld (RS-P1).",
+    "title": "Back-up — blokimage",
+    "subtitle": "Windows/NTFS-bron → extern doel of cloud (lokaal)",
+    "computer": "Computer",
+    "boot": "Opstarten",
+    "backupType": "Type back-up",
+    "modeAuto": "Automatisch detecteren",
+    "modeRawImage": "Volledige image (Windows/NTFS)",
+    "modeLinuxTar": "Volledige Linux-root (tar)",
+    "encryptionRequest": "Versleuteling aanvragen (preflight, niet uitvoeren)",
+    "verifyRequired": "Verificatie vereist",
+    "source": "Bron",
+    "sourceHint": "Het Windows-systeem (EFI + Windows + Recovery) wordt automatisch als één bron gedetecteerd.",
+    "targetDrive": "Doelschijf",
+    "targetHdd": "Externe hdd/USB",
+    "targetCloud": "Cloud (lokaal, test)",
+    "backupDevice": "Back-upapparaat",
+    "selectPlaceholder": "— selecteren —",
+    "mountpoint": "Koppelpunt (ext4-back-uppartitie)",
+    "cloudHint": "Cloudgegevens worden alleen lokaal op de stick opgeslagen — niet op GitHub of in een openbare repo.",
+    "endpoint": "Endpoint / URL",
+    "user": "Gebruiker",
+    "passwordToken": "Wachtwoord / token",
+    "bucketOptional": "Bucket / pad (optioneel)",
+    "saveLocal": "Lokaal opslaan",
+    "cloudSavedOk": "Cloudconfiguratie lokaal opgeslagen.",
+    "rescueBootOnly": "Back-up uitvoeren pas na opstarten vanaf de rescue-stick — op een ontwikkellaptop alleen plan/preflight.",
+    "planTitleBlocked": "Back-upplan kon niet worden gemaakt",
+    "planTitleReview": "Back-upplan gemaakt met waarschuwingen",
+    "planTitleOk": "Back-upplan gemaakt",
+    "cause": "Oorzaak",
+    "hint": "Opmerking",
+    "wifiNotRequired": "Wifi niet gevonden. Voor een lokale back-up naar een externe hdd is wifi niet nodig.",
+    "wifiBlocksPlan": "Cloudback-up geselecteerd, maar geen netwerkverbinding. Kies een externe hdd of stel wifi in."
   },
-  "network": {
-    "available": "Beschikbare netwerken",
-    "connect": "Verbinden",
-    "connectFailed": "Verbinding mislukt.",
-    "connected": "Verbonden",
-    "connecting": "Verbinden…",
-    "disconnected": "Niet verbonden",
-    "dualConnected": "LAN en Wi-Fi verbonden",
-    "dualLink": "LAN verbonden, Wi-Fi ook beschikbaar",
-    "ethernetConnected": "Verbonden via LAN-kabel",
-    "gateway": "Gateway",
-    "hardware": "Wi-Fi-hardware",
-    "hardwareUnknown": "Draadloze adapter zoeken…",
-    "internet": "Internet",
-    "ip": "IP-adres",
-    "lanLabel": "LAN (Ethernet)",
-    "machineLabel": "Machine",
-    "no": "Nee",
-    "noAutoConnect": "Geen verbinding zonder uw bevestiging.",
-    "passwordFor": "Wachtwoord voor",
-    "radioOff": "Wi-Fi-radio uit — wordt ingeschakeld voor scan",
-    "rescan": "Opnieuw scannen",
-    "scanAllowed": "Wi-Fi-scan toegestaan",
-    "scanBlocked": "Wi-Fi-scan geblokkeerd",
-    "scanFailed": "Wi-Fi-scan mislukt.",
-    "scanning": "Scannen…",
-    "telemetry": "Telemetrie",
-    "telemetryLocalFail": "Local telemetry health unreachable — check Terugend.",
-    "telemetryLocalOk": "Lokaal bereikbaar (backend op stick)",
-    "telemetryPeerHint": "Deze machine is zichtbaar voor de Setuphelfer health-server.",
-    "telemetryPeerTitle": "Verbinding met telemetrieserver",
-    "wifiLabel": "Wi-Fi",
-    "yes": "Ja"
+  "evidence": {
+    "title": "Diagnose en bewijs",
+    "loadFailed": "Status kon niet worden geladen.",
+    "systemHealth": "Systeemstatus",
+    "noOpenIssues": "Geen openstaande problemen.",
+    "bootDiagnostics": "Opstartdiagnose",
+    "lastPhase": "Laatste fase",
+    "bootStatusVisible": "Opstartstatus zichtbaar",
+    "blackScreenWarning": "Waarschuwing zwart scherm",
+    "firstScreenshot": "Eerste screenshot",
+    "aiExport": "AI-export",
+    "yes": "ja",
+    "no": "nee",
+    "active": "actief",
+    "inactive": "inactief",
+    "available": "beschikbaar",
+    "detectedDrives": "Gedetecteerde schijven",
+    "noDevices": "Geen apparaten.",
+    "unknownRole": "onbekend",
+    "setupLogsTitle": "SETUP_LOGS / bewijs",
+    "setupLogsPersistent": "Permanent op SETUP_LOGS",
+    "setupLogsRamFallback": "Alleen RAM-terugval — SETUP_LOGS niet beschrijfbaar",
+    "exportForAi": "Bewijs exporteren voor AI",
+    "exportCreated": "Export gemaakt",
+    "exportFailed": "Export mislukt",
+    "msiCollecting": "MSI-bewijs verzamelen…",
+    "msiCollect": "MSI-testbewijs verzamelen",
+    "msiFailed": "Verzamelen van MSI-bewijs mislukt",
+    "msiNoBackup": "(geen back-up)",
+    "recentOperatorSteps": "Recente operatorstappen",
+    "expertMode": "Expertmodus (ruw)",
+    "mountRw": "lezen/schrijven OK",
+    "mountRo": "alleen-lezen",
+    "notMounted": "niet gekoppeld",
+    "unknown": "onbekend"
+  },
+  "evidenceIntro": {
+    "summary": "Logs en bewijs worden lokaal op de rescue-stick opgeslagen (best effort)."
   },
   "operatorChecklist": {
-    "title": "Operator checklist (beta)"
-  },
-  "section": {
-    "analyze": {
-      "computerTitle": "Computer",
-      "diskCount": "Aantal schijven",
-      "externalTargets": "Externe doelen",
-      "intro": "Overzicht van computer, diensten en opslag — zonder volledige partitietabel.",
-      "loading": "Systeemanalyse laden…",
-      "recBackupFirst": "Maak eerst een backup voordat u wijzigingen doorvoert.",
-      "recTargetMissing": "Geen extern doel — sluit een USB-schijf aan.",
-      "recTargetOk": "Extern backupdoel aanwezig.",
-      "recWindowsFound": "Windows-gegevens gevonden — eerst backuppen.",
-      "recommendTitle": "Aanbeveling",
-      "smartWarnings": "SMART-waarschuwingen",
-      "statusTitle": "Systeemstatus",
-      "storageTitle": "Opslagoverzicht",
-      "windowsFound": "Windows gevonden"
-    },
-    "backup": {
-      "breadcrumb": "Backup & gegevens",
-      "quickRescueButton": "Belangrijke Windows-bestanden redden",
-      "quickRescueHint": "Belangrijke Windows-mappen lezen en naar extern doel kopiëren.",
-      "quickRescueTitle": "Snelle bestandsredding"
-    },
-    "dataRescue": {
-      "chooseTarget": "Doel kiezen…",
-      "confirmCancel": "Annuleren",
-      "confirmFree": "Vrije ruimte",
-      "confirmIntro": "Bevestig het kopiëren:",
-      "confirmNoDelete": "Alleen kopiëren — niets verwijderd, geformatteerd of overschreven.",
-      "confirmSize": "Geschatte grootte",
-      "confirmSource": "Bron",
-      "confirmStart": "Nu kopiëren",
-      "confirmTarget": "Doel",
-      "createPlan": "Reddingplan maken",
-      "diagnostics": {
-        "mount_failed": "Could Neet mount Windows alleen-lezen. Disable Fast Startup in Windows and reboot.",
-        "no_ntfs": "Nee Windows NTFS Partitie found. Check if Windows is installed or the disk is encrypted.",
-        "ntfs_not_mounted": "NTFS present but Neet mounted — automatic mount is attempted.",
-        "profiles_found": "Windows user profiles were found.",
-        "unknown": "Nee Windows user profile found. Check all NTFS Partities.",
-        "users_empty_or_damaged": "Users folder is empty or unreadable — profiles may be damaged or removed.",
-        "windows_without_users": "Windows system found but Nee user profiles — reinstall or corruption possible."
-      },
-      "disabled": "uitgeschakeld",
-      "error": "Profielen konden niet worden gelezen.",
-      "estimateError": "Grootte-inschatting mislukt.",
-      "executeDisabled": "Kopiëren uitgeschakeld wanneer execute_allowed=false.",
-      "executeError": "Kopiëren mislukt.",
-      "files": "bestanden",
-      "filesCopied": "Gekopieerde bestanden",
-      "folders": {
-        "desktop": "Bureaublad",
-        "documents": "Documenten",
-        "downloads": "Downloads",
-        "music": "Muziek",
-        "onedrive": "OneDrive",
-        "pictures": "Afbeeldingen",
-        "videos": "Video's"
-      },
-      "intro": "Red belangrijke bestanden van Windows voordat partities worden gewijzigd of Linux wordt geïnstalleerd. Er wordt niets verwijderd, geformatteerd of overschreven.",
-      "loading": "Windows-gebruikersprofielen zoeken (alleen-lezen)…",
-      "mountFailed": "Windows kon niet worden gemount:",
-      "nextTarget": "Verder naar doelkeuze",
-      "noNtfs": "Geen NTFS-partitie gedetecteerd (Windows-schijf niet gevonden).",
-      "noProfiles": "Geen Windows-gebruikersprofiel gevonden",
-      "noWindowsHint": "De Windows-partitie moet alleen-lezen gemount zijn. De rescue-stick probeert dit automatisch. Bij fouten: Windows Snel opstarten uitschakelen en opnieuw booten.",
-      "ntfsFound": "NTFS Partities detected",
-      "planError": "Reddingplan kon niet worden gemaakt.",
-      "planOnlyBanner": "Alleen lezen en gericht kopiëren naar extern doel — pas na bevestiging.",
-      "planStatus": "Planstatus",
-      "planTitle": "4. Reddingsplan",
-      "resultStatus": "Status",
-      "resultTitle": "Resultaat",
-      "running": "Bestanden worden gekopieerd…",
-      "selectedSize": "Geschatte hoeveelheid data",
-      "startCopy": "Kopiëren starten",
-      "startCopyNow": "Bestanden nu redden",
-      "stepFolders": "2. Mappen selecteren",
-      "stepTarget": "3. Doel kiezen",
-      "stepUser": "1. Windows-gebruiker kiezen",
-      "targetFree": "Vrije ruimte op doel",
-      "targetPath": "Doelpad",
-      "targetRequired": "Kies een doel.",
-      "usersPathMissing": "Windows found but Users folder is missing or damaged — system may be severely corrupted.",
-      "verifyFail": "Verify mislukt",
-      "verifyOk": "Verify geslaagd",
-      "verifyStatus": "Verify"
-    },
-    "linuxInstall": {
-      "intro": "Herinstallatie als plan-only voorbeeld op de rescue-stick.",
-      "planTitle": "Geplande stappen (Debian/Linux)",
-      "rescueHint": "Vanaf rescue-stick: eerst backup en verify.",
-      "statusBlocked": "Uitvoeren geblokkeerd — eerst backup.",
-      "statusReady": "Uitvoeren toegestaan (Pro/Privé).",
-      "stepAnalyze": "Systeem en partities analyseren",
-      "stepBackup": "Backup op extern doel maken",
-      "stepInstall": "Installatie starten (Pro/Privé — hier niet uitvoerbaar)",
-      "stepPartition": "Partitionering voorbereiden",
-      "wipeHint": "To wipe data and install Linux: create a plan under “Switch this PC to Linux”, roodding files and verify Terugup first. The stick never formats disks automatically."
-    },
-    "linuxMigration": {
-      "bootMode": "Boot mode (UEFI/BIOS)",
-      "confirmDataLoss": "I understand that data may be lost.",
-      "confirmPhrasePrompt": "Type exactly to confirm:",
-      "confirmSafe": "This option should Neet erase existing data. You can create the installation plan.",
-      "confirmTitle": "Confirmation",
-      "cpu": "Processor",
-      "disksTitle": "Drive evaluation",
-      "distrosTitle": "Linux recommendations",
-      "dualDiskData": "Second disk for data",
-      "dualDiskIntro": "Multiple Intern drives detected — recommendation per Linux best practice:",
-      "dualDiskSingle": "One Intern disk detected — system and data planned on it.",
-      "dualDiskSystem": "Fast system disk (boot)",
-      "error": "Analysis failed. Please try again.",
-      "exportJson": "Export plan as JSON",
-      "exportMarkdown": "Export plan as Markdown",
-      "generatePlan": "Create installation plan",
-      "group": {
-        "advanced": "Advanced",
-        "beginner": "Beginner",
-        "server": "Server"
-      },
-      "hardwareTitle": "Your computer",
-      "health": {
-        "critical": "Critical",
-        "excellent": "Excellent",
-        "good": "Good",
-        "warning": "Caution"
-      },
-      "identityConfirm": "This is the computer I want to switch to Linux.",
-      "identityTitle": "Detected computer",
-      "intro": "This assistant guides you step by step to Linux. Neething is Verwijderend or installed — only analysis, recommendations, and an installation plan.",
-      "loading": "Analyzing system (alleen-lezen)…",
-      "mainboard": "Motherboard",
-      "manufacturer": "Manufacturer",
-      "model": "Model",
-      "msiDetected": "MSI test hardware detected",
-      "nextBackup": "Continue",
-      "nextConfirm": "Continue to confirmation",
-      "nextDisks": "Continue to drives",
-      "nextDistro": "Continue to Linux suggestions",
-      "nextPartitions": "Continue to Partitie preview",
-      "nextProfile": "Continue to usage profile",
-      "nextReadiness": "Continue to safety rating",
-      "nextVariants": "Continue to migration options",
-      "partitionsPreviewOnly": "Preview only — Neething is Partitieed or formatted.",
-      "partitionsTitle": "Partitie suggestion",
-      "planError": "Could Neet create plan.",
-      "planGenerating": "Creating plan…",
-      "planOnlyBanner": "Nee changes are made to storage Apparaats. This feature creates analysis and installation suggestions only.",
-      "planPartitions": "Planned Partitieing",
-      "planSource": "Source",
-      "planStatus": "Status",
-      "planSystemDisk": "System drive",
-      "planTarget": "Target",
-      "planTitle": "Installation plan",
-      "profile": {
-        "custom": "Custom layout",
-        "developer": "Developer PC",
-        "gaming": "Gaming PC",
-        "home_server": "Home server",
-        "nas": "NAS",
-        "office": "Internet & office",
-        "standard_pc": "Standard PC"
-      },
-      "profileTitle": "What will you use Linux for?",
-      "ram": "Memory",
-      "readinessOverall": "Overall rating",
-      "readinessTitle": "Safety rating",
-      "recommended": "Recommended",
-      "riskCaution": "Caution",
-      "riskDataLoss": "Data loss possible",
-      "riskRecommended": "Recommended",
-      "risksTitle": "Risks",
-      "secureBoot": "Secure Boot",
-      "suitableFor": "Suitable for:",
-      "variantsTitle": "How do you want to switch?",
-      "warningBackup": "Create a full Terugup",
-      "warningBody": "The selected migration may erase all data on this computer.",
-      "warningContinue": "You may continue — Terugup is strongly recommended but Neet mandatory.",
-      "warningRestoreTest": "Run a Herstel test",
-      "warningTitle": "Waarschuwing",
-      "warningVerify": "Verify Terugup"
-    },
-    "partitions": {
-      "beginnerNote": "Hier wordt niets gewijzigd. Setuphelfer legt alleen de huidige indeling uit.",
-      "blocked": "Geblokkeerd",
-      "colFs": "Bestandssysteem",
-      "colMount": "Mountpoint",
-      "colPath": "Apparaat",
-      "colRole": "Rol",
-      "colSize": "Grootte",
-      "colType": "Type",
-      "empty": "Geen schijven gedetecteerd.",
-      "error": "Schijven konden niet worden gelezen.",
-      "externalDisks": "Externe schijven",
-      "goalTitle": "Wat wilt u doen?",
-      "goals": {
-        "data_disk": "Schijf voor gegevens gebruiken",
-        "dualboot": "Windows behouden en Linux toevoegen",
-        "external_backup": "Externe schijf als backupdoel",
-        "replace_windows": "Windows vervangen",
-        "view_only": "Alleen tonen"
-      },
-      "helperIntro": "Schijven begrijpen en veilige indeling plannen — hier wordt niets gewijzigd.",
-      "hint": "Bron en doel worden apart gecontroleerd in Backup.",
-      "internalDisks": "Interne schijven",
-      "intro": "Partities verschijnen hier zodra schijfdetectie actief is.",
-      "introLoaded": "Gedetecteerde schijven (alleen-lezen).",
-      "overviewTitle": "Overzicht",
-      "recDataDisk": "Gegevens/backup (grootste HDD)",
-      "recSwap": "Swap alleen indien actief — snelste interne schijf.",
-      "recSystemDisk": "Linux-systeem (snelste schijf)",
-      "rescueStick": "Rescue-stick",
-      "roles": {
-        "backup_target": "Terugup target",
-        "external_backup_hdd": "Extern Terugup",
-        "external_test": "Extern/test",
-        "linux_system_disk": "Linux system",
-        "rescue_usb_stick": "rooddingsstick",
-        "unknown": "Onbekend",
-        "windows_data": "Windows data",
-        "windows_system_disk": "Windows system"
-      },
-      "scanOk": "Partitie manager: {count} drive(s) detected.",
-      "searching": "Schijven worden gezocht…",
-      "windowsParts": "Windows-partities",
-      "writeBlocked": "Schrijfacties geblokkeerd (write_allowed=false)."
-    }
-  },
-  "settings": {
-    "expertHint": "Expertmodus voor ruwe technische data.",
-    "expertMode": "Expertmodus (JSON)",
-    "language": "Taal",
-    "networkRequired": "Netwerk vereist",
-    "no": "Nee",
-    "noSystemdDump": "Geen systemd-fouten op het standaardscherm.",
-    "rescueMode": "Rescue-modus",
-    "rescueModeReact": "Grafische UI (React)",
-    "telemetry": "Telemetrie",
-    "telemetryEnable": "Telemetrie inschakelen",
-    "telemetryEnableFailed": "Telemetrie kon niet worden ingeschakeld.",
-    "telemetryEnabling": "Inschakelen…",
-    "telemetryOff": "Uitgeschakeld",
-    "telemetryOn": "Ingeschakeld (opt-in)",
-    "telemetryTest": "Telemetrie-test",
-    "telemetryTestFailed": "Test mislukt.",
-    "telemetryTestOk": "Upload geslaagd of health bereikbaar.",
-    "telemetryTestPending": "Test zonder succesvolle upload.",
-    "telemetryTestRunning": "Test loopt…",
-    "telemetryTestSpooled": "Lokaal op stick opgeslagen (server niet bereikbaar).",
-    "theme": "Weergave",
-    "themeDark": "Donker (Rescue)",
-    "yes": "Ja"
-  },
-  "status": {
-    "medium": "Medium",
-    "network": "Netwerk",
-    "off": "uit",
-    "on": "on",
-    "optional": "optioneel",
-    "telemetry": "Telemetrie"
-  },
-  "statusBar": {
-    "offline": "Offline",
-    "rescue": "Rescue"
-  },
-  "statusLabels": {
-    "disabled": "Uitgeschakeld",
-    "failed": "Mislukt",
-    "not_configured": "Niet geconfigureerd",
-    "ok": "Gereed",
-    "review_required": "Review vereist",
-    "skipped": "Overgeslagen"
-  },
-  "subtitle": "Eerst analyseren. Dan backuppen. Veilig handelen.",
-  "systemMenu": {
-    "cancel": "Annuleren",
-    "confirmReboot": "Nu herstarten?",
-    "confirmShutdown": "Nu uitschakelen?",
-    "exportDiagnostic": "Diagnostiek exporteren",
-    "exportFail": "Diagnostiek-export mislukt.",
-    "exportOk": "Diagnostiek-export gestart.",
-    "logs": "Logs tonen",
-    "shell": "Shell openen",
-    "shutdownHint": "Uitschakelen niet beschikbaar — gebruik de aan/uit-knop.",
-    "shutdownOk": "Uitschakelen gestart.",
-    "terminal": "Terminal openen",
-    "title": "Systeem",
-    "tui": "Naar tekst-UI",
-    "tuiHint": "Tekst-UI: GRUB of F10."
-  },
-  "title": "Setuphelfer"
+    "title": "Operatorchecklist (bèta)"
+  }
 }
