@@ -4230,5 +4230,21 @@
   "pages.wizard.sudo.title": "Sudo-machtiging voor installatie",
   "pages.wizard.sudo.subtitle": "Voor installatie en systeemconfiguratie is een wachtwoord nodig.",
   "pages.wizard.nav.back": "Terug",
-  "pages.wizard.nav.next": "Volgende"
+  "pages.wizard.nav.next": "Volgende",
+  "trafficLight.appStore.direct_suitable.label": "Direct geschikt",
+  "trafficLight.appStore.direct_suitable.detail": "Zinvol voor uw profiel of al geïnstalleerd.",
+  "trafficLight.appStore.later_or_prerequisites.label": "Later / met voorwaarden",
+  "trafficLight.appStore.later_or_prerequisites.detail": "Vraagt meer planning of netwerkcontext, of is voor later bedoeld.",
+  "trafficLight.appStore.unavailable_or_discouraged.label": "Niet aanbevolen / geblokkeerd",
+  "trafficLight.appStore.unavailable_or_discouraged.detail": "Nog niet beschikbaar, vergrendeld of niet de eerste keuze voor beginners.",
+  "trafficLight.monitoring.stack_ok.label": "Monitoring gereed",
+  "trafficLight.monitoring.stack_ok.detail": "Geselecteerde componenten zijn geïnstalleerd en actief.",
+  "trafficLight.monitoring.stack_partial.label": "Gedeeltelijk ingericht",
+  "trafficLight.monitoring.stack_partial.detail": "Minstens één component is geïnstalleerd, maar niet alles is actief of de stack is onvolledig.",
+  "trafficLight.monitoring.stack_off.label": "Monitoring niet actief",
+  "trafficLight.monitoring.stack_off.detail": "Stack niet geïnstalleerd of niet bereikbaar – inrichten is optioneel.",
+  "trafficLight.monitoring.prometheus.detail": "Metriekserver",
+  "trafficLight.monitoring.grafana.detail": "Visualisatie",
+  "trafficLight.monitoring.node_exporter.detail": "Systeemmetrieken",
+  "pages.appStore.warningText": "Installatie met één klik wordt stap voor stap uitgebreid."
 }

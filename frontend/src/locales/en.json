@@ -4230,5 +4230,21 @@
   "pages.wizard.sudo.title": "Sudo permission for setup",
   "pages.wizard.sudo.subtitle": "A password is required for installation and system configuration.",
   "pages.wizard.nav.back": "Back",
-  "pages.wizard.nav.next": "Next"
+  "pages.wizard.nav.next": "Next",
+  "trafficLight.appStore.direct_suitable.label": "Ready to install",
+  "trafficLight.appStore.direct_suitable.detail": "A sensible choice for your profile, or already installed.",
+  "trafficLight.appStore.later_or_prerequisites.label": "Later / with prerequisites",
+  "trafficLight.appStore.later_or_prerequisites.detail": "Needs more planning or network context, or is intended for later.",
+  "trafficLight.appStore.unavailable_or_discouraged.label": "Not recommended / blocked",
+  "trafficLight.appStore.unavailable_or_discouraged.detail": "Not yet available, locked, or not the first choice for beginners.",
+  "trafficLight.monitoring.stack_ok.label": "Monitoring ready",
+  "trafficLight.monitoring.stack_ok.detail": "Selected components are installed and running.",
+  "trafficLight.monitoring.stack_partial.label": "Partially set up",
+  "trafficLight.monitoring.stack_partial.detail": "At least one component is installed, but not everything is active or the stack is incomplete.",
+  "trafficLight.monitoring.stack_off.label": "Monitoring not active",
+  "trafficLight.monitoring.stack_off.detail": "Stack not installed or not reachable – setup is optional.",
+  "trafficLight.monitoring.prometheus.detail": "Metrics server",
+  "trafficLight.monitoring.grafana.detail": "Visualization",
+  "trafficLight.monitoring.node_exporter.detail": "System metrics",
+  "pages.appStore.warningText": "One-click installation is being expanded step by step."
 }

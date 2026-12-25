@@ -97,7 +97,7 @@ const AppStoreAppCard: React.FC<AppStoreAppCardProps> = ({
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-semibold text-lg text-slate-800 dark:text-slate-100">{app.name}</h3>
-            <TrafficLightBadge state={lamp} label={appTrafficCopy.label} detail={appTrafficCopy.detail} />
+            <TrafficLightBadge state={lamp} label={t(`trafficLight.appStore.${copyKey}.label`, { defaultValue: appTrafficCopy.label })} detail={t(`trafficLight.appStore.${copyKey}.detail`, { defaultValue: appTrafficCopy.detail })} />
             {isBeginner && meta.tier === 'recommended' && (
               <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-emerald-600 text-white">{t('pages.appStore.badge.recommended')}</span>
             )}
@@ -277,7 +277,7 @@ const AppStore: React.FC<AppStoreProps> = ({ freenoveDetected = false, setCurren
         }
         status={
           <span className="inline-flex items-center gap-2 flex-wrap">
-            {MODULE_DEFINITIONS['app-store'].warningText}
+            {t('pages.appStore.warningText', { defaultValue: MODULE_DEFINITIONS['app-store'].warningText })}
             <HelpTooltip text={t('pages.appStore.help')} />
           </span>
         }

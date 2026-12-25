@@ -227,26 +227,26 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
         <TrafficLightBadge
           tone="onDark"
           state={monitoringOverall.lamp}
-          label={TRAFFIC_LIGHT_COPY.monitoring[monitoringOverall.copyKey].label}
-          detail={TRAFFIC_LIGHT_COPY.monitoring[monitoringOverall.copyKey].detail}
+          label={t(`trafficLight.monitoring.${monitoringOverall.copyKey}.label`, { defaultValue: TRAFFIC_LIGHT_COPY.monitoring[monitoringOverall.copyKey].label })}
+          detail={t(`trafficLight.monitoring.${monitoringOverall.copyKey}.detail`, { defaultValue: TRAFFIC_LIGHT_COPY.monitoring[monitoringOverall.copyKey].detail })}
         />
         <TrafficLightBadge
           tone="onDark"
           state={promLamp}
           label={TRAFFIC_LIGHT_COPY.monitoring.prometheus.label}
-          detail={TRAFFIC_LIGHT_COPY.monitoring.prometheus.detail}
+          detail={t('trafficLight.monitoring.prometheus.detail', { defaultValue: TRAFFIC_LIGHT_COPY.monitoring.prometheus.detail })}
         />
         <TrafficLightBadge
           tone="onDark"
           state={grafLamp}
           label={TRAFFIC_LIGHT_COPY.monitoring.grafana.label}
-          detail={TRAFFIC_LIGHT_COPY.monitoring.grafana.detail}
+          detail={t('trafficLight.monitoring.grafana.detail', { defaultValue: TRAFFIC_LIGHT_COPY.monitoring.grafana.detail })}
         />
         <TrafficLightBadge
           tone="onDark"
           state={nodeLamp}
           label={TRAFFIC_LIGHT_COPY.monitoring.node_exporter.label}
-          detail={TRAFFIC_LIGHT_COPY.monitoring.node_exporter.detail}
+          detail={t('trafficLight.monitoring.node_exporter.detail', { defaultValue: TRAFFIC_LIGHT_COPY.monitoring.node_exporter.detail })}
         />
       </div>
       {experienceLevel === 'beginner' && (
@@ -277,7 +277,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               tone="onDark"
               state={promLamp}
               label={TRAFFIC_LIGHT_COPY.monitoring.prometheus.label}
-              detail={TRAFFIC_LIGHT_COPY.monitoring.prometheus.detail}
+              detail={t('trafficLight.monitoring.prometheus.detail', { defaultValue: TRAFFIC_LIGHT_COPY.monitoring.prometheus.detail })}
             />
           </div>
           <p className="text-sm flex items-center gap-2">
@@ -333,7 +333,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               tone="onDark"
               state={grafLamp}
               label={TRAFFIC_LIGHT_COPY.monitoring.grafana.label}
-              detail={TRAFFIC_LIGHT_COPY.monitoring.grafana.detail}
+              detail={t('trafficLight.monitoring.grafana.detail', { defaultValue: TRAFFIC_LIGHT_COPY.monitoring.grafana.detail })}
             />
           </div>
           <p className="text-sm flex items-center gap-2">
@@ -391,7 +391,7 @@ const MonitoringDashboard: React.FC<MonitoringDashboardProps> = ({ experienceLev
               tone="onDark"
               state={nodeLamp}
               label={TRAFFIC_LIGHT_COPY.monitoring.node_exporter.label}
-              detail={TRAFFIC_LIGHT_COPY.monitoring.node_exporter.detail}
+              detail={t('trafficLight.monitoring.node_exporter.detail', { defaultValue: TRAFFIC_LIGHT_COPY.monitoring.node_exporter.detail })}
             />
           </div>
           <p className="text-sm flex items-center gap-2">

@@ -4230,5 +4230,21 @@
   "pages.wizard.sudo.title": "Permiso sudo para la configuración",
   "pages.wizard.sudo.subtitle": "Se necesita una contraseña para la instalación y la configuración del sistema.",
   "pages.wizard.nav.back": "Atrás",
-  "pages.wizard.nav.next": "Siguiente"
+  "pages.wizard.nav.next": "Siguiente",
+  "trafficLight.appStore.direct_suitable.label": "Adecuado directamente",
+  "trafficLight.appStore.direct_suitable.detail": "Adecuado para su perfil o ya instalado.",
+  "trafficLight.appStore.later_or_prerequisites.label": "Más tarde / con requisitos",
+  "trafficLight.appStore.later_or_prerequisites.detail": "Requiere más planificación o contexto de red, o está previsto para más adelante.",
+  "trafficLight.appStore.unavailable_or_discouraged.label": "No recomendado / bloqueado",
+  "trafficLight.appStore.unavailable_or_discouraged.detail": "Aún no disponible, bloqueado o no es la primera opción para principiantes.",
+  "trafficLight.monitoring.stack_ok.label": "Monitorización lista",
+  "trafficLight.monitoring.stack_ok.detail": "Los componentes seleccionados están instalados y en ejecución.",
+  "trafficLight.monitoring.stack_partial.label": "Configurado parcialmente",
+  "trafficLight.monitoring.stack_partial.detail": "Al menos un componente está instalado, pero no todo está activo o la pila está incompleta.",
+  "trafficLight.monitoring.stack_off.label": "Monitorización inactiva",
+  "trafficLight.monitoring.stack_off.detail": "Pila no instalada o no accesible: la configuración es opcional.",
+  "trafficLight.monitoring.prometheus.detail": "Servidor de métricas",
+  "trafficLight.monitoring.grafana.detail": "Visualización",
+  "trafficLight.monitoring.node_exporter.detail": "Métricas del sistema",
+  "pages.appStore.warningText": "La instalación con un clic se amplía paso a paso."
 }
