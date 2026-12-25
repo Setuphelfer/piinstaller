@@ -14,7 +14,7 @@ import PageHeader from '../components/layout/PageHeader'
 import type { ExperienceLevel } from '../components/Sidebar'
 import BeginnerGuidanceMarker from '../beginner/BeginnerGuidanceMarker'
 import { TrafficLightBadge } from '../components/trafficLight/TrafficLightBadge'
-import { deriveBackupSafetyTrafficLight } from '../trafficLight/trafficLightModel'
+import { deriveBackupCompanionStatus, deriveBackupSafetyTrafficLight } from '../trafficLight/trafficLightModel'
 import SudoPasswordModal from '../components/SudoPasswordModal'
 import BackupJobProgressSection from '../components/BackupJobProgressSection'
 import BackupJobEvidencePanel from '../components/BackupJobEvidencePanel'
@@ -1598,14 +1598,6 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({ experienceLevel = 'beginn
     await restoreBackup(backupFile)
   }
 
-  const backupCompanionStatus = useMemo((): PandaStatus => {
-    const st = backupJob?.status
-    if (st === 'failed' || st === 'error') return 'danger'
-    if (backupJob?.warning) return 'warning'
-    if (st && ['queued', 'running', 'cancel_requested'].includes(String(st))) return 'info'
-    return 'success'
-  }, [backupJob])
-
   const backupJobUiPhase = useMemo(
     () => inferBackupJobUiPhase(backupJob ?? null),
     [backupJob?.code, backupJob?.message, backupJob?.results],
@@ -1625,6 +1617,8 @@ const BackupRestore: React.FC<BackupRestoreProps> = ({ experienceLevel = 'beginn
       sawSudoRequired: sawSudoRequiredForBackupRun,
     })
   }, [verifyDiagnosis, verifying, cloudVerifying, restorePreviewResult, sawSudoRequiredForBackupRun])
+
+  const backupCompanionStatus: PandaStatus = deriveBackupCompanionStatus(backupJob, backupSafetyTraffic.lamp)
 
   const cloudCompanionStatus = useMemo((): PandaStatus => {
     if (cloudBackupsLoading) return 'info'

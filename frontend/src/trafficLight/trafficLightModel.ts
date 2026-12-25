@@ -161,6 +161,22 @@ export function deriveBackupSafetyTrafficLight(input: {
   return { lamp: 'green', copyKey: 'verified_calm' }
 }
 
+/**
+ * Status des Backup-Begleiters: der schlechtere Wert aus Job und Freigabelage.
+ * Der Begleiter darf nie beruhigender wirken als die Ampel darüber
+ * („Kernfunktion nicht verifiziert“ und zugleich „Alles in Ordnung“).
+ */
+export function deriveBackupCompanionStatus(
+  job: { status?: unknown; warning?: unknown } | null | undefined,
+  safetyLamp: TrafficLightLampState,
+): 'success' | 'info' | 'warning' | 'danger' {
+  const st = String(job?.status ?? '')
+  if (st === 'failed' || st === 'error' || isRedTrafficLightLamp(safetyLamp)) return 'danger'
+  if (job?.warning || isYellowTrafficLightLamp(safetyLamp)) return 'warning'
+  if (['queued', 'running', 'cancel_requested'].includes(st)) return 'info'
+  return 'success'
+}
+
 export function deriveMonitoringComponentLamp(installed: boolean, running: boolean): TrafficLightLampState {
   if (installed && running) return 'green'
   if (installed && !running) return 'yellow'

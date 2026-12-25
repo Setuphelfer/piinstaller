@@ -7,6 +7,18 @@ Details und Versionsschema: [docs/developer/VERSIONING.md](./docs/developer/VERS
 
 ## [Unreleased]
 
+## [1.9.19.7] — 2026-12-25
+
+### Fixed
+
+- **Backup-Seite:** Der Begleiter meldete „Alles in Ordnung“, obwohl die Ampel „Kernfunktion nicht verifiziert“ zeigte. Er übernimmt jetzt immer den schlechteren Wert aus Job und Freigabelage.
+
+### Security
+
+- axios, es-toolkit und follow-redirects auf bereinigte Versionen aktualisiert; ungenutztes `react-router-dom` entfernt.
+
+---
+
 ## [1.9.19.6] — 2026-12-25
 
 ### Changed

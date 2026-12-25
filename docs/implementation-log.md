@@ -380,3 +380,10 @@
 - **Nicht getestet:** Tauri-App, DSI-Display, echte Raspberry-Pi-Hardware, schreibende Aktionen.
 - **Offen:** Panda-Bilder mit weißem Hintergrund im dunklen Thema; Doku-Screenshots zeigen noch das alte Design.
 - **Bewertung:** freigabefähig mit Restrisiken.
+
+## Backup-Begleiter und Paket-Updates 1.9.19.7 (2026-12-25)
+
+- **Umgesetzt:** `deriveBackupCompanionStatus` (Begleiter nie grüner als die Freigabe-Ampel); Sicherheitsupdates im Frontend, `react-router-dom` entfernt (kein Import im Code).
+- **Real getestet:** Vitest, Produktions-Build, Backup-Seite in Chromium mit Demo-Daten.
+- **Nicht getestet:** echter Backup-Lauf, Tauri-App, Raspberry-Pi-Hardware.
+- **Offen:** i18next (mittel) und vitest/tinypool (nur Entwicklung) brauchen einen Major-Sprung.
